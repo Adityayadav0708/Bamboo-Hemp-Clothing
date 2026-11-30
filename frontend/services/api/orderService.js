@@ -139,7 +139,8 @@ export function normalizeOrder(ord) {
     paymentMethod: ord.paymentMethod || "Cash on Delivery",
     paymentStatus: ord.paymentStatus || "Pending",
     deliveryMethod: ord.deliveryMethod || "standard",
-    trackingNumber: ord.trackingNumber || null,
+    trackingNumber: ord.trackingInfo?.trackingNumber || ord.trackingNumber || null,
+    trackingInfo: ord.trackingInfo || null,
     subtotal:
       ord.subtotal !== undefined
         ? ord.subtotal
@@ -165,6 +166,59 @@ export async function getCheckoutQuote({ items, couponCode = "", deliveryMethod 
     body: JSON.stringify({ items, couponCode, deliveryMethod, paymentMethod }),
   });
   return res?.data || null;
+}
+
+/** Validate a coupon code against the backend MongoDB Coupons collection. */
+export async function validateCouponAPI({ code, cartTotal }) {
+  if (!API_URL) return null;
+  const res = await apiFetch("/checkout/validate-coupon", {
+    method: "POST",
+    body: JSON.stringify({ code, cartTotal }),
+  });
+  return res?.data || null;
+}
+
+/** Fetch public store shipping/tax configuration. */
+export async function getPublicStoreSettings() {
+  if (!API_URL) return null;
+  try {
+    const res = await apiFetch("/store/settings");
+    return res?.data || null;
+  } catch {
+    return null;
+  }
+}
+
+/** Submit return request for a delivered order. */
+export async function requestOrderReturnAPI(orderId, payload) {
+  if (!API_URL) return null;
+  const res = await apiFetch(`/customer/orders/${encodeURIComponent(orderId)}/return`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+  return res?.data || null;
+}
+
+/** Fetch logged-in customer's return requests. */
+export async function getCustomerReturnsAPI() {
+  if (!API_URL || !getAuthToken()) return [];
+  try {
+    const res = await apiFetch("/customer/returns");
+    return res?.data || [];
+  } catch {
+    return [];
+  }
+}
+
+/** Fetch homepage CMS content. */
+export async function getPublicStoreContent() {
+  if (!API_URL) return null;
+  try {
+    const res = await apiFetch("/store/content");
+    return res?.data || null;
+  } catch {
+    return null;
+  }
 }
 
 /** Get all orders for the currently logged-in user. */

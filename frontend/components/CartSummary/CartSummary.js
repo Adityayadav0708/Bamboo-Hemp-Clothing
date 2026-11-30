@@ -1,14 +1,13 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Button from "@/components/Button";
 import { formatPrice } from "@/utils/formatters";
 import { useCart } from "@/hooks/useCart";
+import { validateCouponAPI, getPublicStoreSettings } from "@/services/api/orderService";
 import styles from "./CartSummary.module.css";
 
-const FREE_SHIPPING_THRESHOLD = 999;
-const STANDARD_SHIPPING_FEE = 99;
-const SUPPORTED_COUPONS = {
+const FALLBACK_COUPONS = {
   BAMBOO10: { discountPercent: 10, minSubtotal: 999 },
   WELCOME10: { discountPercent: 10, minSubtotal: 999 },
   HEMP20: { discountPercent: 20, minSubtotal: 1999 },
@@ -18,23 +17,93 @@ export default function CartSummary({ subtotal, itemCount }) {
   const { couponCode: savedCoupon, setCouponCode: setSavedCoupon } = useCart();
   const [couponInput, setCouponInput] = useState(savedCoupon || "");
   const [couponMsg, setCouponMsg] = useState(null);
+  const [validating, setValidating] = useState(false);
+  const [appliedCouponInfo, setAppliedCouponInfo] = useState(null);
+  const [storeConfig, setStoreConfig] = useState({
+    freeShippingThreshold: 999,
+    standardShippingFee: 99,
+  });
 
-  const activeCoupon = savedCoupon ? SUPPORTED_COUPONS[savedCoupon] : null;
-  const discountPercent =
-    activeCoupon && subtotal >= activeCoupon.minSubtotal ? activeCoupon.discountPercent : 0;
+  useEffect(() => {
+    let active = true;
+    getPublicStoreSettings().then((cfg) => {
+      if (active && cfg) {
+        setStoreConfig({
+          freeShippingThreshold: cfg.freeShippingThreshold ?? 999,
+          standardShippingFee: cfg.standardShippingFee ?? 99,
+        });
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
-  const isFreeShipping = Math.max(0, subtotal - Math.round((subtotal * discountPercent) / 100)) >= FREE_SHIPPING_THRESHOLD;
-  const shippingFee = isFreeShipping || subtotal === 0 ? 0 : STANDARD_SHIPPING_FEE;
-  const discountAmount = Math.round((subtotal * discountPercent) / 100);
+  useEffect(() => {
+    if (!savedCoupon || subtotal <= 0) return;
+    let active = true;
+    validateCouponAPI({ code: savedCoupon, cartTotal: subtotal })
+      .then((res) => {
+        if (active && res) {
+          setAppliedCouponInfo(res);
+        }
+      })
+      .catch(() => {
+        // Offline / fallback handled below
+      });
+    return () => {
+      active = false;
+    };
+  }, [savedCoupon, subtotal]);
+
+  const fallbackMatch = savedCoupon ? FALLBACK_COUPONS[savedCoupon] : null;
+  const fallbackDiscount =
+    fallbackMatch && subtotal >= fallbackMatch.minSubtotal
+      ? Math.round((subtotal * fallbackMatch.discountPercent) / 100)
+      : 0;
+
+  const discountAmount =
+    savedCoupon && appliedCouponInfo?.code === savedCoupon
+      ? Number(appliedCouponInfo.discountAmount || 0)
+      : fallbackDiscount;
+
+  const freeThreshold = storeConfig.freeShippingThreshold ?? 999;
+  const standardFee = storeConfig.standardShippingFee ?? 99;
+  const isFreeShipping = Math.max(0, subtotal - discountAmount) >= freeThreshold;
+  const shippingFee = isFreeShipping || subtotal === 0 ? 0 : standardFee;
   const total = Math.max(0, subtotal - discountAmount + shippingFee);
-  const amountToFreeShipping = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+  const amountToFreeShipping = Math.max(0, freeThreshold - subtotal);
 
-  function handleApplyCoupon(e) {
+  async function handleApplyCoupon(e) {
     e.preventDefault();
     const code = couponInput.trim().toUpperCase();
     if (!code) return;
 
-    const match = SUPPORTED_COUPONS[code];
+    setValidating(true);
+    setCouponMsg(null);
+    try {
+      const validated = await validateCouponAPI({ code, cartTotal: subtotal });
+      if (validated) {
+        setAppliedCouponInfo(validated);
+        setSavedCoupon(validated.code);
+        setCouponMsg({
+          type: "success",
+          text: `Code ${validated.code} applied: ${formatPrice(validated.discountAmount)} off!`,
+        });
+        setValidating(false);
+        return;
+      }
+    } catch (err) {
+      // Only fall back to static if network/API is unconfigured; real API validation error shows to user
+      if (err?.code || err?.status) {
+        setValidating(false);
+        setCouponMsg({ type: "error", text: err.message });
+        return;
+      }
+    }
+
+    const match = FALLBACK_COUPONS[code];
+    setValidating(false);
     if (!match) {
       setCouponMsg({ type: "error", text: "Invalid coupon code. Try WELCOME10, BAMBOO10, or HEMP20." });
       return;
@@ -51,11 +120,17 @@ export default function CartSummary({ subtotal, itemCount }) {
     setCouponMsg({ type: "success", text: `Code ${code} applied: ${match.discountPercent}% discount!` });
   }
 
+  function handleRemoveCoupon() {
+    setSavedCoupon("");
+    setAppliedCouponInfo(null);
+    setCouponInput("");
+    setCouponMsg(null);
+  }
+
   return (
     <div className={styles.summaryBox}>
       <h2 className={styles.heading}>Order Summary</h2>
 
-      {/* Free shipping progress */}
       {subtotal > 0 && (
         <div className={styles.shippingNotice}>
           {isFreeShipping ? (
@@ -71,14 +146,13 @@ export default function CartSummary({ subtotal, itemCount }) {
             <div
               className={styles.progressFill}
               style={{
-                width: `${Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100))}%`,
+                width: `${Math.min(100, Math.round((subtotal / Math.max(1, freeThreshold)) * 100))}%`,
               }}
             />
           </div>
         </div>
       )}
 
-      {/* Breakdown */}
       <div className={styles.breakdown}>
         <div className={styles.row}>
           <span>Subtotal ({itemCount} {itemCount === 1 ? "item" : "items"})</span>
@@ -87,7 +161,24 @@ export default function CartSummary({ subtotal, itemCount }) {
 
         {discountAmount > 0 && (
           <div className={`${styles.row} ${styles.discountRow}`}>
-            <span>Discount ({discountPercent}% · {savedCoupon})</span>
+            <span>
+              Discount ({savedCoupon}){" "}
+              <button
+                type="button"
+                onClick={handleRemoveCoupon}
+                style={{
+                  background: "none",
+                  border: "none",
+                  color: "#B42318",
+                  fontSize: "0.75rem",
+                  cursor: "pointer",
+                  textDecoration: "underline",
+                  marginLeft: 4,
+                }}
+              >
+                Remove
+              </button>
+            </span>
             <span>-{formatPrice(discountAmount)}</span>
           </div>
         )}
@@ -110,7 +201,6 @@ export default function CartSummary({ subtotal, itemCount }) {
         </div>
       </div>
 
-      {/* Coupon Form */}
       <form onSubmit={handleApplyCoupon} className={styles.couponForm}>
         <div className={styles.couponInputWrap}>
           <input
@@ -120,8 +210,8 @@ export default function CartSummary({ subtotal, itemCount }) {
             value={couponInput}
             onChange={(e) => setCouponInput(e.target.value)}
           />
-          <button type="submit" className={styles.couponBtn}>
-            Apply
+          <button type="submit" className={styles.couponBtn} disabled={validating}>
+            {validating ? "..." : "Apply"}
           </button>
         </div>
         {couponMsg && (
@@ -131,7 +221,6 @@ export default function CartSummary({ subtotal, itemCount }) {
         )}
       </form>
 
-      {/* Checkout CTA */}
       <div className={styles.actions}>
         <Button href="/checkout" variant="primary" size="lg" fullWidth>
           Proceed to Checkout
@@ -141,7 +230,6 @@ export default function CartSummary({ subtotal, itemCount }) {
         </Link>
       </div>
 
-      {/* Trust badges */}
       <div className={styles.trustFooter}>
         <span>🔒 Secure 256-bit SSL Checkout</span>
         <span>🌿 100% Biodegradable Packaging</span>

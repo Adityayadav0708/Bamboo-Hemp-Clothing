@@ -43,6 +43,563 @@
   ],
   "products": [
     {
+      "_id": "6b0dc606295b069b4c50a21b",
+      "name": "Phase7 Bulk Test Shirt",
+      "slug": "p7-bulk-test-1796064774629",
+      "categoryIds": [
+        "6b05836fbcb6b6b43c132531"
+      ],
+      "fabricType": "hemp",
+      "fabricComposition": [
+        {
+          "fibre": "Heritage Hemp",
+          "percentage": 100
+        }
+      ],
+      "shortDescription": "",
+      "description": "",
+      "materialDetails": "",
+      "careInstructions": [
+        "Machine wash cold gentle"
+      ],
+      "badge": "",
+      "images": [
+        {
+          "url": "/images/products/heelium-men-tee-black.png",
+          "publicId": "",
+          "altText": "Phase7 Bulk Test Shirt image 1",
+          "isPrimary": true,
+          "sortOrder": 0
+        }
+      ],
+      "rating": 4.8,
+      "reviewsCount": 0,
+      "status": "draft",
+      "faqs": [],
+      "createdAt": "2026-11-30T18:52:54.648Z",
+      "updatedAt": "2026-11-30T18:52:54.648Z",
+      "__v": 0,
+      "variants": [
+        {
+          "productId": "6b0dc606295b069b4c50a21b",
+          "sku": "P7-A-1796064774629",
+          "size": "S",
+          "color": {
+            "name": "Ivory",
+            "hex": "#F2EFE8"
+          },
+          "mrp": 1500,
+          "price": 1200,
+          "inventoryCount": 10,
+          "lowStockThreshold": 10,
+          "isActive": true,
+          "_id": "6b0dc606295b069b4c50a21d",
+          "createdAt": "2026-11-30T18:52:54.651Z",
+          "updatedAt": "2026-11-30T18:52:54.651Z",
+          "__v": 0,
+          "pricePaise": 120000,
+          "compareAtPricePaise": 150000,
+          "stockQuantity": 15
+        },
+        {
+          "productId": "6b0dc606295b069b4c50a21b",
+          "sku": "P7-B-1796064774629",
+          "size": "M",
+          "color": {
+            "name": "Olive",
+            "hex": "#2B5741"
+          },
+          "mrp": 1500,
+          "price": 1200,
+          "inventoryCount": 20,
+          "lowStockThreshold": 10,
+          "isActive": true,
+          "_id": "6b0dc606295b069b4c50a21f",
+          "createdAt": "2026-11-30T18:52:54.654Z",
+          "updatedAt": "2026-11-30T18:52:54.654Z",
+          "__v": 0,
+          "pricePaise": 120000,
+          "compareAtPricePaise": 150000,
+          "stockQuantity": 17
+        }
+      ],
+      "category": "Men's Innerwear",
+      "categorySlug": "mens-innerwear"
+    },
+    {
+      "_id": "6b0dc605295b069b4c50a172",
+      "name": "Test Bamboo Hoodie",
+      "slug": "test-bamboo-hoodie-1796064773933",
+      "categoryIds": [
+        "6b05836fbcb6b6b43c132531"
+      ],
+      "fabricType": "bamboo",
+      "fabricComposition": [
+        {
+          "fibre": "Organic Bamboo Viscose",
+          "percentage": 100
+        }
+      ],
+      "shortDescription": "",
+      "description": "",
+      "materialDetails": "",
+      "careInstructions": [
+        "Machine wash cold gentle"
+      ],
+      "badge": "",
+      "images": [
+        {
+          "url": "/images/products/heelium-men-tee-black.png",
+          "publicId": "",
+          "altText": "Test Bamboo Hoodie image 1",
+          "isPrimary": true,
+          "sortOrder": 0
+        }
+      ],
+      "rating": 4.8,
+      "reviewsCount": 0,
+      "status": "archived",
+      "faqs": [],
+      "createdAt": "2026-11-30T18:52:53.952Z",
+      "updatedAt": "2026-11-30T18:52:53.952Z",
+      "__v": 0,
+      "variants": [
+        {
+          "productId": "6b0dc605295b069b4c50a172",
+          "sku": "TEST-HD-1796064773933",
+          "size": "M",
+          "color": {
+            "name": "Sage",
+            "hex": "#8FA888"
+          },
+          "mrp": 2199,
+          "price": 1399,
+          "inventoryCount": 15,
+          "lowStockThreshold": 10,
+          "isActive": true,
+          "_id": "6b0dc605295b069b4c50a174",
+          "createdAt": "2026-11-30T18:52:53.955Z",
+          "updatedAt": "2026-11-30T18:52:53.955Z",
+          "__v": 0,
+          "pricePaise": 139900,
+          "compareAtPricePaise": 219900,
+          "stockQuantity": 25
+        }
+      ]
+    },
+    {
+      "_id": "6b0dafd31798d800fdfb500b",
+      "name": "Phase7 Bulk Test Shirt",
+      "slug": "p7-bulk-test-1796059091856",
+      "categoryIds": [
+        "6b05836fbcb6b6b43c132531"
+      ],
+      "fabricType": "hemp",
+      "fabricComposition": [
+        {
+          "fibre": "Heritage Hemp",
+          "percentage": 100
+        }
+      ],
+      "shortDescription": "",
+      "description": "",
+      "materialDetails": "",
+      "careInstructions": [
+        "Machine wash cold gentle"
+      ],
+      "badge": "",
+      "images": [
+        {
+          "url": "/images/products/heelium-men-tee-black.png",
+          "publicId": "",
+          "altText": "Phase7 Bulk Test Shirt image 1",
+          "isPrimary": true,
+          "sortOrder": 0
+        }
+      ],
+      "rating": 4.8,
+      "reviewsCount": 0,
+      "status": "draft",
+      "faqs": [],
+      "createdAt": "2026-11-30T17:18:11.879Z",
+      "updatedAt": "2026-11-30T17:18:11.879Z",
+      "__v": 0,
+      "variants": [
+        {
+          "productId": "6b0dafd31798d800fdfb500b",
+          "sku": "P7-A-1796059091856",
+          "size": "S",
+          "color": {
+            "name": "Ivory",
+            "hex": "#F2EFE8"
+          },
+          "mrp": 1500,
+          "price": 1200,
+          "inventoryCount": 10,
+          "lowStockThreshold": 10,
+          "isActive": true,
+          "_id": "6b0dafd31798d800fdfb500d",
+          "createdAt": "2026-11-30T17:18:11.882Z",
+          "updatedAt": "2026-11-30T17:18:11.882Z",
+          "__v": 0,
+          "pricePaise": 120000,
+          "compareAtPricePaise": 150000,
+          "stockQuantity": 15
+        },
+        {
+          "productId": "6b0dafd31798d800fdfb500b",
+          "sku": "P7-B-1796059091856",
+          "size": "M",
+          "color": {
+            "name": "Olive",
+            "hex": "#2B5741"
+          },
+          "mrp": 1500,
+          "price": 1200,
+          "inventoryCount": 20,
+          "lowStockThreshold": 10,
+          "isActive": true,
+          "_id": "6b0dafd31798d800fdfb500f",
+          "createdAt": "2026-11-30T17:18:11.884Z",
+          "updatedAt": "2026-11-30T17:18:11.884Z",
+          "__v": 0,
+          "pricePaise": 120000,
+          "compareAtPricePaise": 150000,
+          "stockQuantity": 17
+        }
+      ],
+      "category": "Men's Innerwear",
+      "categorySlug": "mens-innerwear"
+    },
+    {
+      "_id": "6b0dafd31798d800fdfb4f63",
+      "name": "Test Bamboo Hoodie",
+      "slug": "test-bamboo-hoodie-1796059091253",
+      "categoryIds": [
+        "6b05836fbcb6b6b43c132531"
+      ],
+      "fabricType": "bamboo",
+      "fabricComposition": [
+        {
+          "fibre": "Organic Bamboo Viscose",
+          "percentage": 100
+        }
+      ],
+      "shortDescription": "",
+      "description": "",
+      "materialDetails": "",
+      "careInstructions": [
+        "Machine wash cold gentle"
+      ],
+      "badge": "",
+      "images": [
+        {
+          "url": "/images/products/heelium-men-tee-black.png",
+          "publicId": "",
+          "altText": "Test Bamboo Hoodie image 1",
+          "isPrimary": true,
+          "sortOrder": 0
+        }
+      ],
+      "rating": 4.8,
+      "reviewsCount": 0,
+      "status": "archived",
+      "faqs": [],
+      "createdAt": "2026-11-30T17:18:11.269Z",
+      "updatedAt": "2026-11-30T17:18:11.269Z",
+      "__v": 0,
+      "variants": [
+        {
+          "productId": "6b0dafd31798d800fdfb4f63",
+          "sku": "TEST-HD-1796059091253",
+          "size": "M",
+          "color": {
+            "name": "Sage",
+            "hex": "#8FA888"
+          },
+          "mrp": 2199,
+          "price": 1399,
+          "inventoryCount": 15,
+          "lowStockThreshold": 10,
+          "isActive": true,
+          "_id": "6b0dafd31798d800fdfb4f65",
+          "createdAt": "2026-11-30T17:18:11.272Z",
+          "updatedAt": "2026-11-30T17:18:11.272Z",
+          "__v": 0,
+          "pricePaise": 139900,
+          "compareAtPricePaise": 219900,
+          "stockQuantity": 25
+        }
+      ]
+    },
+    {
+      "_id": "6b0dad3e91a91adf5958d793",
+      "name": "Phase7 Bulk Test Shirt",
+      "slug": "p7-bulk-test-1796058430850",
+      "categoryIds": [
+        "6b05836fbcb6b6b43c132531"
+      ],
+      "fabricType": "hemp",
+      "fabricComposition": [
+        {
+          "fibre": "Heritage Hemp",
+          "percentage": 100
+        }
+      ],
+      "shortDescription": "",
+      "description": "",
+      "materialDetails": "",
+      "careInstructions": [
+        "Machine wash cold gentle"
+      ],
+      "badge": "",
+      "images": [
+        {
+          "url": "/images/products/heelium-men-tee-black.png",
+          "publicId": "",
+          "altText": "Phase7 Bulk Test Shirt image 1",
+          "isPrimary": true,
+          "sortOrder": 0
+        }
+      ],
+      "rating": 4.8,
+      "reviewsCount": 0,
+      "status": "draft",
+      "faqs": [],
+      "createdAt": "2026-11-30T17:07:10.871Z",
+      "updatedAt": "2026-11-30T17:07:10.871Z",
+      "__v": 0,
+      "variants": [
+        {
+          "productId": "6b0dad3e91a91adf5958d793",
+          "sku": "P7-A-1796058430850",
+          "size": "S",
+          "color": {
+            "name": "Ivory",
+            "hex": "#F2EFE8"
+          },
+          "mrp": 1500,
+          "price": 1200,
+          "inventoryCount": 10,
+          "lowStockThreshold": 10,
+          "isActive": true,
+          "_id": "6b0dad3e91a91adf5958d795",
+          "createdAt": "2026-11-30T17:07:10.873Z",
+          "updatedAt": "2026-11-30T17:07:10.873Z",
+          "__v": 0,
+          "pricePaise": 120000,
+          "compareAtPricePaise": 150000,
+          "stockQuantity": 15
+        },
+        {
+          "productId": "6b0dad3e91a91adf5958d793",
+          "sku": "P7-B-1796058430850",
+          "size": "M",
+          "color": {
+            "name": "Olive",
+            "hex": "#2B5741"
+          },
+          "mrp": 1500,
+          "price": 1200,
+          "inventoryCount": 20,
+          "lowStockThreshold": 10,
+          "isActive": true,
+          "_id": "6b0dad3e91a91adf5958d797",
+          "createdAt": "2026-11-30T17:07:10.875Z",
+          "updatedAt": "2026-11-30T17:07:10.875Z",
+          "__v": 0,
+          "pricePaise": 120000,
+          "compareAtPricePaise": 150000,
+          "stockQuantity": 17
+        }
+      ],
+      "category": "Men's Innerwear",
+      "categorySlug": "mens-innerwear"
+    },
+    {
+      "_id": "6b0dad3e91a91adf5958d6eb",
+      "name": "Test Bamboo Hoodie",
+      "slug": "test-bamboo-hoodie-1796058430134",
+      "categoryIds": [
+        "6b05836fbcb6b6b43c132531"
+      ],
+      "fabricType": "bamboo",
+      "fabricComposition": [
+        {
+          "fibre": "Organic Bamboo Viscose",
+          "percentage": 100
+        }
+      ],
+      "shortDescription": "",
+      "description": "",
+      "materialDetails": "",
+      "careInstructions": [
+        "Machine wash cold gentle"
+      ],
+      "badge": "",
+      "images": [
+        {
+          "url": "/images/products/heelium-men-tee-black.png",
+          "publicId": "",
+          "altText": "Test Bamboo Hoodie image 1",
+          "isPrimary": true,
+          "sortOrder": 0
+        }
+      ],
+      "rating": 4.8,
+      "reviewsCount": 0,
+      "status": "archived",
+      "faqs": [],
+      "createdAt": "2026-11-30T17:07:10.150Z",
+      "updatedAt": "2026-11-30T17:07:10.150Z",
+      "__v": 0,
+      "variants": [
+        {
+          "productId": "6b0dad3e91a91adf5958d6eb",
+          "sku": "TEST-HD-1796058430134",
+          "size": "M",
+          "color": {
+            "name": "Sage",
+            "hex": "#8FA888"
+          },
+          "mrp": 2199,
+          "price": 1399,
+          "inventoryCount": 15,
+          "lowStockThreshold": 10,
+          "isActive": true,
+          "_id": "6b0dad3e91a91adf5958d6ed",
+          "createdAt": "2026-11-30T17:07:10.153Z",
+          "updatedAt": "2026-11-30T17:07:10.153Z",
+          "__v": 0,
+          "pricePaise": 139900,
+          "compareAtPricePaise": 219900,
+          "stockQuantity": 25
+        }
+      ]
+    },
+    {
+      "_id": "6b0da7df8be6c96367e54879",
+      "name": "Test Bamboo Hoodie",
+      "slug": "test-bamboo-hoodie-1796057055959",
+      "categoryIds": [
+        "6b05836fbcb6b6b43c132531"
+      ],
+      "fabricType": "bamboo",
+      "fabricComposition": [
+        {
+          "fibre": "Organic Bamboo Viscose",
+          "percentage": 100
+        }
+      ],
+      "shortDescription": "",
+      "description": "",
+      "materialDetails": "",
+      "careInstructions": [
+        "Machine wash cold gentle"
+      ],
+      "badge": "",
+      "images": [
+        {
+          "url": "/images/products/heelium-men-tee-black.png",
+          "publicId": "",
+          "altText": "Test Bamboo Hoodie image 1",
+          "isPrimary": true,
+          "sortOrder": 0
+        }
+      ],
+      "rating": 4.8,
+      "reviewsCount": 0,
+      "status": "archived",
+      "faqs": [],
+      "createdAt": "2026-11-30T16:44:15.983Z",
+      "updatedAt": "2026-11-30T16:44:15.983Z",
+      "__v": 0,
+      "variants": [
+        {
+          "productId": "6b0da7df8be6c96367e54879",
+          "sku": "TEST-HD-1796057055959",
+          "size": "M",
+          "color": {
+            "name": "Sage",
+            "hex": "#8FA888"
+          },
+          "mrp": 2199,
+          "price": 1399,
+          "inventoryCount": 15,
+          "lowStockThreshold": 10,
+          "isActive": true,
+          "_id": "6b0da7df8be6c96367e5487b",
+          "createdAt": "2026-11-30T16:44:15.987Z",
+          "updatedAt": "2026-11-30T16:44:15.987Z",
+          "__v": 0,
+          "pricePaise": 139900,
+          "compareAtPricePaise": 219900,
+          "stockQuantity": 25
+        }
+      ]
+    },
+    {
+      "_id": "6b0d9a3495953968b1e2dea0",
+      "name": "Test Bamboo Hoodie",
+      "slug": "test-bamboo-hoodie-1796053556130",
+      "categoryIds": [
+        "6b05836fbcb6b6b43c132531"
+      ],
+      "fabricType": "bamboo",
+      "fabricComposition": [
+        {
+          "fibre": "Organic Bamboo Viscose",
+          "percentage": 100
+        }
+      ],
+      "shortDescription": "",
+      "description": "",
+      "materialDetails": "",
+      "careInstructions": [
+        "Machine wash cold gentle"
+      ],
+      "badge": "",
+      "images": [
+        {
+          "url": "/images/products/heelium-men-tee-black.png",
+          "publicId": "",
+          "altText": "Test Bamboo Hoodie image 1",
+          "isPrimary": true,
+          "sortOrder": 0
+        }
+      ],
+      "rating": 4.8,
+      "reviewsCount": 0,
+      "status": "archived",
+      "faqs": [],
+      "createdAt": "2026-11-30T15:45:56.149Z",
+      "updatedAt": "2026-11-30T15:45:56.149Z",
+      "__v": 0,
+      "variants": [
+        {
+          "productId": "6b0d9a3495953968b1e2dea0",
+          "sku": "TEST-HD-1796053556130",
+          "size": "M",
+          "color": {
+            "name": "Sage",
+            "hex": "#8FA888"
+          },
+          "mrp": 2199,
+          "price": 1399,
+          "inventoryCount": 15,
+          "lowStockThreshold": 10,
+          "isActive": true,
+          "_id": "6b0d9a3495953968b1e2dea2",
+          "createdAt": "2026-11-30T15:45:56.153Z",
+          "updatedAt": "2026-11-30T15:45:56.153Z",
+          "__v": 0,
+          "pricePaise": 139900,
+          "compareAtPricePaise": 219900,
+          "stockQuantity": 25
+        }
+      ]
+    },
+    {
       "_id": "6b05836fbcb6b6b43c132546",
       "name": "Bamboo Round Neck T-shirt for Men",
       "slug": "bamboo-round-neck-tshirt-men",
@@ -70,24 +627,28 @@
       "images": [
         {
           "url": "/images/products/heelium-men-tee-black.png",
+          "publicId": "",
           "altText": "Bamboo Round Neck T-shirt for Men image 1",
           "isPrimary": true,
           "sortOrder": 0
         },
         {
           "url": "/images/products/heelium-men-tee-grey.png",
+          "publicId": "",
           "altText": "Bamboo Round Neck T-shirt for Men image 2",
           "isPrimary": false,
           "sortOrder": 1
         },
         {
           "url": "/images/products/heelium-men-tee-blue.png",
+          "publicId": "",
           "altText": "Bamboo Round Neck T-shirt for Men image 3",
           "isPrimary": false,
           "sortOrder": 2
         },
         {
           "url": "/images/products/heelium-men-tee-white.png",
+          "publicId": "",
           "altText": "Bamboo Round Neck T-shirt for Men image 4",
           "isPrimary": false,
           "sortOrder": 3
@@ -131,10 +692,10 @@
           },
           "mrp": 1999,
           "price": 990,
-          "inventoryCount": 60,
+          "inventoryCount": 42,
           "lowStockThreshold": 10,
           "isActive": true,
-          "stockQuantity": 50
+          "stockQuantity": 42
         },
         {
           "_id": "6b05836fbcb6b6b43c13254a",
@@ -3687,7 +4248,8 @@
           "price": 799,
           "inventoryCount": 60,
           "lowStockThreshold": 10,
-          "isActive": true
+          "isActive": true,
+          "stockQuantity": null
         },
         {
           "_id": "6b058370bcb6b6b43c1326c0",
@@ -3702,7 +4264,8 @@
           "price": 799,
           "inventoryCount": 60,
           "lowStockThreshold": 10,
-          "isActive": true
+          "isActive": true,
+          "stockQuantity": null
         },
         {
           "_id": "6b058370bcb6b6b43c1326c2",
@@ -3749,6 +4312,7 @@
       "images": [
         {
           "url": "/images/products/heelium-women-brief-pack3.webp",
+          "publicId": "",
           "altText": "Bamboo Underwear Brief for Women (Pack of 3) image 1",
           "isPrimary": true,
           "sortOrder": 0
@@ -3812,7 +4376,8 @@
           "price": 1099,
           "inventoryCount": 60,
           "lowStockThreshold": 10,
-          "isActive": true
+          "isActive": true,
+          "stockQuantity": null
         },
         {
           "_id": "6b058370bcb6b6b43c1326cc",
@@ -3827,7 +4392,8 @@
           "price": 1099,
           "inventoryCount": 60,
           "lowStockThreshold": 10,
-          "isActive": true
+          "isActive": true,
+          "stockQuantity": null
         },
         {
           "_id": "6b058370bcb6b6b43c1326ce",
@@ -3893,7 +4459,1047 @@
       ]
     }
   ],
+  "carts": {
+    "user_6b096403725c943471f654b0": {
+      "items": []
+    },
+    "user_6b05836fbcb6b6b43c132545": {
+      "items": []
+    },
+    "user_6b0d9a3395953968b1e2de38": {
+      "items": []
+    },
+    "user_6b0da7df8be6c96367e5480d": {
+      "items": []
+    },
+    "user_6b0dad3d91a91adf5958d67f": {
+      "items": []
+    },
+    "user_6b0dafd21798d800fdfb4ef7": {
+      "items": []
+    },
+    "user_6b0dc604295b069b4c50a106": {
+      "items": []
+    }
+  },
   "orders": [
+    {
+      "_id": "ord_1796064778605_ccsq6",
+      "orderNumber": "BH-7785761",
+      "userId": "6b05836fbcb6b6b43c132545",
+      "guestEmail": "customer@bamboohemp.com",
+      "items": [
+        {
+          "productId": "6b05836fbcb6b6b43c132546",
+          "variantId": "6b05836fbcb6b6b43c132548",
+          "sku": "BAMBOO-R-S-PIT",
+          "slug": "bamboo-round-neck-tshirt-men",
+          "name": "Bamboo Round Neck T-shirt for Men",
+          "size": "S",
+          "color": "Pitch Black",
+          "colour": "Pitch Black",
+          "price": 990,
+          "unitPriceRupees": 990,
+          "unitPricePaise": 99000,
+          "quantity": 1,
+          "lineTotalRupees": 990,
+          "lineTotalPaise": 99000,
+          "image": "/images/products/heelium-men-tee-black.png"
+        }
+      ],
+      "itemsSnapshot": [
+        {
+          "productId": "6b05836fbcb6b6b43c132546",
+          "variantId": "6b05836fbcb6b6b43c132548",
+          "sku": "BAMBOO-R-S-PIT",
+          "slug": "bamboo-round-neck-tshirt-men",
+          "name": "Bamboo Round Neck T-shirt for Men",
+          "size": "S",
+          "color": "Pitch Black",
+          "colour": "Pitch Black",
+          "price": 990,
+          "unitPriceRupees": 990,
+          "unitPricePaise": 99000,
+          "quantity": 1,
+          "lineTotalRupees": 990,
+          "lineTotalPaise": 99000,
+          "image": "/images/products/heelium-men-tee-black.png"
+        }
+      ],
+      "shippingAddress": {
+        "recipientName": "Priya Sharma",
+        "addressLine1": "42 Lotus Enclave",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "postalCode": "560038",
+        "country": "India",
+        "phone": "+91 9123456789"
+      },
+      "addressSnapshot": {
+        "recipientName": "Priya Sharma",
+        "addressLine1": "42 Lotus Enclave",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "postalCode": "560038",
+        "country": "India",
+        "phone": "+91 9123456789"
+      },
+      "deliveryInstructions": "",
+      "deliveryMethod": "standard",
+      "subtotal": 990,
+      "subtotalPaise": 99000,
+      "subtotalRupees": 990,
+      "discount": 0,
+      "discountPaise": 0,
+      "discountRupees": 0,
+      "couponCode": "",
+      "shippingFee": 99,
+      "shippingPaise": 9900,
+      "shippingFeeRupees": 99,
+      "codFee": 0,
+      "totalPaise": 108900,
+      "totalAmount": 1089,
+      "currency": "INR",
+      "paymentMethod": "Cash on Delivery (COD)",
+      "paymentStatus": "Pending",
+      "orderStatus": "Placed",
+      "trackingNumber": "BD-134361835IN",
+      "courierPartner": "BlueDart Express",
+      "createdAt": "2026-11-30T18:52:58.605Z"
+    },
+    {
+      "_id": "ord_1796064773419_wh7yu",
+      "orderNumber": "BH-7733587",
+      "userId": "6b0dc604295b069b4c50a106",
+      "guestEmail": "test_user_1796064772881@bamboohemp.com",
+      "items": [
+        {
+          "productId": "6b05836fbcb6b6b43c132546",
+          "variantId": "6b05836fbcb6b6b43c132548",
+          "sku": "BAMBOO-R-S-PIT",
+          "slug": "bamboo-round-neck-tshirt-men",
+          "name": "Bamboo Round Neck T-shirt for Men",
+          "size": "S",
+          "color": "Pitch Black",
+          "colour": "Pitch Black",
+          "price": 990,
+          "unitPriceRupees": 990,
+          "unitPricePaise": 99000,
+          "quantity": 2,
+          "lineTotalRupees": 1980,
+          "lineTotalPaise": 198000,
+          "image": "/images/products/heelium-men-tee-black.png"
+        }
+      ],
+      "itemsSnapshot": [
+        {
+          "productId": "6b05836fbcb6b6b43c132546",
+          "variantId": "6b05836fbcb6b6b43c132548",
+          "sku": "BAMBOO-R-S-PIT",
+          "slug": "bamboo-round-neck-tshirt-men",
+          "name": "Bamboo Round Neck T-shirt for Men",
+          "size": "S",
+          "color": "Pitch Black",
+          "colour": "Pitch Black",
+          "price": 990,
+          "unitPriceRupees": 990,
+          "unitPricePaise": 99000,
+          "quantity": 2,
+          "lineTotalRupees": 1980,
+          "lineTotalPaise": 198000,
+          "image": "/images/products/heelium-men-tee-black.png"
+        }
+      ],
+      "shippingAddress": {
+        "recipientName": "Test Developer",
+        "addressLine1": "123 Green Lane",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "postalCode": "560001",
+        "country": "India",
+        "phone": "9999900000"
+      },
+      "addressSnapshot": {
+        "recipientName": "Test Developer",
+        "addressLine1": "123 Green Lane",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "postalCode": "560001",
+        "country": "India",
+        "phone": "9999900000"
+      },
+      "deliveryInstructions": "",
+      "deliveryMethod": "express",
+      "subtotal": 1980,
+      "subtotalPaise": 198000,
+      "subtotalRupees": 1980,
+      "discount": 198,
+      "discountPaise": 19800,
+      "discountRupees": 198,
+      "couponCode": "WELCOME10",
+      "shippingFee": 149,
+      "shippingPaise": 14900,
+      "shippingFeeRupees": 149,
+      "codFee": 49,
+      "totalPaise": 198000,
+      "totalAmount": 1980,
+      "currency": "INR",
+      "paymentMethod": "cod",
+      "paymentStatus": "Pending",
+      "orderStatus": "Placed",
+      "trackingNumber": "BD-647981909IN",
+      "courierPartner": "BlueDart Express",
+      "createdAt": "2026-11-30T18:52:53.419Z"
+    },
+    {
+      "_id": "ord_1796059095669_gulsna",
+      "orderNumber": "BH-0956442",
+      "userId": "6b05836fbcb6b6b43c132545",
+      "guestEmail": "customer@bamboohemp.com",
+      "items": [
+        {
+          "productId": "6b05836fbcb6b6b43c132546",
+          "variantId": "6b05836fbcb6b6b43c132548",
+          "sku": "BAMBOO-R-S-PIT",
+          "slug": "bamboo-round-neck-tshirt-men",
+          "name": "Bamboo Round Neck T-shirt for Men",
+          "size": "S",
+          "color": "Pitch Black",
+          "colour": "Pitch Black",
+          "price": 990,
+          "unitPriceRupees": 990,
+          "unitPricePaise": 99000,
+          "quantity": 1,
+          "lineTotalRupees": 990,
+          "lineTotalPaise": 99000,
+          "image": "/images/products/heelium-men-tee-black.png"
+        }
+      ],
+      "itemsSnapshot": [
+        {
+          "productId": "6b05836fbcb6b6b43c132546",
+          "variantId": "6b05836fbcb6b6b43c132548",
+          "sku": "BAMBOO-R-S-PIT",
+          "slug": "bamboo-round-neck-tshirt-men",
+          "name": "Bamboo Round Neck T-shirt for Men",
+          "size": "S",
+          "color": "Pitch Black",
+          "colour": "Pitch Black",
+          "price": 990,
+          "unitPriceRupees": 990,
+          "unitPricePaise": 99000,
+          "quantity": 1,
+          "lineTotalRupees": 990,
+          "lineTotalPaise": 99000,
+          "image": "/images/products/heelium-men-tee-black.png"
+        }
+      ],
+      "shippingAddress": {
+        "recipientName": "Priya Sharma",
+        "addressLine1": "42 Lotus Enclave",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "postalCode": "560038",
+        "country": "India",
+        "phone": "+91 9123456789"
+      },
+      "addressSnapshot": {
+        "recipientName": "Priya Sharma",
+        "addressLine1": "42 Lotus Enclave",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "postalCode": "560038",
+        "country": "India",
+        "phone": "+91 9123456789"
+      },
+      "deliveryInstructions": "",
+      "deliveryMethod": "standard",
+      "subtotal": 990,
+      "subtotalPaise": 99000,
+      "subtotalRupees": 990,
+      "discount": 0,
+      "discountPaise": 0,
+      "discountRupees": 0,
+      "couponCode": "",
+      "shippingFee": 99,
+      "shippingPaise": 9900,
+      "shippingFeeRupees": 99,
+      "codFee": 0,
+      "totalPaise": 108900,
+      "totalAmount": 1089,
+      "currency": "INR",
+      "paymentMethod": "Cash on Delivery (COD)",
+      "paymentStatus": "Pending",
+      "orderStatus": "Placed",
+      "trackingNumber": "BD-475495140IN",
+      "courierPartner": "BlueDart Express",
+      "createdAt": "2026-11-30T17:18:15.669Z"
+    },
+    {
+      "_id": "ord_1796059090755_sm0q1s",
+      "orderNumber": "BH-0907237",
+      "userId": "6b0dafd21798d800fdfb4ef7",
+      "guestEmail": "test_user_1796059090287@bamboohemp.com",
+      "items": [
+        {
+          "productId": "6b05836fbcb6b6b43c132546",
+          "variantId": "6b05836fbcb6b6b43c132548",
+          "sku": "BAMBOO-R-S-PIT",
+          "slug": "bamboo-round-neck-tshirt-men",
+          "name": "Bamboo Round Neck T-shirt for Men",
+          "size": "S",
+          "color": "Pitch Black",
+          "colour": "Pitch Black",
+          "price": 990,
+          "unitPriceRupees": 990,
+          "unitPricePaise": 99000,
+          "quantity": 2,
+          "lineTotalRupees": 1980,
+          "lineTotalPaise": 198000,
+          "image": "/images/products/heelium-men-tee-black.png"
+        }
+      ],
+      "itemsSnapshot": [
+        {
+          "productId": "6b05836fbcb6b6b43c132546",
+          "variantId": "6b05836fbcb6b6b43c132548",
+          "sku": "BAMBOO-R-S-PIT",
+          "slug": "bamboo-round-neck-tshirt-men",
+          "name": "Bamboo Round Neck T-shirt for Men",
+          "size": "S",
+          "color": "Pitch Black",
+          "colour": "Pitch Black",
+          "price": 990,
+          "unitPriceRupees": 990,
+          "unitPricePaise": 99000,
+          "quantity": 2,
+          "lineTotalRupees": 1980,
+          "lineTotalPaise": 198000,
+          "image": "/images/products/heelium-men-tee-black.png"
+        }
+      ],
+      "shippingAddress": {
+        "recipientName": "Test Developer",
+        "addressLine1": "123 Green Lane",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "postalCode": "560001",
+        "country": "India",
+        "phone": "9999900000"
+      },
+      "addressSnapshot": {
+        "recipientName": "Test Developer",
+        "addressLine1": "123 Green Lane",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "postalCode": "560001",
+        "country": "India",
+        "phone": "9999900000"
+      },
+      "deliveryInstructions": "",
+      "deliveryMethod": "express",
+      "subtotal": 1980,
+      "subtotalPaise": 198000,
+      "subtotalRupees": 1980,
+      "discount": 198,
+      "discountPaise": 19800,
+      "discountRupees": 198,
+      "couponCode": "WELCOME10",
+      "shippingFee": 149,
+      "shippingPaise": 14900,
+      "shippingFeeRupees": 149,
+      "codFee": 49,
+      "totalPaise": 198000,
+      "totalAmount": 1980,
+      "currency": "INR",
+      "paymentMethod": "cod",
+      "paymentStatus": "Pending",
+      "orderStatus": "Placed",
+      "trackingNumber": "BD-896470563IN",
+      "courierPartner": "BlueDart Express",
+      "createdAt": "2026-11-30T17:18:10.755Z"
+    },
+    {
+      "_id": "ord_1796058459762_xklsda",
+      "orderNumber": "BH-4597365",
+      "userId": "6b05836fbcb6b6b43c132545",
+      "guestEmail": "customer@bamboohemp.com",
+      "items": [
+        {
+          "productId": "6b05836fbcb6b6b43c132546",
+          "variantId": "6b05836fbcb6b6b43c132548",
+          "sku": "BAMBOO-R-S-PIT",
+          "slug": "bamboo-round-neck-tshirt-men",
+          "name": "Bamboo Round Neck T-shirt for Men",
+          "size": "S",
+          "color": "Pitch Black",
+          "colour": "Pitch Black",
+          "price": 990,
+          "unitPriceRupees": 990,
+          "unitPricePaise": 99000,
+          "quantity": 1,
+          "lineTotalRupees": 990,
+          "lineTotalPaise": 99000,
+          "image": "/images/products/heelium-men-tee-black.png"
+        }
+      ],
+      "itemsSnapshot": [
+        {
+          "productId": "6b05836fbcb6b6b43c132546",
+          "variantId": "6b05836fbcb6b6b43c132548",
+          "sku": "BAMBOO-R-S-PIT",
+          "slug": "bamboo-round-neck-tshirt-men",
+          "name": "Bamboo Round Neck T-shirt for Men",
+          "size": "S",
+          "color": "Pitch Black",
+          "colour": "Pitch Black",
+          "price": 990,
+          "unitPriceRupees": 990,
+          "unitPricePaise": 99000,
+          "quantity": 1,
+          "lineTotalRupees": 990,
+          "lineTotalPaise": 99000,
+          "image": "/images/products/heelium-men-tee-black.png"
+        }
+      ],
+      "shippingAddress": {
+        "recipientName": "Priya Sharma",
+        "addressLine1": "42 Lotus Enclave",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "postalCode": "560038",
+        "country": "India",
+        "phone": "+91 9123456789"
+      },
+      "addressSnapshot": {
+        "recipientName": "Priya Sharma",
+        "addressLine1": "42 Lotus Enclave",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "postalCode": "560038",
+        "country": "India",
+        "phone": "+91 9123456789"
+      },
+      "deliveryInstructions": "",
+      "deliveryMethod": "standard",
+      "subtotal": 990,
+      "subtotalPaise": 99000,
+      "subtotalRupees": 990,
+      "discount": 0,
+      "discountPaise": 0,
+      "discountRupees": 0,
+      "couponCode": "",
+      "shippingFee": 99,
+      "shippingPaise": 9900,
+      "shippingFeeRupees": 99,
+      "codFee": 0,
+      "totalPaise": 108900,
+      "totalAmount": 1089,
+      "currency": "INR",
+      "paymentMethod": "Cash on Delivery (COD)",
+      "paymentStatus": "Pending",
+      "orderStatus": "Placed",
+      "trackingNumber": "BD-152602747IN",
+      "courierPartner": "BlueDart Express",
+      "createdAt": "2026-11-30T17:07:39.762Z"
+    },
+    {
+      "_id": "ord_1796058429640_93exed",
+      "orderNumber": "BH-4296032",
+      "userId": "6b0dad3d91a91adf5958d67f",
+      "guestEmail": "test_user_1796058429146@bamboohemp.com",
+      "items": [
+        {
+          "productId": "6b05836fbcb6b6b43c132546",
+          "variantId": "6b05836fbcb6b6b43c132548",
+          "sku": "BAMBOO-R-S-PIT",
+          "slug": "bamboo-round-neck-tshirt-men",
+          "name": "Bamboo Round Neck T-shirt for Men",
+          "size": "S",
+          "color": "Pitch Black",
+          "colour": "Pitch Black",
+          "price": 990,
+          "unitPriceRupees": 990,
+          "unitPricePaise": 99000,
+          "quantity": 2,
+          "lineTotalRupees": 1980,
+          "lineTotalPaise": 198000,
+          "image": "/images/products/heelium-men-tee-black.png"
+        }
+      ],
+      "itemsSnapshot": [
+        {
+          "productId": "6b05836fbcb6b6b43c132546",
+          "variantId": "6b05836fbcb6b6b43c132548",
+          "sku": "BAMBOO-R-S-PIT",
+          "slug": "bamboo-round-neck-tshirt-men",
+          "name": "Bamboo Round Neck T-shirt for Men",
+          "size": "S",
+          "color": "Pitch Black",
+          "colour": "Pitch Black",
+          "price": 990,
+          "unitPriceRupees": 990,
+          "unitPricePaise": 99000,
+          "quantity": 2,
+          "lineTotalRupees": 1980,
+          "lineTotalPaise": 198000,
+          "image": "/images/products/heelium-men-tee-black.png"
+        }
+      ],
+      "shippingAddress": {
+        "recipientName": "Test Developer",
+        "addressLine1": "123 Green Lane",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "postalCode": "560001",
+        "country": "India",
+        "phone": "9999900000"
+      },
+      "addressSnapshot": {
+        "recipientName": "Test Developer",
+        "addressLine1": "123 Green Lane",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "postalCode": "560001",
+        "country": "India",
+        "phone": "9999900000"
+      },
+      "deliveryInstructions": "",
+      "deliveryMethod": "express",
+      "subtotal": 1980,
+      "subtotalPaise": 198000,
+      "subtotalRupees": 1980,
+      "discount": 198,
+      "discountPaise": 19800,
+      "discountRupees": 198,
+      "couponCode": "WELCOME10",
+      "shippingFee": 149,
+      "shippingPaise": 14900,
+      "shippingFeeRupees": 149,
+      "codFee": 49,
+      "totalPaise": 198000,
+      "totalAmount": 1980,
+      "currency": "INR",
+      "paymentMethod": "cod",
+      "paymentStatus": "Pending",
+      "orderStatus": "Placed",
+      "trackingNumber": "BD-910714826IN",
+      "courierPartner": "BlueDart Express",
+      "createdAt": "2026-11-30T17:07:09.640Z"
+    },
+    {
+      "_id": "ord_1796057127929_b602zk",
+      "orderNumber": "BH-1279044",
+      "userId": "6b05836fbcb6b6b43c132545",
+      "guestEmail": "customer@bamboohemp.com",
+      "items": [
+        {
+          "productId": "6b05836fbcb6b6b43c132546",
+          "variantId": "6b05836fbcb6b6b43c132548",
+          "sku": "BAMBOO-R-S-PIT",
+          "slug": "bamboo-round-neck-tshirt-men",
+          "name": "Bamboo Round Neck T-shirt for Men",
+          "size": "S",
+          "color": "Pitch Black",
+          "colour": "Pitch Black",
+          "price": 990,
+          "unitPriceRupees": 990,
+          "unitPricePaise": 99000,
+          "quantity": 1,
+          "lineTotalRupees": 990,
+          "lineTotalPaise": 99000,
+          "image": "/images/products/heelium-men-tee-black.png"
+        }
+      ],
+      "itemsSnapshot": [
+        {
+          "productId": "6b05836fbcb6b6b43c132546",
+          "variantId": "6b05836fbcb6b6b43c132548",
+          "sku": "BAMBOO-R-S-PIT",
+          "slug": "bamboo-round-neck-tshirt-men",
+          "name": "Bamboo Round Neck T-shirt for Men",
+          "size": "S",
+          "color": "Pitch Black",
+          "colour": "Pitch Black",
+          "price": 990,
+          "unitPriceRupees": 990,
+          "unitPricePaise": 99000,
+          "quantity": 1,
+          "lineTotalRupees": 990,
+          "lineTotalPaise": 99000,
+          "image": "/images/products/heelium-men-tee-black.png"
+        }
+      ],
+      "shippingAddress": {
+        "recipientName": "Priya Sharma",
+        "addressLine1": "42 Lotus Enclave",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "postalCode": "560038",
+        "country": "India",
+        "phone": "+91 9123456789"
+      },
+      "addressSnapshot": {
+        "recipientName": "Priya Sharma",
+        "addressLine1": "42 Lotus Enclave",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "postalCode": "560038",
+        "country": "India",
+        "phone": "+91 9123456789"
+      },
+      "deliveryInstructions": "",
+      "deliveryMethod": "standard",
+      "subtotal": 990,
+      "subtotalPaise": 99000,
+      "subtotalRupees": 990,
+      "discount": 0,
+      "discountPaise": 0,
+      "discountRupees": 0,
+      "couponCode": "",
+      "shippingFee": 99,
+      "shippingPaise": 9900,
+      "shippingFeeRupees": 99,
+      "codFee": 0,
+      "totalPaise": 108900,
+      "totalAmount": 1089,
+      "currency": "INR",
+      "paymentMethod": "Cash on Delivery (COD)",
+      "paymentStatus": "Pending",
+      "orderStatus": "Placed",
+      "trackingNumber": "BD-119285843IN",
+      "courierPartner": "BlueDart Express",
+      "createdAt": "2026-11-30T16:45:27.930Z"
+    },
+    {
+      "_id": "ord_1796057055454_noes8",
+      "orderNumber": "BH-0554142",
+      "userId": "6b0da7df8be6c96367e5480d",
+      "guestEmail": "test_user_1796057054958@bamboohemp.com",
+      "items": [
+        {
+          "productId": "6b05836fbcb6b6b43c132546",
+          "variantId": "6b05836fbcb6b6b43c132548",
+          "sku": "BAMBOO-R-S-PIT",
+          "slug": "bamboo-round-neck-tshirt-men",
+          "name": "Bamboo Round Neck T-shirt for Men",
+          "size": "S",
+          "color": "Pitch Black",
+          "colour": "Pitch Black",
+          "price": 990,
+          "unitPriceRupees": 990,
+          "unitPricePaise": 99000,
+          "quantity": 2,
+          "lineTotalRupees": 1980,
+          "lineTotalPaise": 198000,
+          "image": "/images/products/heelium-men-tee-black.png"
+        }
+      ],
+      "itemsSnapshot": [
+        {
+          "productId": "6b05836fbcb6b6b43c132546",
+          "variantId": "6b05836fbcb6b6b43c132548",
+          "sku": "BAMBOO-R-S-PIT",
+          "slug": "bamboo-round-neck-tshirt-men",
+          "name": "Bamboo Round Neck T-shirt for Men",
+          "size": "S",
+          "color": "Pitch Black",
+          "colour": "Pitch Black",
+          "price": 990,
+          "unitPriceRupees": 990,
+          "unitPricePaise": 99000,
+          "quantity": 2,
+          "lineTotalRupees": 1980,
+          "lineTotalPaise": 198000,
+          "image": "/images/products/heelium-men-tee-black.png"
+        }
+      ],
+      "shippingAddress": {
+        "recipientName": "Test Developer",
+        "addressLine1": "123 Green Lane",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "postalCode": "560001",
+        "country": "India",
+        "phone": "9999900000"
+      },
+      "addressSnapshot": {
+        "recipientName": "Test Developer",
+        "addressLine1": "123 Green Lane",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "postalCode": "560001",
+        "country": "India",
+        "phone": "9999900000"
+      },
+      "deliveryInstructions": "",
+      "deliveryMethod": "express",
+      "subtotal": 1980,
+      "subtotalPaise": 198000,
+      "subtotalRupees": 1980,
+      "discount": 198,
+      "discountPaise": 19800,
+      "discountRupees": 198,
+      "couponCode": "WELCOME10",
+      "shippingFee": 149,
+      "shippingPaise": 14900,
+      "shippingFeeRupees": 149,
+      "codFee": 49,
+      "totalPaise": 198000,
+      "totalAmount": 1980,
+      "currency": "INR",
+      "paymentMethod": "cod",
+      "paymentStatus": "Pending",
+      "orderStatus": "Placed",
+      "trackingNumber": "BD-881583189IN",
+      "courierPartner": "BlueDart Express",
+      "createdAt": "2026-11-30T16:44:15.454Z"
+    },
+    {
+      "_id": "ord_1796053589726_ftwb8j",
+      "orderNumber": "BH-5897074",
+      "userId": "6b05836fbcb6b6b43c132545",
+      "guestEmail": "customer@bamboohemp.com",
+      "items": [
+        {
+          "productId": "6b05836fbcb6b6b43c132546",
+          "variantId": "6b05836fbcb6b6b43c132548",
+          "sku": "BAMBOO-R-S-PIT",
+          "slug": "bamboo-round-neck-tshirt-men",
+          "name": "Bamboo Round Neck T-shirt for Men",
+          "size": "S",
+          "color": "Pitch Black",
+          "colour": "Pitch Black",
+          "price": 990,
+          "unitPriceRupees": 990,
+          "unitPricePaise": 99000,
+          "quantity": 1,
+          "lineTotalRupees": 990,
+          "lineTotalPaise": 99000,
+          "image": "/images/products/heelium-men-tee-black.png"
+        }
+      ],
+      "itemsSnapshot": [
+        {
+          "productId": "6b05836fbcb6b6b43c132546",
+          "variantId": "6b05836fbcb6b6b43c132548",
+          "sku": "BAMBOO-R-S-PIT",
+          "slug": "bamboo-round-neck-tshirt-men",
+          "name": "Bamboo Round Neck T-shirt for Men",
+          "size": "S",
+          "color": "Pitch Black",
+          "colour": "Pitch Black",
+          "price": 990,
+          "unitPriceRupees": 990,
+          "unitPricePaise": 99000,
+          "quantity": 1,
+          "lineTotalRupees": 990,
+          "lineTotalPaise": 99000,
+          "image": "/images/products/heelium-men-tee-black.png"
+        }
+      ],
+      "shippingAddress": {
+        "recipientName": "Priya Sharma",
+        "addressLine1": "42 Lotus Enclave",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "postalCode": "560038",
+        "country": "India",
+        "phone": "+91 9123456789"
+      },
+      "addressSnapshot": {
+        "recipientName": "Priya Sharma",
+        "addressLine1": "42 Lotus Enclave",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "postalCode": "560038",
+        "country": "India",
+        "phone": "+91 9123456789"
+      },
+      "deliveryInstructions": "",
+      "deliveryMethod": "standard",
+      "subtotal": 990,
+      "subtotalPaise": 99000,
+      "subtotalRupees": 990,
+      "discount": 0,
+      "discountPaise": 0,
+      "discountRupees": 0,
+      "couponCode": "",
+      "shippingFee": 99,
+      "shippingPaise": 9900,
+      "shippingFeeRupees": 99,
+      "codFee": 0,
+      "totalPaise": 108900,
+      "totalAmount": 1089,
+      "currency": "INR",
+      "paymentMethod": "Cash on Delivery (COD)",
+      "paymentStatus": "Pending",
+      "orderStatus": "Placed",
+      "trackingNumber": "BD-968512431IN",
+      "courierPartner": "BlueDart Express",
+      "createdAt": "2026-11-30T15:46:29.726Z"
+    },
+    {
+      "_id": "ord_1796053555678_dyz1q",
+      "orderNumber": "BH-5556468",
+      "userId": "6b0d9a3395953968b1e2de38",
+      "guestEmail": "test_user_1796053555161@bamboohemp.com",
+      "items": [
+        {
+          "productId": "6b05836fbcb6b6b43c132546",
+          "variantId": "6b05836fbcb6b6b43c132548",
+          "sku": "BAMBOO-R-S-PIT",
+          "slug": "bamboo-round-neck-tshirt-men",
+          "name": "Bamboo Round Neck T-shirt for Men",
+          "size": "S",
+          "color": "Pitch Black",
+          "colour": "Pitch Black",
+          "price": 990,
+          "unitPriceRupees": 990,
+          "unitPricePaise": 99000,
+          "quantity": 2,
+          "lineTotalRupees": 1980,
+          "lineTotalPaise": 198000,
+          "image": "/images/products/heelium-men-tee-black.png"
+        }
+      ],
+      "itemsSnapshot": [
+        {
+          "productId": "6b05836fbcb6b6b43c132546",
+          "variantId": "6b05836fbcb6b6b43c132548",
+          "sku": "BAMBOO-R-S-PIT",
+          "slug": "bamboo-round-neck-tshirt-men",
+          "name": "Bamboo Round Neck T-shirt for Men",
+          "size": "S",
+          "color": "Pitch Black",
+          "colour": "Pitch Black",
+          "price": 990,
+          "unitPriceRupees": 990,
+          "unitPricePaise": 99000,
+          "quantity": 2,
+          "lineTotalRupees": 1980,
+          "lineTotalPaise": 198000,
+          "image": "/images/products/heelium-men-tee-black.png"
+        }
+      ],
+      "shippingAddress": {
+        "recipientName": "Test Developer",
+        "addressLine1": "123 Green Lane",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "postalCode": "560001",
+        "country": "India",
+        "phone": "9999900000"
+      },
+      "addressSnapshot": {
+        "recipientName": "Test Developer",
+        "addressLine1": "123 Green Lane",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "postalCode": "560001",
+        "country": "India",
+        "phone": "9999900000"
+      },
+      "deliveryInstructions": "",
+      "deliveryMethod": "express",
+      "subtotal": 1980,
+      "subtotalPaise": 198000,
+      "subtotalRupees": 1980,
+      "discount": 198,
+      "discountPaise": 19800,
+      "discountRupees": 198,
+      "couponCode": "WELCOME10",
+      "shippingFee": 149,
+      "shippingPaise": 14900,
+      "shippingFeeRupees": 149,
+      "codFee": 49,
+      "totalPaise": 198000,
+      "totalAmount": 1980,
+      "currency": "INR",
+      "paymentMethod": "cod",
+      "paymentStatus": "Pending",
+      "orderStatus": "Placed",
+      "trackingNumber": "BD-872348377IN",
+      "courierPartner": "BlueDart Express",
+      "createdAt": "2026-11-30T15:45:55.678Z"
+    },
+    {
+      "_id": "ord_1795777597522_xj1nq",
+      "orderNumber": "BH-597487",
+      "userId": "6b05836fbcb6b6b43c132545",
+      "guestEmail": "customer@bamboohemp.com",
+      "items": [
+        {
+          "productId": "6b05836fbcb6b6b43c132546",
+          "variantId": "6b05836fbcb6b6b43c132548",
+          "sku": "BAMBOO-R-S-PIT",
+          "slug": "bamboo-round-neck-tshirt-men",
+          "name": "Bamboo Round Neck T-shirt for Men",
+          "size": "S",
+          "color": "Pitch Black",
+          "colour": "Pitch Black",
+          "price": 990,
+          "unitPriceRupees": 990,
+          "unitPricePaise": 99000,
+          "quantity": 1,
+          "lineTotalRupees": 990,
+          "lineTotalPaise": 99000,
+          "image": "/images/products/heelium-men-tee-black.png"
+        }
+      ],
+      "itemsSnapshot": [
+        {
+          "productId": "6b05836fbcb6b6b43c132546",
+          "variantId": "6b05836fbcb6b6b43c132548",
+          "sku": "BAMBOO-R-S-PIT",
+          "slug": "bamboo-round-neck-tshirt-men",
+          "name": "Bamboo Round Neck T-shirt for Men",
+          "size": "S",
+          "color": "Pitch Black",
+          "colour": "Pitch Black",
+          "price": 990,
+          "unitPriceRupees": 990,
+          "unitPricePaise": 99000,
+          "quantity": 1,
+          "lineTotalRupees": 990,
+          "lineTotalPaise": 99000,
+          "image": "/images/products/heelium-men-tee-black.png"
+        }
+      ],
+      "shippingAddress": {
+        "recipientName": "Priya Sharma",
+        "addressLine1": "42 Lotus Enclave",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "postalCode": "560038",
+        "country": "India",
+        "phone": "+91 9123456789"
+      },
+      "addressSnapshot": {
+        "recipientName": "Priya Sharma",
+        "addressLine1": "42 Lotus Enclave",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "postalCode": "560038",
+        "country": "India",
+        "phone": "+91 9123456789"
+      },
+      "deliveryInstructions": "",
+      "deliveryMethod": "standard",
+      "subtotal": 990,
+      "subtotalPaise": 99000,
+      "subtotalRupees": 990,
+      "discount": 0,
+      "discountPaise": 0,
+      "discountRupees": 0,
+      "couponCode": "",
+      "shippingFee": 99,
+      "shippingPaise": 9900,
+      "shippingFeeRupees": 99,
+      "codFee": 0,
+      "totalPaise": 108900,
+      "totalAmount": 1089,
+      "currency": "INR",
+      "paymentMethod": "Cash on Delivery (COD)",
+      "paymentStatus": "Pending",
+      "orderStatus": "Placed",
+      "trackingNumber": "BD-619485267IN",
+      "courierPartner": "BlueDart Express",
+      "createdAt": "2026-11-27T11:06:37.522Z"
+    },
+    {
+      "_id": "ord_1795777540035_kagpdn",
+      "orderNumber": "BH-540019",
+      "userId": "6b096403725c943471f654b0",
+      "guestEmail": "test_user_1795777539544@bamboohemp.com",
+      "items": [
+        {
+          "productId": "6b05836fbcb6b6b43c132546",
+          "variantId": "6b05836fbcb6b6b43c132548",
+          "sku": "BAMBOO-R-S-PIT",
+          "slug": "bamboo-round-neck-tshirt-men",
+          "name": "Bamboo Round Neck T-shirt for Men",
+          "size": "S",
+          "color": "Pitch Black",
+          "colour": "Pitch Black",
+          "price": 990,
+          "unitPriceRupees": 990,
+          "unitPricePaise": 99000,
+          "quantity": 2,
+          "lineTotalRupees": 1980,
+          "lineTotalPaise": 198000,
+          "image": "/images/products/heelium-men-tee-black.png"
+        }
+      ],
+      "itemsSnapshot": [
+        {
+          "productId": "6b05836fbcb6b6b43c132546",
+          "variantId": "6b05836fbcb6b6b43c132548",
+          "sku": "BAMBOO-R-S-PIT",
+          "slug": "bamboo-round-neck-tshirt-men",
+          "name": "Bamboo Round Neck T-shirt for Men",
+          "size": "S",
+          "color": "Pitch Black",
+          "colour": "Pitch Black",
+          "price": 990,
+          "unitPriceRupees": 990,
+          "unitPricePaise": 99000,
+          "quantity": 2,
+          "lineTotalRupees": 1980,
+          "lineTotalPaise": 198000,
+          "image": "/images/products/heelium-men-tee-black.png"
+        }
+      ],
+      "shippingAddress": {
+        "recipientName": "Test Developer",
+        "addressLine1": "123 Green Lane",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "postalCode": "560001",
+        "country": "India",
+        "phone": "9999900000"
+      },
+      "addressSnapshot": {
+        "recipientName": "Test Developer",
+        "addressLine1": "123 Green Lane",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "postalCode": "560001",
+        "country": "India",
+        "phone": "9999900000"
+      },
+      "deliveryInstructions": "",
+      "deliveryMethod": "express",
+      "subtotal": 1980,
+      "subtotalPaise": 198000,
+      "subtotalRupees": 1980,
+      "discount": 198,
+      "discountPaise": 19800,
+      "discountRupees": 198,
+      "couponCode": "WELCOME10",
+      "shippingFee": 149,
+      "shippingPaise": 14900,
+      "shippingFeeRupees": 149,
+      "codFee": 49,
+      "totalPaise": 198000,
+      "totalAmount": 1980,
+      "currency": "INR",
+      "paymentMethod": "cod",
+      "paymentStatus": "Pending",
+      "orderStatus": "shipped",
+      "trackingNumber": "BD-484461800IN",
+      "courierPartner": "BlueDart Express",
+      "createdAt": "2026-11-27T11:05:40.035Z",
+      "statusHistory": [
+        {
+          "status": "shipped",
+          "actor": "admin@bamboohemp.com",
+          "actorRole": "admin",
+          "note": "Dispatched via BlueDart Express Air",
+          "timestamp": "2026-11-27T11:06:37.428Z"
+        }
+      ]
+    },
     {
       "_id": "ord_1795552214376_t52e17",
       "orderNumber": "BH-2026-4348",
@@ -4226,6 +5832,223 @@
   ],
   "inventoryMovements": [
     {
+      "_id": "inv_1796064778451_obhu1c",
+      "variantId": "BAMBOO-B-M-EVE",
+      "sku": "BAMBOO-B-M-EVE",
+      "movementType": "purchase_receipt",
+      "quantityChange": 25,
+      "quantityAfter": null,
+      "reason": "purchase_receipt",
+      "referenceType": "admin_adjustment",
+      "actorName": "admin@bamboohemp.com",
+      "createdAt": "2026-11-30T18:52:58.451Z"
+    },
+    {
+      "_id": "inv_1796064774722_pytkfe",
+      "variantId": "P7-B-1796064774629",
+      "sku": "P7-B-1796064774629",
+      "movementType": "manual_correction",
+      "quantityChange": -3,
+      "quantityBefore": 20,
+      "quantityAfter": 17,
+      "reason": "manual_correction",
+      "referenceType": "admin_adjustment",
+      "actorName": "admin@bamboohemp.com",
+      "createdAt": "2026-11-30T18:52:54.722Z"
+    },
+    {
+      "_id": "inv_1796064774710_881fqj",
+      "variantId": "P7-A-1796064774629",
+      "sku": "P7-A-1796064774629",
+      "movementType": "purchase_receipt",
+      "quantityChange": 5,
+      "quantityBefore": 10,
+      "quantityAfter": 15,
+      "reason": "manual_correction",
+      "referenceType": "admin_adjustment",
+      "actorName": "admin@bamboohemp.com",
+      "createdAt": "2026-11-30T18:52:54.710Z"
+    },
+    {
+      "_id": "inv_1796064774045_dhvh4e",
+      "variantId": "TEST-HD-1796064773933",
+      "sku": "TEST-HD-1796064773933",
+      "movementType": "purchase_receipt",
+      "quantityChange": 10,
+      "quantityBefore": 15,
+      "quantityAfter": 25,
+      "reason": "purchase_receipt",
+      "referenceType": "admin_adjustment",
+      "actorName": "admin@bamboohemp.com",
+      "createdAt": "2026-11-30T18:52:54.045Z"
+    },
+    {
+      "_id": "inv_1796059095516_1wd9i",
+      "variantId": "BAMBOO-B-M-DUO",
+      "sku": "BAMBOO-B-M-DUO",
+      "movementType": "purchase_receipt",
+      "quantityChange": 25,
+      "quantityAfter": null,
+      "reason": "purchase_receipt",
+      "referenceType": "admin_adjustment",
+      "actorName": "admin@bamboohemp.com",
+      "createdAt": "2026-11-30T17:18:15.516Z"
+    },
+    {
+      "_id": "inv_1796059091955_3qq6xd",
+      "variantId": "P7-B-1796059091856",
+      "sku": "P7-B-1796059091856",
+      "movementType": "manual_correction",
+      "quantityChange": -3,
+      "quantityBefore": 20,
+      "quantityAfter": 17,
+      "reason": "manual_correction",
+      "referenceType": "admin_adjustment",
+      "actorName": "admin@bamboohemp.com",
+      "createdAt": "2026-11-30T17:18:11.955Z"
+    },
+    {
+      "_id": "inv_1796059091942_2uvpns",
+      "variantId": "P7-A-1796059091856",
+      "sku": "P7-A-1796059091856",
+      "movementType": "purchase_receipt",
+      "quantityChange": 5,
+      "quantityBefore": 10,
+      "quantityAfter": 15,
+      "reason": "manual_correction",
+      "referenceType": "admin_adjustment",
+      "actorName": "admin@bamboohemp.com",
+      "createdAt": "2026-11-30T17:18:11.942Z"
+    },
+    {
+      "_id": "inv_1796059091363_rf6q47",
+      "variantId": "TEST-HD-1796059091253",
+      "sku": "TEST-HD-1796059091253",
+      "movementType": "purchase_receipt",
+      "quantityChange": 10,
+      "quantityBefore": 15,
+      "quantityAfter": 25,
+      "reason": "purchase_receipt",
+      "referenceType": "admin_adjustment",
+      "actorName": "admin@bamboohemp.com",
+      "createdAt": "2026-11-30T17:18:11.363Z"
+    },
+    {
+      "_id": "inv_1796058459603_umyai",
+      "variantId": "BAMBOO-B-L-EVE",
+      "sku": "BAMBOO-B-L-EVE",
+      "movementType": "purchase_receipt",
+      "quantityChange": 25,
+      "quantityAfter": null,
+      "reason": "purchase_receipt",
+      "referenceType": "admin_adjustment",
+      "actorName": "admin@bamboohemp.com",
+      "createdAt": "2026-11-30T17:07:39.603Z"
+    },
+    {
+      "_id": "inv_1796058430945_c7z69",
+      "variantId": "P7-B-1796058430850",
+      "sku": "P7-B-1796058430850",
+      "movementType": "manual_correction",
+      "quantityChange": -3,
+      "quantityBefore": 20,
+      "quantityAfter": 17,
+      "reason": "manual_correction",
+      "referenceType": "admin_adjustment",
+      "actorName": "admin@bamboohemp.com",
+      "createdAt": "2026-11-30T17:07:10.945Z"
+    },
+    {
+      "_id": "inv_1796058430935_8nz8lp",
+      "variantId": "P7-A-1796058430850",
+      "sku": "P7-A-1796058430850",
+      "movementType": "purchase_receipt",
+      "quantityChange": 5,
+      "quantityBefore": 10,
+      "quantityAfter": 15,
+      "reason": "manual_correction",
+      "referenceType": "admin_adjustment",
+      "actorName": "admin@bamboohemp.com",
+      "createdAt": "2026-11-30T17:07:10.935Z"
+    },
+    {
+      "_id": "inv_1796058430275_umerso",
+      "variantId": "TEST-HD-1796058430134",
+      "sku": "TEST-HD-1796058430134",
+      "movementType": "purchase_receipt",
+      "quantityChange": 10,
+      "quantityBefore": 15,
+      "quantityAfter": 25,
+      "reason": "purchase_receipt",
+      "referenceType": "admin_adjustment",
+      "actorName": "admin@bamboohemp.com",
+      "createdAt": "2026-11-30T17:07:10.275Z"
+    },
+    {
+      "_id": "inv_1796057127787_sf8bn",
+      "variantId": "BAMBOO-B-L-DUO",
+      "sku": "BAMBOO-B-L-DUO",
+      "movementType": "purchase_receipt",
+      "quantityChange": 25,
+      "quantityAfter": null,
+      "reason": "purchase_receipt",
+      "referenceType": "admin_adjustment",
+      "actorName": "admin@bamboohemp.com",
+      "createdAt": "2026-11-30T16:45:27.787Z"
+    },
+    {
+      "_id": "inv_1796057056122_7tzc6i",
+      "variantId": "TEST-HD-1796057055959",
+      "sku": "TEST-HD-1796057055959",
+      "movementType": "purchase_receipt",
+      "quantityChange": 10,
+      "quantityBefore": 15,
+      "quantityAfter": 25,
+      "reason": "purchase_receipt",
+      "referenceType": "admin_adjustment",
+      "actorName": "admin@bamboohemp.com",
+      "createdAt": "2026-11-30T16:44:16.122Z"
+    },
+    {
+      "_id": "inv_1796053589577_c57wm",
+      "variantId": "BAMBOO-R-S-PIT",
+      "sku": "BAMBOO-R-S-PIT",
+      "movementType": "purchase_receipt",
+      "quantityChange": 25,
+      "quantityBefore": 55,
+      "quantityAfter": 80,
+      "reason": "purchase_receipt",
+      "referenceType": "admin_adjustment",
+      "actorName": "admin@bamboohemp.com",
+      "createdAt": "2026-11-30T15:46:29.577Z"
+    },
+    {
+      "_id": "inv_1796053556261_k8hyu",
+      "variantId": "TEST-HD-1796053556130",
+      "sku": "TEST-HD-1796053556130",
+      "movementType": "purchase_receipt",
+      "quantityChange": 10,
+      "quantityBefore": 15,
+      "quantityAfter": 25,
+      "reason": "purchase_receipt",
+      "referenceType": "admin_adjustment",
+      "actorName": "admin@bamboohemp.com",
+      "createdAt": "2026-11-30T15:45:56.261Z"
+    },
+    {
+      "_id": "inv_1795777597398_gwexas",
+      "variantId": "6b05836fbcb6b6b43c132548",
+      "sku": "BAMBOO-R-S-PIT",
+      "movementType": "purchase_receipt",
+      "quantityChange": 25,
+      "quantityBefore": 58,
+      "quantityAfter": 83,
+      "reason": "purchase_receipt",
+      "referenceType": "admin_adjustment",
+      "actorName": "admin@bamboohemp.com",
+      "createdAt": "2026-11-27T11:06:37.398Z"
+    },
+    {
       "_id": "inv_1795524725300_fd3x5p",
       "variantId": "6b05836fbcb6b6b43c132548",
       "sku": "BAMBOO-R-S-PIT",
@@ -4265,6 +6088,2228 @@
     }
   ],
   "auditLogs": [
+    {
+      "_id": "aud_1796064957990_4rbr",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "order.status_update",
+      "resourceType": "Order",
+      "resourceId": "BH-0956442",
+      "before": {
+        "status": "Shipped"
+      },
+      "after": {
+        "status": "Delivered",
+        "note": ""
+      },
+      "summary": "Order BH-0956442 transitioned from Shipped to Delivered",
+      "createdAt": "2026-11-30T18:55:57.990Z"
+    },
+    {
+      "_id": "aud_1796064778498_aq9w",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "order.status_update",
+      "resourceType": "Order",
+      "resourceId": "BH-0956442",
+      "before": {
+        "status": "Processing"
+      },
+      "after": {
+        "status": "Shipped",
+        "note": "Dispatched via BlueDart Express Air"
+      },
+      "summary": "Order BH-0956442 transitioned from Processing to Shipped",
+      "createdAt": "2026-11-30T18:52:58.498Z"
+    },
+    {
+      "_id": "aud_1796064778455_bana",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "inventory.adjust",
+      "resourceType": "Variant",
+      "resourceId": "BAMBOO-B-M-EVE",
+      "before": {
+        "inventoryCount": 60
+      },
+      "after": {
+        "inventoryCount": 85,
+        "changeAmount": 25,
+        "reason": "purchase_receipt"
+      },
+      "summary": "Adjusted stock for BAMBOO-B-M-EVE by +25 (reason: purchase_receipt)",
+      "createdAt": "2026-11-30T18:52:58.455Z"
+    },
+    {
+      "_id": "aud_1796064778451",
+      "actorRole": "catalogue_manager",
+      "action": "stock.adjust",
+      "resourceType": "Variant",
+      "resourceId": "BAMBOO-B-M-EVE",
+      "before": {},
+      "after": {
+        "stockQuantity": null,
+        "reason": "purchase_receipt"
+      },
+      "createdAt": "2026-11-30T18:52:58.451Z"
+    },
+    {
+      "_id": "aud_1796064774935_2mip",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "user.role_update",
+      "resourceType": "User",
+      "resourceId": "6b0dc604295b069b4c50a106",
+      "before": {
+        "email": "test_user_1796064772881@bamboohemp.com",
+        "role": "staff"
+      },
+      "after": {
+        "email": "test_user_1796064772881@bamboohemp.com",
+        "role": "customer"
+      },
+      "summary": "Changed role for test_user_1796064772881@bamboohemp.com from \"staff\" to \"customer\"",
+      "createdAt": "2026-11-30T18:52:54.935Z"
+    },
+    {
+      "_id": "aud_1796064774906_pqdx",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "user.role_update",
+      "resourceType": "User",
+      "resourceId": "6b0dc604295b069b4c50a106",
+      "before": {
+        "email": "test_user_1796064772881@bamboohemp.com",
+        "role": "customer"
+      },
+      "after": {
+        "email": "test_user_1796064772881@bamboohemp.com",
+        "role": "staff"
+      },
+      "summary": "Changed role for test_user_1796064772881@bamboohemp.com from \"customer\" to \"staff\"",
+      "createdAt": "2026-11-30T18:52:54.906Z"
+    },
+    {
+      "_id": "aud_1796064774861_r5dp",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "category.update",
+      "resourceType": "Category",
+      "resourceId": "6b0dc606295b069b4c50a267",
+      "before": {
+        "name": "Test Hemp Travel",
+        "slug": "test-cat-1796064774826",
+        "displayOrder": 99,
+        "isActive": false
+      },
+      "after": {
+        "name": "Test Hemp Travel Updated",
+        "slug": "test-cat-1796064774826",
+        "displayOrder": 99,
+        "isActive": true
+      },
+      "summary": "Updated category \"Test Hemp Travel Updated\" (/test-cat-1796064774826)",
+      "createdAt": "2026-11-30T18:52:54.861Z"
+    },
+    {
+      "_id": "aud_1796064774844_o4dx",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "category.create",
+      "resourceType": "Category",
+      "resourceId": "6b0dc606295b069b4c50a267",
+      "before": {},
+      "after": {
+        "name": "Test Hemp Travel",
+        "slug": "test-cat-1796064774826",
+        "isActive": false
+      },
+      "summary": "Created category \"Test Hemp Travel\" (/test-cat-1796064774826)",
+      "createdAt": "2026-11-30T18:52:54.844Z"
+    },
+    {
+      "_id": "aud_1796064774765_gfug",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.update",
+      "resourceType": "Product",
+      "resourceId": "6b0dc606295b069b4c50a21b",
+      "before": {
+        "name": "Phase7 Bulk Test Shirt",
+        "status": "draft"
+      },
+      "after": {
+        "name": "Phase7 Bulk Test Shirt",
+        "status": "draft"
+      },
+      "summary": "Updated product \"Phase7 Bulk Test Shirt\"",
+      "createdAt": "2026-11-30T18:52:54.765Z"
+    },
+    {
+      "_id": "aud_1796064774726_364i",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "inventory.adjust",
+      "resourceType": "Variant",
+      "resourceId": "P7-B-1796064774629",
+      "before": {
+        "inventoryCount": 20
+      },
+      "after": {
+        "inventoryCount": 17,
+        "changeAmount": -3,
+        "reason": "manual_correction"
+      },
+      "summary": "Adjusted stock for P7-B-1796064774629 by -3 (reason: manual_correction)",
+      "createdAt": "2026-11-30T18:52:54.726Z"
+    },
+    {
+      "_id": "aud_1796064774722",
+      "actorRole": "catalogue_manager",
+      "action": "stock.adjust",
+      "resourceType": "Variant",
+      "resourceId": "P7-B-1796064774629",
+      "before": {
+        "stockQuantity": 20
+      },
+      "after": {
+        "stockQuantity": 17,
+        "reason": "manual_correction"
+      },
+      "createdAt": "2026-11-30T18:52:54.722Z"
+    },
+    {
+      "_id": "aud_1796064774712_2yna",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "inventory.adjust",
+      "resourceType": "Variant",
+      "resourceId": "P7-A-1796064774629",
+      "before": {
+        "inventoryCount": 10
+      },
+      "after": {
+        "inventoryCount": 15,
+        "changeAmount": 5,
+        "reason": "manual_correction"
+      },
+      "summary": "Adjusted stock for P7-A-1796064774629 by +5 (reason: manual_correction)",
+      "createdAt": "2026-11-30T18:52:54.712Z"
+    },
+    {
+      "_id": "aud_1796064774710",
+      "actorRole": "catalogue_manager",
+      "action": "stock.adjust",
+      "resourceType": "Variant",
+      "resourceId": "P7-A-1796064774629",
+      "before": {
+        "stockQuantity": 10
+      },
+      "after": {
+        "stockQuantity": 15,
+        "reason": "manual_correction"
+      },
+      "createdAt": "2026-11-30T18:52:54.710Z"
+    },
+    {
+      "_id": "aud_1796064774681_5ac0",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.bulk_category_update",
+      "resourceType": "Product",
+      "resourceId": "6b0dc606295b069b4c50a21b",
+      "before": {},
+      "after": {
+        "categoryIds": [
+          "6b05836fbcb6b6b43c13253e"
+        ],
+        "categoryNames": [
+          "Men's Innerwear"
+        ],
+        "count": 1
+      },
+      "summary": "Bulk reassigned 1 product(s) to \"Men's Innerwear\"",
+      "createdAt": "2026-11-30T18:52:54.681Z"
+    },
+    {
+      "_id": "aud_1796064774659_022s",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.create",
+      "resourceType": "Product",
+      "resourceId": "6b0dc606295b069b4c50a21b",
+      "before": {},
+      "after": {
+        "name": "Phase7 Bulk Test Shirt",
+        "slug": "p7-bulk-test-1796064774629",
+        "variantsCount": 2
+      },
+      "summary": "Created product \"Phase7 Bulk Test Shirt\" with 2 variant(s)",
+      "createdAt": "2026-11-30T18:52:54.659Z"
+    },
+    {
+      "_id": "aud_1796064774617_q26h",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "content.update",
+      "resourceType": "StoreContent",
+      "resourceId": "singleton",
+      "before": {},
+      "after": {
+        "announcementText": "🌿 Free Shipping on Orders Over ₹999  |  Bamboo & Hemp Essentials  |  100% Skin-Friendly"
+      },
+      "summary": "Updated homepage hero / announcement CMS content",
+      "createdAt": "2026-11-30T18:52:54.617Z"
+    },
+    {
+      "_id": "aud_1796064774521_6yuc",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "return.status_update",
+      "resourceType": "ReturnRequest",
+      "resourceId": "6b0dc606295b069b4c50a1f5",
+      "before": {
+        "status": "Requested"
+      },
+      "after": {
+        "status": "Approved",
+        "refundAmount": 1822,
+        "refundMethod": "manual_bank"
+      },
+      "summary": "Return for #BH-7733587: Requested → Approved",
+      "createdAt": "2026-11-30T18:52:54.521Z"
+    },
+    {
+      "_id": "aud_1796064774452_o2c8",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "order.status_update",
+      "resourceType": "Order",
+      "resourceId": "BH-7733587",
+      "before": {
+        "status": "Shipped"
+      },
+      "after": {
+        "status": "Delivered",
+        "note": ""
+      },
+      "summary": "Order BH-7733587 transitioned from Shipped to Delivered",
+      "createdAt": "2026-11-30T18:52:54.452Z"
+    },
+    {
+      "_id": "aud_1796064774293_geyg",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "order.tracking_update",
+      "resourceType": "Order",
+      "resourceId": "BH-7733587",
+      "before": {},
+      "after": {
+        "courierName": "Delhivery Express",
+        "trackingNumber": "DLV-99887766",
+        "trackingUrl": "https://www.delhivery.com/track/DLV-99887766",
+        "shippedAt": "2026-11-30T18:52:54.290Z"
+      },
+      "summary": "Saved Delhivery Express tracking (DLV-99887766) for BH-7733587",
+      "createdAt": "2026-11-30T18:52:54.293Z"
+    },
+    {
+      "_id": "aud_1796064774263_afde",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "order.status_update",
+      "resourceType": "Order",
+      "resourceId": "BH-7733587",
+      "before": {
+        "status": "Placed"
+      },
+      "after": {
+        "status": "Processing",
+        "note": ""
+      },
+      "summary": "Order BH-7733587 transitioned from Placed to Processing",
+      "createdAt": "2026-11-30T18:52:54.263Z"
+    },
+    {
+      "_id": "aud_1796064774183_ih26",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "settings.update",
+      "resourceType": "StoreSettings",
+      "resourceId": "singleton",
+      "before": {},
+      "after": {
+        "lowStockThreshold": 7
+      },
+      "summary": "Updated store configuration settings",
+      "createdAt": "2026-11-30T18:52:54.183Z"
+    },
+    {
+      "_id": "aud_1796064774164",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "coupon.deactivate",
+      "resourceType": "Coupon",
+      "resourceId": "FEST4101",
+      "before": {
+        "isActive": true
+      },
+      "after": {
+        "isActive": false
+      },
+      "summary": "Deactivated coupon FEST4101",
+      "createdAt": "2026-11-30T18:52:54.164Z"
+    },
+    {
+      "_id": "aud_1796064774121",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "coupon.create",
+      "resourceType": "Coupon",
+      "resourceId": "FEST4101",
+      "before": {},
+      "after": {
+        "code": "FEST4101",
+        "type": "fixed",
+        "value": 250
+      },
+      "summary": "Created coupon FEST4101 (₹250 off)",
+      "createdAt": "2026-11-30T18:52:54.121Z"
+    },
+    {
+      "_id": "aud_1796064774049_b3qe",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "inventory.adjust",
+      "resourceType": "Variant",
+      "resourceId": "TEST-HD-1796064773933",
+      "before": {
+        "inventoryCount": 15
+      },
+      "after": {
+        "inventoryCount": 25,
+        "changeAmount": 10,
+        "reason": "purchase_receipt"
+      },
+      "summary": "Adjusted stock for TEST-HD-1796064773933 by +10 (reason: purchase_receipt)",
+      "createdAt": "2026-11-30T18:52:54.049Z"
+    },
+    {
+      "_id": "aud_1796064774045",
+      "actorRole": "catalogue_manager",
+      "action": "stock.adjust",
+      "resourceType": "Variant",
+      "resourceId": "TEST-HD-1796064773933",
+      "before": {
+        "stockQuantity": 15
+      },
+      "after": {
+        "stockQuantity": 25,
+        "reason": "purchase_receipt"
+      },
+      "createdAt": "2026-11-30T18:52:54.045Z"
+    },
+    {
+      "_id": "aud_1796064774025_7ldd",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.archive",
+      "resourceType": "Product",
+      "resourceId": "6b0dc605295b069b4c50a172",
+      "before": {},
+      "after": {
+        "status": "archived"
+      },
+      "summary": "Archived product \"Test Bamboo Hoodie\"",
+      "createdAt": "2026-11-30T18:52:54.025Z"
+    },
+    {
+      "_id": "aud_1796064774012_5bcv",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.publish",
+      "resourceType": "Product",
+      "resourceId": "6b0dc605295b069b4c50a172",
+      "before": {},
+      "after": {
+        "status": "active"
+      },
+      "summary": "Published product \"Test Bamboo Hoodie\"",
+      "createdAt": "2026-11-30T18:52:54.012Z"
+    },
+    {
+      "_id": "aud_1796064773988_iwqi",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.price_update",
+      "resourceType": "Product",
+      "resourceId": "6b0dc605295b069b4c50a172",
+      "before": {
+        "name": "Test Bamboo Hoodie",
+        "status": "draft"
+      },
+      "after": {
+        "name": "Test Bamboo Hoodie",
+        "status": "draft",
+        "variantPrice": 1399
+      },
+      "summary": "Updated price for Test Bamboo Hoodie to ₹1399",
+      "createdAt": "2026-11-30T18:52:53.988Z"
+    },
+    {
+      "_id": "aud_1796064773959_5d4o",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.create",
+      "resourceType": "Product",
+      "resourceId": "6b0dc605295b069b4c50a172",
+      "before": {},
+      "after": {
+        "name": "Test Bamboo Hoodie",
+        "slug": "test-bamboo-hoodie-1796064773933",
+        "variantsCount": 1
+      },
+      "summary": "Created product \"Test Bamboo Hoodie\" with 1 variant(s)",
+      "createdAt": "2026-11-30T18:52:53.959Z"
+    },
+    {
+      "_id": "aud_1796064773927_grcr",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.images_update",
+      "resourceType": "Product",
+      "resourceId": "6b058370bcb6b6b43c1326c4",
+      "before": {
+        "imageCount": 2,
+        "primaryUrl": "https://res.cloudinary.com/demo/image/upload/v1/bamboo-hemp-promoted.jpg"
+      },
+      "after": {
+        "imageCount": 1,
+        "primaryUrl": "/images/products/heelium-women-brief-pack3.webp"
+      },
+      "summary": "Updated 1 photos & slide order for Bamboo Underwear Brief for Women (Pack of 3)",
+      "createdAt": "2026-11-30T18:52:53.927Z"
+    },
+    {
+      "_id": "aud_1796064773885_80t0",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.images_update",
+      "resourceType": "Product",
+      "resourceId": "6b058370bcb6b6b43c1326c4",
+      "before": {
+        "imageCount": 1,
+        "primaryUrl": "/images/products/heelium-women-brief-pack3.webp"
+      },
+      "after": {
+        "imageCount": 2,
+        "primaryUrl": "https://res.cloudinary.com/demo/image/upload/v1/bamboo-hemp-promoted.jpg"
+      },
+      "summary": "Updated 2 photos & slide order for Bamboo Underwear Brief for Women (Pack of 3)",
+      "createdAt": "2026-11-30T18:52:53.885Z"
+    },
+    {
+      "_id": "aud_1796059695711",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "coupon.update",
+      "resourceType": "Coupon",
+      "resourceId": "WELCOME10",
+      "before": {
+        "type": "percent",
+        "value": 18,
+        "isActive": true,
+        "minCartValue": 999
+      },
+      "after": {
+        "type": "percent",
+        "value": 18,
+        "isActive": true,
+        "minCartValue": 999
+      },
+      "summary": "Updated coupon WELCOME10",
+      "createdAt": "2026-11-30T17:28:15.711Z"
+    },
+    {
+      "_id": "aud_1796059683225",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "coupon.update",
+      "resourceType": "Coupon",
+      "resourceId": "WELCOME10",
+      "before": {
+        "type": "percent",
+        "value": 10,
+        "isActive": true,
+        "minCartValue": 999
+      },
+      "after": {
+        "type": "percent",
+        "value": 18,
+        "isActive": true,
+        "minCartValue": 999
+      },
+      "summary": "Updated coupon WELCOME10",
+      "createdAt": "2026-11-30T17:28:03.225Z"
+    },
+    {
+      "_id": "aud_1796059647094_vgak",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "order.status_update",
+      "resourceType": "Order",
+      "resourceId": "BH-0956442",
+      "before": {
+        "status": "Placed"
+      },
+      "after": {
+        "status": "Processing",
+        "note": ""
+      },
+      "summary": "Order BH-0956442 transitioned from Placed to Processing",
+      "createdAt": "2026-11-30T17:27:27.094Z"
+    },
+    {
+      "_id": "aud_1796059095560_mkj6",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "order.status_update",
+      "resourceType": "Order",
+      "resourceId": "BH-4597365",
+      "before": {
+        "status": "Placed"
+      },
+      "after": {
+        "status": "Shipped",
+        "note": "Dispatched via BlueDart Express Air"
+      },
+      "summary": "Order BH-4597365 transitioned from Placed to Shipped",
+      "createdAt": "2026-11-30T17:18:15.560Z"
+    },
+    {
+      "_id": "aud_1796059095520_ahnf",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "inventory.adjust",
+      "resourceType": "Variant",
+      "resourceId": "BAMBOO-B-M-DUO",
+      "before": {
+        "inventoryCount": 60
+      },
+      "after": {
+        "inventoryCount": 85,
+        "changeAmount": 25,
+        "reason": "purchase_receipt"
+      },
+      "summary": "Adjusted stock for BAMBOO-B-M-DUO by +25 (reason: purchase_receipt)",
+      "createdAt": "2026-11-30T17:18:15.520Z"
+    },
+    {
+      "_id": "aud_1796059095516",
+      "actorRole": "catalogue_manager",
+      "action": "stock.adjust",
+      "resourceType": "Variant",
+      "resourceId": "BAMBOO-B-M-DUO",
+      "before": {},
+      "after": {
+        "stockQuantity": null,
+        "reason": "purchase_receipt"
+      },
+      "createdAt": "2026-11-30T17:18:15.516Z"
+    },
+    {
+      "_id": "aud_1796059092200_cgen",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "user.role_update",
+      "resourceType": "User",
+      "resourceId": "6b0dafd21798d800fdfb4ef7",
+      "before": {
+        "email": "test_user_1796059090287@bamboohemp.com",
+        "role": "staff"
+      },
+      "after": {
+        "email": "test_user_1796059090287@bamboohemp.com",
+        "role": "customer"
+      },
+      "summary": "Changed role for test_user_1796059090287@bamboohemp.com from \"staff\" to \"customer\"",
+      "createdAt": "2026-11-30T17:18:12.200Z"
+    },
+    {
+      "_id": "aud_1796059092172_sj8t",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "user.role_update",
+      "resourceType": "User",
+      "resourceId": "6b0dafd21798d800fdfb4ef7",
+      "before": {
+        "email": "test_user_1796059090287@bamboohemp.com",
+        "role": "customer"
+      },
+      "after": {
+        "email": "test_user_1796059090287@bamboohemp.com",
+        "role": "staff"
+      },
+      "summary": "Changed role for test_user_1796059090287@bamboohemp.com from \"customer\" to \"staff\"",
+      "createdAt": "2026-11-30T17:18:12.172Z"
+    },
+    {
+      "_id": "aud_1796059092110_zf8d",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "category.update",
+      "resourceType": "Category",
+      "resourceId": "6b0dafd41798d800fdfb5057",
+      "before": {
+        "name": "Test Hemp Travel",
+        "slug": "test-cat-1796059092067",
+        "displayOrder": 99,
+        "isActive": false
+      },
+      "after": {
+        "name": "Test Hemp Travel Updated",
+        "slug": "test-cat-1796059092067",
+        "displayOrder": 99,
+        "isActive": true
+      },
+      "summary": "Updated category \"Test Hemp Travel Updated\" (/test-cat-1796059092067)",
+      "createdAt": "2026-11-30T17:18:12.110Z"
+    },
+    {
+      "_id": "aud_1796059092079_f3qx",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "category.create",
+      "resourceType": "Category",
+      "resourceId": "6b0dafd41798d800fdfb5057",
+      "before": {},
+      "after": {
+        "name": "Test Hemp Travel",
+        "slug": "test-cat-1796059092067",
+        "isActive": false
+      },
+      "summary": "Created category \"Test Hemp Travel\" (/test-cat-1796059092067)",
+      "createdAt": "2026-11-30T17:18:12.079Z"
+    },
+    {
+      "_id": "aud_1796059091994_mzis",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.update",
+      "resourceType": "Product",
+      "resourceId": "6b0dafd31798d800fdfb500b",
+      "before": {
+        "name": "Phase7 Bulk Test Shirt",
+        "status": "draft"
+      },
+      "after": {
+        "name": "Phase7 Bulk Test Shirt",
+        "status": "draft"
+      },
+      "summary": "Updated product \"Phase7 Bulk Test Shirt\"",
+      "createdAt": "2026-11-30T17:18:11.994Z"
+    },
+    {
+      "_id": "aud_1796059091958_0yao",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "inventory.adjust",
+      "resourceType": "Variant",
+      "resourceId": "P7-B-1796059091856",
+      "before": {
+        "inventoryCount": 20
+      },
+      "after": {
+        "inventoryCount": 17,
+        "changeAmount": -3,
+        "reason": "manual_correction"
+      },
+      "summary": "Adjusted stock for P7-B-1796059091856 by -3 (reason: manual_correction)",
+      "createdAt": "2026-11-30T17:18:11.958Z"
+    },
+    {
+      "_id": "aud_1796059091955",
+      "actorRole": "catalogue_manager",
+      "action": "stock.adjust",
+      "resourceType": "Variant",
+      "resourceId": "P7-B-1796059091856",
+      "before": {
+        "stockQuantity": 20
+      },
+      "after": {
+        "stockQuantity": 17,
+        "reason": "manual_correction"
+      },
+      "createdAt": "2026-11-30T17:18:11.955Z"
+    },
+    {
+      "_id": "aud_1796059091946_3oe3",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "inventory.adjust",
+      "resourceType": "Variant",
+      "resourceId": "P7-A-1796059091856",
+      "before": {
+        "inventoryCount": 10
+      },
+      "after": {
+        "inventoryCount": 15,
+        "changeAmount": 5,
+        "reason": "manual_correction"
+      },
+      "summary": "Adjusted stock for P7-A-1796059091856 by +5 (reason: manual_correction)",
+      "createdAt": "2026-11-30T17:18:11.946Z"
+    },
+    {
+      "_id": "aud_1796059091942",
+      "actorRole": "catalogue_manager",
+      "action": "stock.adjust",
+      "resourceType": "Variant",
+      "resourceId": "P7-A-1796059091856",
+      "before": {
+        "stockQuantity": 10
+      },
+      "after": {
+        "stockQuantity": 15,
+        "reason": "manual_correction"
+      },
+      "createdAt": "2026-11-30T17:18:11.942Z"
+    },
+    {
+      "_id": "aud_1796059091912_oesj",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.bulk_category_update",
+      "resourceType": "Product",
+      "resourceId": "6b0dafd31798d800fdfb500b",
+      "before": {},
+      "after": {
+        "categoryIds": [
+          "6b05836fbcb6b6b43c13253e"
+        ],
+        "categoryNames": [
+          "Men's Innerwear"
+        ],
+        "count": 1
+      },
+      "summary": "Bulk reassigned 1 product(s) to \"Men's Innerwear\"",
+      "createdAt": "2026-11-30T17:18:11.912Z"
+    },
+    {
+      "_id": "aud_1796059091887_dik8",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.create",
+      "resourceType": "Product",
+      "resourceId": "6b0dafd31798d800fdfb500b",
+      "before": {},
+      "after": {
+        "name": "Phase7 Bulk Test Shirt",
+        "slug": "p7-bulk-test-1796059091856",
+        "variantsCount": 2
+      },
+      "summary": "Created product \"Phase7 Bulk Test Shirt\" with 2 variant(s)",
+      "createdAt": "2026-11-30T17:18:11.887Z"
+    },
+    {
+      "_id": "aud_1796059091847_lp0e",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "content.update",
+      "resourceType": "StoreContent",
+      "resourceId": "singleton",
+      "before": {},
+      "after": {
+        "announcementText": "🌿 Free Shipping on Orders Over ₹999  |  Bamboo & Hemp Essentials  |  100% Skin-Friendly"
+      },
+      "summary": "Updated homepage hero / announcement CMS content",
+      "createdAt": "2026-11-30T17:18:11.847Z"
+    },
+    {
+      "_id": "aud_1796059091743_q9sv",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "return.status_update",
+      "resourceType": "ReturnRequest",
+      "resourceId": "6b0dafd31798d800fdfb4fe5",
+      "before": {
+        "status": "Requested"
+      },
+      "after": {
+        "status": "Approved",
+        "refundAmount": 1980,
+        "refundMethod": "manual_bank"
+      },
+      "summary": "Return for #BH-0907237: Requested → Approved",
+      "createdAt": "2026-11-30T17:18:11.743Z"
+    },
+    {
+      "_id": "aud_1796059091711_25oi",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "order.status_update",
+      "resourceType": "Order",
+      "resourceId": "BH-0907237",
+      "before": {
+        "status": "Shipped"
+      },
+      "after": {
+        "status": "Delivered",
+        "note": ""
+      },
+      "summary": "Order BH-0907237 transitioned from Shipped to Delivered",
+      "createdAt": "2026-11-30T17:18:11.711Z"
+    },
+    {
+      "_id": "aud_1796059091576_odt0",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "order.tracking_update",
+      "resourceType": "Order",
+      "resourceId": "BH-0907237",
+      "before": {},
+      "after": {
+        "courierName": "Delhivery Express",
+        "trackingNumber": "DLV-99887766",
+        "trackingUrl": "https://www.delhivery.com/track/DLV-99887766",
+        "shippedAt": "2026-11-30T17:18:11.572Z"
+      },
+      "summary": "Saved Delhivery Express tracking (DLV-99887766) for BH-0907237",
+      "createdAt": "2026-11-30T17:18:11.576Z"
+    },
+    {
+      "_id": "aud_1796059091543_lovt",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "order.status_update",
+      "resourceType": "Order",
+      "resourceId": "BH-0907237",
+      "before": {
+        "status": "Placed"
+      },
+      "after": {
+        "status": "Processing",
+        "note": ""
+      },
+      "summary": "Order BH-0907237 transitioned from Placed to Processing",
+      "createdAt": "2026-11-30T17:18:11.543Z"
+    },
+    {
+      "_id": "aud_1796059091480_6h21",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "settings.update",
+      "resourceType": "StoreSettings",
+      "resourceId": "singleton",
+      "before": {},
+      "after": {
+        "lowStockThreshold": 7
+      },
+      "summary": "Updated store configuration settings",
+      "createdAt": "2026-11-30T17:18:11.480Z"
+    },
+    {
+      "_id": "aud_1796059091457",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "coupon.deactivate",
+      "resourceType": "Coupon",
+      "resourceId": "FEST1404",
+      "before": {
+        "isActive": true
+      },
+      "after": {
+        "isActive": false
+      },
+      "summary": "Deactivated coupon FEST1404",
+      "createdAt": "2026-11-30T17:18:11.457Z"
+    },
+    {
+      "_id": "aud_1796059091423",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "coupon.create",
+      "resourceType": "Coupon",
+      "resourceId": "FEST1404",
+      "before": {},
+      "after": {
+        "code": "FEST1404",
+        "type": "fixed",
+        "value": 250
+      },
+      "summary": "Created coupon FEST1404 (₹250 off)",
+      "createdAt": "2026-11-30T17:18:11.423Z"
+    },
+    {
+      "_id": "aud_1796059091366_086c",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "inventory.adjust",
+      "resourceType": "Variant",
+      "resourceId": "TEST-HD-1796059091253",
+      "before": {
+        "inventoryCount": 15
+      },
+      "after": {
+        "inventoryCount": 25,
+        "changeAmount": 10,
+        "reason": "purchase_receipt"
+      },
+      "summary": "Adjusted stock for TEST-HD-1796059091253 by +10 (reason: purchase_receipt)",
+      "createdAt": "2026-11-30T17:18:11.366Z"
+    },
+    {
+      "_id": "aud_1796059091363",
+      "actorRole": "catalogue_manager",
+      "action": "stock.adjust",
+      "resourceType": "Variant",
+      "resourceId": "TEST-HD-1796059091253",
+      "before": {
+        "stockQuantity": 15
+      },
+      "after": {
+        "stockQuantity": 25,
+        "reason": "purchase_receipt"
+      },
+      "createdAt": "2026-11-30T17:18:11.363Z"
+    },
+    {
+      "_id": "aud_1796059091344_xnjy",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.archive",
+      "resourceType": "Product",
+      "resourceId": "6b0dafd31798d800fdfb4f63",
+      "before": {},
+      "after": {
+        "status": "archived"
+      },
+      "summary": "Archived product \"Test Bamboo Hoodie\"",
+      "createdAt": "2026-11-30T17:18:11.344Z"
+    },
+    {
+      "_id": "aud_1796059091327_w2jq",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.publish",
+      "resourceType": "Product",
+      "resourceId": "6b0dafd31798d800fdfb4f63",
+      "before": {},
+      "after": {
+        "status": "active"
+      },
+      "summary": "Published product \"Test Bamboo Hoodie\"",
+      "createdAt": "2026-11-30T17:18:11.327Z"
+    },
+    {
+      "_id": "aud_1796059091304_8645",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.price_update",
+      "resourceType": "Product",
+      "resourceId": "6b0dafd31798d800fdfb4f63",
+      "before": {
+        "name": "Test Bamboo Hoodie",
+        "status": "draft"
+      },
+      "after": {
+        "name": "Test Bamboo Hoodie",
+        "status": "draft",
+        "variantPrice": 1399
+      },
+      "summary": "Updated price for Test Bamboo Hoodie to ₹1399",
+      "createdAt": "2026-11-30T17:18:11.304Z"
+    },
+    {
+      "_id": "aud_1796059091277_6wlo",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.create",
+      "resourceType": "Product",
+      "resourceId": "6b0dafd31798d800fdfb4f63",
+      "before": {},
+      "after": {
+        "name": "Test Bamboo Hoodie",
+        "slug": "test-bamboo-hoodie-1796059091253",
+        "variantsCount": 1
+      },
+      "summary": "Created product \"Test Bamboo Hoodie\" with 1 variant(s)",
+      "createdAt": "2026-11-30T17:18:11.277Z"
+    },
+    {
+      "_id": "aud_1796059091247_zthc",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.images_update",
+      "resourceType": "Product",
+      "resourceId": "6b058370bcb6b6b43c1326c4",
+      "before": {
+        "imageCount": 2,
+        "primaryUrl": "https://res.cloudinary.com/demo/image/upload/v1/bamboo-hemp-promoted.jpg"
+      },
+      "after": {
+        "imageCount": 1,
+        "primaryUrl": "/images/products/heelium-women-brief-pack3.webp"
+      },
+      "summary": "Updated 1 photos & slide order for Bamboo Underwear Brief for Women (Pack of 3)",
+      "createdAt": "2026-11-30T17:18:11.247Z"
+    },
+    {
+      "_id": "aud_1796059091206_rjj4",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.images_update",
+      "resourceType": "Product",
+      "resourceId": "6b058370bcb6b6b43c1326c4",
+      "before": {
+        "imageCount": 1,
+        "primaryUrl": "/images/products/heelium-women-brief-pack3.webp"
+      },
+      "after": {
+        "imageCount": 2,
+        "primaryUrl": "https://res.cloudinary.com/demo/image/upload/v1/bamboo-hemp-promoted.jpg"
+      },
+      "summary": "Updated 2 photos & slide order for Bamboo Underwear Brief for Women (Pack of 3)",
+      "createdAt": "2026-11-30T17:18:11.206Z"
+    },
+    {
+      "_id": "aud_1796058459653_43zz",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "order.status_update",
+      "resourceType": "Order",
+      "resourceId": "BH-1279044",
+      "before": {
+        "status": "Placed"
+      },
+      "after": {
+        "status": "Shipped",
+        "note": "Dispatched via BlueDart Express Air"
+      },
+      "summary": "Order BH-1279044 transitioned from Placed to Shipped",
+      "createdAt": "2026-11-30T17:07:39.653Z"
+    },
+    {
+      "_id": "aud_1796058459607_rjry",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "inventory.adjust",
+      "resourceType": "Variant",
+      "resourceId": "BAMBOO-B-L-EVE",
+      "before": {
+        "inventoryCount": 60
+      },
+      "after": {
+        "inventoryCount": 85,
+        "changeAmount": 25,
+        "reason": "purchase_receipt"
+      },
+      "summary": "Adjusted stock for BAMBOO-B-L-EVE by +25 (reason: purchase_receipt)",
+      "createdAt": "2026-11-30T17:07:39.607Z"
+    },
+    {
+      "_id": "aud_1796058459603",
+      "actorRole": "catalogue_manager",
+      "action": "stock.adjust",
+      "resourceType": "Variant",
+      "resourceId": "BAMBOO-B-L-EVE",
+      "before": {},
+      "after": {
+        "stockQuantity": null,
+        "reason": "purchase_receipt"
+      },
+      "createdAt": "2026-11-30T17:07:39.603Z"
+    },
+    {
+      "_id": "aud_1796058431163_1cwt",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "user.role_update",
+      "resourceType": "User",
+      "resourceId": "6b0dad3d91a91adf5958d67f",
+      "before": {
+        "email": "test_user_1796058429146@bamboohemp.com",
+        "role": "staff"
+      },
+      "after": {
+        "email": "test_user_1796058429146@bamboohemp.com",
+        "role": "customer"
+      },
+      "summary": "Changed role for test_user_1796058429146@bamboohemp.com from \"staff\" to \"customer\"",
+      "createdAt": "2026-11-30T17:07:11.163Z"
+    },
+    {
+      "_id": "aud_1796058431133_52on",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "user.role_update",
+      "resourceType": "User",
+      "resourceId": "6b0dad3d91a91adf5958d67f",
+      "before": {
+        "email": "test_user_1796058429146@bamboohemp.com",
+        "role": "customer"
+      },
+      "after": {
+        "email": "test_user_1796058429146@bamboohemp.com",
+        "role": "staff"
+      },
+      "summary": "Changed role for test_user_1796058429146@bamboohemp.com from \"customer\" to \"staff\"",
+      "createdAt": "2026-11-30T17:07:11.133Z"
+    },
+    {
+      "_id": "aud_1796058431086_3351",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "category.update",
+      "resourceType": "Category",
+      "resourceId": "6b0dad3f91a91adf5958d7df",
+      "before": {
+        "name": "Test Hemp Travel",
+        "slug": "test-cat-1796058431058",
+        "displayOrder": 99,
+        "isActive": false
+      },
+      "after": {
+        "name": "Test Hemp Travel Updated",
+        "slug": "test-cat-1796058431058",
+        "displayOrder": 99,
+        "isActive": true
+      },
+      "summary": "Updated category \"Test Hemp Travel Updated\" (/test-cat-1796058431058)",
+      "createdAt": "2026-11-30T17:07:11.086Z"
+    },
+    {
+      "_id": "aud_1796058431070_wnue",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "category.create",
+      "resourceType": "Category",
+      "resourceId": "6b0dad3f91a91adf5958d7df",
+      "before": {},
+      "after": {
+        "name": "Test Hemp Travel",
+        "slug": "test-cat-1796058431058",
+        "isActive": false
+      },
+      "summary": "Created category \"Test Hemp Travel\" (/test-cat-1796058431058)",
+      "createdAt": "2026-11-30T17:07:11.070Z"
+    },
+    {
+      "_id": "aud_1796058430987_vumw",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.update",
+      "resourceType": "Product",
+      "resourceId": "6b0dad3e91a91adf5958d793",
+      "before": {
+        "name": "Phase7 Bulk Test Shirt",
+        "status": "draft"
+      },
+      "after": {
+        "name": "Phase7 Bulk Test Shirt",
+        "status": "draft"
+      },
+      "summary": "Updated product \"Phase7 Bulk Test Shirt\"",
+      "createdAt": "2026-11-30T17:07:10.987Z"
+    },
+    {
+      "_id": "aud_1796058430949_xgww",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "inventory.adjust",
+      "resourceType": "Variant",
+      "resourceId": "P7-B-1796058430850",
+      "before": {
+        "inventoryCount": 20
+      },
+      "after": {
+        "inventoryCount": 17,
+        "changeAmount": -3,
+        "reason": "manual_correction"
+      },
+      "summary": "Adjusted stock for P7-B-1796058430850 by -3 (reason: manual_correction)",
+      "createdAt": "2026-11-30T17:07:10.949Z"
+    },
+    {
+      "_id": "aud_1796058430945",
+      "actorRole": "catalogue_manager",
+      "action": "stock.adjust",
+      "resourceType": "Variant",
+      "resourceId": "P7-B-1796058430850",
+      "before": {
+        "stockQuantity": 20
+      },
+      "after": {
+        "stockQuantity": 17,
+        "reason": "manual_correction"
+      },
+      "createdAt": "2026-11-30T17:07:10.945Z"
+    },
+    {
+      "_id": "aud_1796058430937_oxpk",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "inventory.adjust",
+      "resourceType": "Variant",
+      "resourceId": "P7-A-1796058430850",
+      "before": {
+        "inventoryCount": 10
+      },
+      "after": {
+        "inventoryCount": 15,
+        "changeAmount": 5,
+        "reason": "manual_correction"
+      },
+      "summary": "Adjusted stock for P7-A-1796058430850 by +5 (reason: manual_correction)",
+      "createdAt": "2026-11-30T17:07:10.937Z"
+    },
+    {
+      "_id": "aud_1796058430935",
+      "actorRole": "catalogue_manager",
+      "action": "stock.adjust",
+      "resourceType": "Variant",
+      "resourceId": "P7-A-1796058430850",
+      "before": {
+        "stockQuantity": 10
+      },
+      "after": {
+        "stockQuantity": 15,
+        "reason": "manual_correction"
+      },
+      "createdAt": "2026-11-30T17:07:10.935Z"
+    },
+    {
+      "_id": "aud_1796058430903_6ktg",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.bulk_category_update",
+      "resourceType": "Product",
+      "resourceId": "6b0dad3e91a91adf5958d793",
+      "before": {},
+      "after": {
+        "categoryIds": [
+          "6b05836fbcb6b6b43c13253e"
+        ],
+        "categoryNames": [
+          "Men's Innerwear"
+        ],
+        "count": 1
+      },
+      "summary": "Bulk reassigned 1 product(s) to \"Men's Innerwear\"",
+      "createdAt": "2026-11-30T17:07:10.903Z"
+    },
+    {
+      "_id": "aud_1796058430879_m5zn",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.create",
+      "resourceType": "Product",
+      "resourceId": "6b0dad3e91a91adf5958d793",
+      "before": {},
+      "after": {
+        "name": "Phase7 Bulk Test Shirt",
+        "slug": "p7-bulk-test-1796058430850",
+        "variantsCount": 2
+      },
+      "summary": "Created product \"Phase7 Bulk Test Shirt\" with 2 variant(s)",
+      "createdAt": "2026-11-30T17:07:10.879Z"
+    },
+    {
+      "_id": "aud_1796058430840_h37z",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "content.update",
+      "resourceType": "StoreContent",
+      "resourceId": "singleton",
+      "before": {},
+      "after": {
+        "announcementText": "🌿 Free Shipping on Orders Over ₹999  |  Bamboo & Hemp Essentials  |  100% Skin-Friendly"
+      },
+      "summary": "Updated homepage hero / announcement CMS content",
+      "createdAt": "2026-11-30T17:07:10.840Z"
+    },
+    {
+      "_id": "aud_1796058430725_wncs",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "return.status_update",
+      "resourceType": "ReturnRequest",
+      "resourceId": "6b0dad3e91a91adf5958d76d",
+      "before": {
+        "status": "Requested"
+      },
+      "after": {
+        "status": "Approved",
+        "refundAmount": 1980,
+        "refundMethod": "manual_bank"
+      },
+      "summary": "Return for #BH-4296032: Requested → Approved",
+      "createdAt": "2026-11-30T17:07:10.725Z"
+    },
+    {
+      "_id": "aud_1796058430670_5gli",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "order.status_update",
+      "resourceType": "Order",
+      "resourceId": "BH-4296032",
+      "before": {
+        "status": "Shipped"
+      },
+      "after": {
+        "status": "Delivered",
+        "note": ""
+      },
+      "summary": "Order BH-4296032 transitioned from Shipped to Delivered",
+      "createdAt": "2026-11-30T17:07:10.670Z"
+    },
+    {
+      "_id": "aud_1796058430519_254z",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "order.tracking_update",
+      "resourceType": "Order",
+      "resourceId": "BH-4296032",
+      "before": {},
+      "after": {
+        "courierName": "Delhivery Express",
+        "trackingNumber": "DLV-99887766",
+        "trackingUrl": "https://www.delhivery.com/track/DLV-99887766",
+        "shippedAt": "2026-11-30T17:07:10.516Z"
+      },
+      "summary": "Saved Delhivery Express tracking (DLV-99887766) for BH-4296032",
+      "createdAt": "2026-11-30T17:07:10.520Z"
+    },
+    {
+      "_id": "aud_1796058430489_kmv2",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "order.status_update",
+      "resourceType": "Order",
+      "resourceId": "BH-4296032",
+      "before": {
+        "status": "Placed"
+      },
+      "after": {
+        "status": "Processing",
+        "note": ""
+      },
+      "summary": "Order BH-4296032 transitioned from Placed to Processing",
+      "createdAt": "2026-11-30T17:07:10.489Z"
+    },
+    {
+      "_id": "aud_1796058430411_xa6j",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "settings.update",
+      "resourceType": "StoreSettings",
+      "resourceId": "singleton",
+      "before": {},
+      "after": {
+        "lowStockThreshold": 7
+      },
+      "summary": "Updated store configuration settings",
+      "createdAt": "2026-11-30T17:07:10.411Z"
+    },
+    {
+      "_id": "aud_1796058430379",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "coupon.deactivate",
+      "resourceType": "Coupon",
+      "resourceId": "FEST0317",
+      "before": {
+        "isActive": true
+      },
+      "after": {
+        "isActive": false
+      },
+      "summary": "Deactivated coupon FEST0317",
+      "createdAt": "2026-11-30T17:07:10.379Z"
+    },
+    {
+      "_id": "aud_1796058430336",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "coupon.create",
+      "resourceType": "Coupon",
+      "resourceId": "FEST0317",
+      "before": {},
+      "after": {
+        "code": "FEST0317",
+        "type": "fixed",
+        "value": 250
+      },
+      "summary": "Created coupon FEST0317 (₹250 off)",
+      "createdAt": "2026-11-30T17:07:10.336Z"
+    },
+    {
+      "_id": "aud_1796058430277_8rwy",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "inventory.adjust",
+      "resourceType": "Variant",
+      "resourceId": "TEST-HD-1796058430134",
+      "before": {
+        "inventoryCount": 15
+      },
+      "after": {
+        "inventoryCount": 25,
+        "changeAmount": 10,
+        "reason": "purchase_receipt"
+      },
+      "summary": "Adjusted stock for TEST-HD-1796058430134 by +10 (reason: purchase_receipt)",
+      "createdAt": "2026-11-30T17:07:10.277Z"
+    },
+    {
+      "_id": "aud_1796058430275",
+      "actorRole": "catalogue_manager",
+      "action": "stock.adjust",
+      "resourceType": "Variant",
+      "resourceId": "TEST-HD-1796058430134",
+      "before": {
+        "stockQuantity": 15
+      },
+      "after": {
+        "stockQuantity": 25,
+        "reason": "purchase_receipt"
+      },
+      "createdAt": "2026-11-30T17:07:10.275Z"
+    },
+    {
+      "_id": "aud_1796058430241_iqnb",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.archive",
+      "resourceType": "Product",
+      "resourceId": "6b0dad3e91a91adf5958d6eb",
+      "before": {},
+      "after": {
+        "status": "archived"
+      },
+      "summary": "Archived product \"Test Bamboo Hoodie\"",
+      "createdAt": "2026-11-30T17:07:10.241Z"
+    },
+    {
+      "_id": "aud_1796058430213_yy8q",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.publish",
+      "resourceType": "Product",
+      "resourceId": "6b0dad3e91a91adf5958d6eb",
+      "before": {},
+      "after": {
+        "status": "active"
+      },
+      "summary": "Published product \"Test Bamboo Hoodie\"",
+      "createdAt": "2026-11-30T17:07:10.213Z"
+    },
+    {
+      "_id": "aud_1796058430188_euei",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.price_update",
+      "resourceType": "Product",
+      "resourceId": "6b0dad3e91a91adf5958d6eb",
+      "before": {
+        "name": "Test Bamboo Hoodie",
+        "status": "draft"
+      },
+      "after": {
+        "name": "Test Bamboo Hoodie",
+        "status": "draft",
+        "variantPrice": 1399
+      },
+      "summary": "Updated price for Test Bamboo Hoodie to ₹1399",
+      "createdAt": "2026-11-30T17:07:10.188Z"
+    },
+    {
+      "_id": "aud_1796058430158_nw74",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.create",
+      "resourceType": "Product",
+      "resourceId": "6b0dad3e91a91adf5958d6eb",
+      "before": {},
+      "after": {
+        "name": "Test Bamboo Hoodie",
+        "slug": "test-bamboo-hoodie-1796058430134",
+        "variantsCount": 1
+      },
+      "summary": "Created product \"Test Bamboo Hoodie\" with 1 variant(s)",
+      "createdAt": "2026-11-30T17:07:10.158Z"
+    },
+    {
+      "_id": "aud_1796058430127_7a0d",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.images_update",
+      "resourceType": "Product",
+      "resourceId": "6b058370bcb6b6b43c1326c4",
+      "before": {
+        "imageCount": 2,
+        "primaryUrl": "https://res.cloudinary.com/demo/image/upload/v1/bamboo-hemp-promoted.jpg"
+      },
+      "after": {
+        "imageCount": 1,
+        "primaryUrl": "/images/products/heelium-women-brief-pack3.webp"
+      },
+      "summary": "Updated 1 photos & slide order for Bamboo Underwear Brief for Women (Pack of 3)",
+      "createdAt": "2026-11-30T17:07:10.127Z"
+    },
+    {
+      "_id": "aud_1796058430084_myoy",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.images_update",
+      "resourceType": "Product",
+      "resourceId": "6b058370bcb6b6b43c1326c4",
+      "before": {
+        "imageCount": 1,
+        "primaryUrl": "/images/products/heelium-women-brief-pack3.webp"
+      },
+      "after": {
+        "imageCount": 2,
+        "primaryUrl": "https://res.cloudinary.com/demo/image/upload/v1/bamboo-hemp-promoted.jpg"
+      },
+      "summary": "Updated 2 photos & slide order for Bamboo Underwear Brief for Women (Pack of 3)",
+      "createdAt": "2026-11-30T17:07:10.084Z"
+    },
+    {
+      "_id": "aud_1796057127820_cctp",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "order.status_update",
+      "resourceType": "Order",
+      "resourceId": "BH-5897074",
+      "before": {
+        "status": "Placed"
+      },
+      "after": {
+        "status": "Shipped",
+        "note": "Dispatched via BlueDart Express Air"
+      },
+      "summary": "Order BH-5897074 transitioned from Placed to Shipped",
+      "createdAt": "2026-11-30T16:45:27.820Z"
+    },
+    {
+      "_id": "aud_1796057127790_hhn5",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "inventory.adjust",
+      "resourceType": "Variant",
+      "resourceId": "BAMBOO-B-L-DUO",
+      "before": {
+        "inventoryCount": 60
+      },
+      "after": {
+        "inventoryCount": 85,
+        "changeAmount": 25,
+        "reason": "purchase_receipt"
+      },
+      "summary": "Adjusted stock for BAMBOO-B-L-DUO by +25 (reason: purchase_receipt)",
+      "createdAt": "2026-11-30T16:45:27.790Z"
+    },
+    {
+      "_id": "aud_1796057127787",
+      "actorRole": "catalogue_manager",
+      "action": "stock.adjust",
+      "resourceType": "Variant",
+      "resourceId": "BAMBOO-B-L-DUO",
+      "before": {},
+      "after": {
+        "stockQuantity": null,
+        "reason": "purchase_receipt"
+      },
+      "createdAt": "2026-11-30T16:45:27.787Z"
+    },
+    {
+      "_id": "aud_1796057056645_p9qx",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "content.update",
+      "resourceType": "StoreContent",
+      "resourceId": "singleton",
+      "before": {},
+      "after": {
+        "announcementText": "🌿 Free Shipping on Orders Over ₹999  |  Bamboo & Hemp Essentials  |  100% Skin-Friendly"
+      },
+      "summary": "Updated homepage hero / announcement CMS content",
+      "createdAt": "2026-11-30T16:44:16.645Z"
+    },
+    {
+      "_id": "aud_1796057056539_bpuc",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "return.status_update",
+      "resourceType": "ReturnRequest",
+      "resourceId": "6b0da7e08be6c96367e548fc",
+      "before": {
+        "status": "Requested"
+      },
+      "after": {
+        "status": "Approved",
+        "refundAmount": 1980,
+        "refundMethod": "manual_bank"
+      },
+      "summary": "Return for #BH-0554142: Requested → Approved",
+      "createdAt": "2026-11-30T16:44:16.539Z"
+    },
+    {
+      "_id": "aud_1796057056490_6v69",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "order.status_update",
+      "resourceType": "Order",
+      "resourceId": "BH-0554142",
+      "before": {
+        "status": "Shipped"
+      },
+      "after": {
+        "status": "Delivered",
+        "note": ""
+      },
+      "summary": "Order BH-0554142 transitioned from Shipped to Delivered",
+      "createdAt": "2026-11-30T16:44:16.490Z"
+    },
+    {
+      "_id": "aud_1796057056355_6z80",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "order.tracking_update",
+      "resourceType": "Order",
+      "resourceId": "BH-0554142",
+      "before": {},
+      "after": {
+        "courierName": "Delhivery Express",
+        "trackingNumber": "DLV-99887766",
+        "trackingUrl": "https://www.delhivery.com/track/DLV-99887766",
+        "shippedAt": "2026-11-30T16:44:16.351Z"
+      },
+      "summary": "Saved Delhivery Express tracking (DLV-99887766) for BH-0554142",
+      "createdAt": "2026-11-30T16:44:16.355Z"
+    },
+    {
+      "_id": "aud_1796057056325_aqyg",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "order.status_update",
+      "resourceType": "Order",
+      "resourceId": "BH-0554142",
+      "before": {
+        "status": "Placed"
+      },
+      "after": {
+        "status": "Processing",
+        "note": ""
+      },
+      "summary": "Order BH-0554142 transitioned from Placed to Processing",
+      "createdAt": "2026-11-30T16:44:16.325Z"
+    },
+    {
+      "_id": "aud_1796057056274_bq63",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "settings.update",
+      "resourceType": "StoreSettings",
+      "resourceId": "singleton",
+      "before": {},
+      "after": {
+        "lowStockThreshold": 7
+      },
+      "summary": "Updated store configuration settings",
+      "createdAt": "2026-11-30T16:44:16.274Z"
+    },
+    {
+      "_id": "aud_1796057056242",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "coupon.deactivate",
+      "resourceType": "Coupon",
+      "resourceId": "FEST6176",
+      "before": {
+        "isActive": true
+      },
+      "after": {
+        "isActive": false
+      },
+      "summary": "Deactivated coupon FEST6176",
+      "createdAt": "2026-11-30T16:44:16.242Z"
+    },
+    {
+      "_id": "aud_1796057056197",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "coupon.create",
+      "resourceType": "Coupon",
+      "resourceId": "FEST6176",
+      "before": {},
+      "after": {
+        "code": "FEST6176",
+        "type": "fixed",
+        "value": 250
+      },
+      "summary": "Created coupon FEST6176 (₹250 off)",
+      "createdAt": "2026-11-30T16:44:16.197Z"
+    },
+    {
+      "_id": "aud_1796057056125_bi8h",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "inventory.adjust",
+      "resourceType": "Variant",
+      "resourceId": "TEST-HD-1796057055959",
+      "before": {
+        "inventoryCount": 15
+      },
+      "after": {
+        "inventoryCount": 25,
+        "changeAmount": 10,
+        "reason": "purchase_receipt"
+      },
+      "summary": "Adjusted stock for TEST-HD-1796057055959 by +10 (reason: purchase_receipt)",
+      "createdAt": "2026-11-30T16:44:16.125Z"
+    },
+    {
+      "_id": "aud_1796057056122",
+      "actorRole": "catalogue_manager",
+      "action": "stock.adjust",
+      "resourceType": "Variant",
+      "resourceId": "TEST-HD-1796057055959",
+      "before": {
+        "stockQuantity": 15
+      },
+      "after": {
+        "stockQuantity": 25,
+        "reason": "purchase_receipt"
+      },
+      "createdAt": "2026-11-30T16:44:16.122Z"
+    },
+    {
+      "_id": "aud_1796057056087_aw6o",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.archive",
+      "resourceType": "Product",
+      "resourceId": "6b0da7df8be6c96367e54879",
+      "before": {},
+      "after": {
+        "status": "archived"
+      },
+      "summary": "Archived product \"Test Bamboo Hoodie\"",
+      "createdAt": "2026-11-30T16:44:16.087Z"
+    },
+    {
+      "_id": "aud_1796057056056_cf4h",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.publish",
+      "resourceType": "Product",
+      "resourceId": "6b0da7df8be6c96367e54879",
+      "before": {},
+      "after": {
+        "status": "active"
+      },
+      "summary": "Published product \"Test Bamboo Hoodie\"",
+      "createdAt": "2026-11-30T16:44:16.056Z"
+    },
+    {
+      "_id": "aud_1796057056036_z91v",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.price_update",
+      "resourceType": "Product",
+      "resourceId": "6b0da7df8be6c96367e54879",
+      "before": {
+        "name": "Test Bamboo Hoodie",
+        "status": "draft"
+      },
+      "after": {
+        "name": "Test Bamboo Hoodie",
+        "status": "draft",
+        "variantPrice": 1399
+      },
+      "summary": "Updated price for Test Bamboo Hoodie to ₹1399",
+      "createdAt": "2026-11-30T16:44:16.036Z"
+    },
+    {
+      "_id": "aud_1796057055993_k2zv",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.create",
+      "resourceType": "Product",
+      "resourceId": "6b0da7df8be6c96367e54879",
+      "before": {},
+      "after": {
+        "name": "Test Bamboo Hoodie",
+        "slug": "test-bamboo-hoodie-1796057055959",
+        "variantsCount": 1
+      },
+      "summary": "Created product \"Test Bamboo Hoodie\" with 1 variant(s)",
+      "createdAt": "2026-11-30T16:44:15.993Z"
+    },
+    {
+      "_id": "aud_1796057055953_4dzw",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.images_update",
+      "resourceType": "Product",
+      "resourceId": "6b058370bcb6b6b43c1326c4",
+      "before": {
+        "imageCount": 2,
+        "primaryUrl": "https://res.cloudinary.com/demo/image/upload/v1/bamboo-hemp-promoted.jpg"
+      },
+      "after": {
+        "imageCount": 1,
+        "primaryUrl": "/images/products/heelium-women-brief-pack3.webp"
+      },
+      "summary": "Updated 1 photos & slide order for Bamboo Underwear Brief for Women (Pack of 3)",
+      "createdAt": "2026-11-30T16:44:15.953Z"
+    },
+    {
+      "_id": "aud_1796057055914_bwqe",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.images_update",
+      "resourceType": "Product",
+      "resourceId": "6b058370bcb6b6b43c1326c4",
+      "before": {
+        "imageCount": 1,
+        "primaryUrl": "/images/products/heelium-women-brief-pack3.webp"
+      },
+      "after": {
+        "imageCount": 2,
+        "primaryUrl": "https://res.cloudinary.com/demo/image/upload/v1/bamboo-hemp-promoted.jpg"
+      },
+      "summary": "Updated 2 photos & slide order for Bamboo Underwear Brief for Women (Pack of 3)",
+      "createdAt": "2026-11-30T16:44:15.914Z"
+    },
+    {
+      "_id": "aud_1796053589632_m6bp",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "order.status_update",
+      "resourceType": "Order",
+      "resourceId": "BH-597487",
+      "before": {
+        "status": "Placed"
+      },
+      "after": {
+        "status": "Shipped",
+        "note": "Dispatched via BlueDart Express Air"
+      },
+      "summary": "Order BH-597487 transitioned from Placed to Shipped",
+      "createdAt": "2026-11-30T15:46:29.632Z"
+    },
+    {
+      "_id": "aud_1796053589579_ebw2",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "inventory.adjust",
+      "resourceType": "Variant",
+      "resourceId": "BAMBOO-R-S-PIT",
+      "before": {
+        "inventoryCount": 49
+      },
+      "after": {
+        "inventoryCount": 74,
+        "changeAmount": 25,
+        "reason": "purchase_receipt"
+      },
+      "summary": "Adjusted stock for BAMBOO-R-S-PIT by +25 (reason: purchase_receipt)",
+      "createdAt": "2026-11-30T15:46:29.579Z"
+    },
+    {
+      "_id": "aud_1796053589577",
+      "actorRole": "catalogue_manager",
+      "action": "stock.adjust",
+      "resourceType": "Variant",
+      "resourceId": "BAMBOO-R-S-PIT",
+      "before": {
+        "stockQuantity": 55
+      },
+      "after": {
+        "stockQuantity": 80,
+        "reason": "purchase_receipt"
+      },
+      "createdAt": "2026-11-30T15:46:29.577Z"
+    },
+    {
+      "_id": "aud_1796053556560_k1z5",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "order.tracking_update",
+      "resourceType": "Order",
+      "resourceId": "BH-5556468",
+      "before": {},
+      "after": {
+        "courierName": "Delhivery Express",
+        "trackingNumber": "DLV-99887766",
+        "trackingUrl": "https://www.delhivery.com/track/DLV-99887766",
+        "shippedAt": "2026-11-30T15:45:56.552Z"
+      },
+      "summary": "Saved Delhivery Express tracking (DLV-99887766) for BH-5556468",
+      "createdAt": "2026-11-30T15:45:56.560Z"
+    },
+    {
+      "_id": "aud_1796053556523_759y",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "order.status_update",
+      "resourceType": "Order",
+      "resourceId": "BH-5556468",
+      "before": {
+        "status": "Placed"
+      },
+      "after": {
+        "status": "Processing",
+        "note": ""
+      },
+      "summary": "Order BH-5556468 transitioned from Placed to Processing",
+      "createdAt": "2026-11-30T15:45:56.523Z"
+    },
+    {
+      "_id": "aud_1796053556422_l5cb",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "settings.update",
+      "resourceType": "StoreSettings",
+      "resourceId": "singleton",
+      "before": {},
+      "after": {
+        "lowStockThreshold": 7
+      },
+      "summary": "Updated store configuration settings",
+      "createdAt": "2026-11-30T15:45:56.422Z"
+    },
+    {
+      "_id": "aud_1796053556378",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "coupon.deactivate",
+      "resourceType": "Coupon",
+      "resourceId": "FEST6315",
+      "before": {
+        "isActive": true
+      },
+      "after": {
+        "isActive": false
+      },
+      "summary": "Deactivated coupon FEST6315",
+      "createdAt": "2026-11-30T15:45:56.378Z"
+    },
+    {
+      "_id": "aud_1796053556338",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "coupon.create",
+      "resourceType": "Coupon",
+      "resourceId": "FEST6315",
+      "before": {},
+      "after": {
+        "code": "FEST6315",
+        "type": "fixed",
+        "value": 250
+      },
+      "summary": "Created coupon FEST6315 (₹250 off)",
+      "createdAt": "2026-11-30T15:45:56.338Z"
+    },
+    {
+      "_id": "aud_1796053556263_c020",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "inventory.adjust",
+      "resourceType": "Variant",
+      "resourceId": "TEST-HD-1796053556130",
+      "before": {
+        "inventoryCount": 15
+      },
+      "after": {
+        "inventoryCount": 25,
+        "changeAmount": 10,
+        "reason": "purchase_receipt"
+      },
+      "summary": "Adjusted stock for TEST-HD-1796053556130 by +10 (reason: purchase_receipt)",
+      "createdAt": "2026-11-30T15:45:56.263Z"
+    },
+    {
+      "_id": "aud_1796053556261",
+      "actorRole": "catalogue_manager",
+      "action": "stock.adjust",
+      "resourceType": "Variant",
+      "resourceId": "TEST-HD-1796053556130",
+      "before": {
+        "stockQuantity": 15
+      },
+      "after": {
+        "stockQuantity": 25,
+        "reason": "purchase_receipt"
+      },
+      "createdAt": "2026-11-30T15:45:56.261Z"
+    },
+    {
+      "_id": "aud_1796053556238_lj4w",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.archive",
+      "resourceType": "Product",
+      "resourceId": "6b0d9a3495953968b1e2dea0",
+      "before": {},
+      "after": {
+        "status": "archived"
+      },
+      "summary": "Archived product \"Test Bamboo Hoodie\"",
+      "createdAt": "2026-11-30T15:45:56.238Z"
+    },
+    {
+      "_id": "aud_1796053556218_1inu",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.publish",
+      "resourceType": "Product",
+      "resourceId": "6b0d9a3495953968b1e2dea0",
+      "before": {},
+      "after": {
+        "status": "active"
+      },
+      "summary": "Published product \"Test Bamboo Hoodie\"",
+      "createdAt": "2026-11-30T15:45:56.218Z"
+    },
+    {
+      "_id": "aud_1796053556184_x5zz",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.price_update",
+      "resourceType": "Product",
+      "resourceId": "6b0d9a3495953968b1e2dea0",
+      "before": {
+        "name": "Test Bamboo Hoodie",
+        "status": "draft"
+      },
+      "after": {
+        "name": "Test Bamboo Hoodie",
+        "status": "draft",
+        "variantPrice": 1399
+      },
+      "summary": "Updated price for Test Bamboo Hoodie to ₹1399",
+      "createdAt": "2026-11-30T15:45:56.184Z"
+    },
+    {
+      "_id": "aud_1796053556157_j6if",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.create",
+      "resourceType": "Product",
+      "resourceId": "6b0d9a3495953968b1e2dea0",
+      "before": {},
+      "after": {
+        "name": "Test Bamboo Hoodie",
+        "slug": "test-bamboo-hoodie-1796053556130",
+        "variantsCount": 1
+      },
+      "summary": "Created product \"Test Bamboo Hoodie\" with 1 variant(s)",
+      "createdAt": "2026-11-30T15:45:56.157Z"
+    },
+    {
+      "_id": "aud_1796053556124_3tkx",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.images_update",
+      "resourceType": "Product",
+      "resourceId": "6b058370bcb6b6b43c1326c4",
+      "before": {
+        "imageCount": 2,
+        "primaryUrl": "https://res.cloudinary.com/demo/image/upload/v1/bamboo-hemp-promoted.jpg"
+      },
+      "after": {
+        "imageCount": 1,
+        "primaryUrl": "/images/products/heelium-women-brief-pack3.webp"
+      },
+      "summary": "Updated 1 photos & slide order for Bamboo Underwear Brief for Women (Pack of 3)",
+      "createdAt": "2026-11-30T15:45:56.124Z"
+    },
+    {
+      "_id": "aud_1796053556084_bnxy",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.images_update",
+      "resourceType": "Product",
+      "resourceId": "6b058370bcb6b6b43c1326c4",
+      "before": {
+        "imageCount": 1,
+        "primaryUrl": "/images/products/heelium-women-brief-pack3.webp"
+      },
+      "after": {
+        "imageCount": 2,
+        "primaryUrl": "https://res.cloudinary.com/demo/image/upload/v1/bamboo-hemp-promoted.jpg"
+      },
+      "summary": "Updated 2 photos & slide order for Bamboo Underwear Brief for Women (Pack of 3)",
+      "createdAt": "2026-11-30T15:45:56.084Z"
+    },
+    {
+      "_id": "aud_1795777597428",
+      "actorRole": "admin",
+      "action": "order.status_update",
+      "resourceType": "Order",
+      "resourceId": "BH-540019",
+      "before": {
+        "status": "shipped"
+      },
+      "after": {
+        "status": "shipped",
+        "note": "Dispatched via BlueDart Express Air"
+      },
+      "createdAt": "2026-11-27T11:06:37.428Z"
+    },
+    {
+      "_id": "aud_1795777597398",
+      "actorRole": "catalogue_manager",
+      "action": "stock.adjust",
+      "resourceType": "Variant",
+      "resourceId": "BAMBOO-R-S-PIT",
+      "before": {
+        "stockQuantity": 58
+      },
+      "after": {
+        "stockQuantity": 83,
+        "reason": "purchase_receipt"
+      },
+      "createdAt": "2026-11-27T11:06:37.398Z"
+    },
+    {
+      "_id": "aud_1795777540533",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.images_update",
+      "resourceType": "Product",
+      "resourceId": "6b05836fbcb6b6b43c132546",
+      "before": {
+        "imageCount": 2,
+        "primaryUrl": "https://res.cloudinary.com/demo/image/upload/v1/bamboo-hemp-promoted.jpg"
+      },
+      "after": {
+        "imageCount": 4,
+        "primaryUrl": "/images/products/heelium-men-tee-black.png"
+      },
+      "createdAt": "2026-11-27T11:05:40.533Z"
+    },
+    {
+      "_id": "aud_1795777540472",
+      "actorRole": "admin",
+      "actorEmail": "admin@bamboohemp.com",
+      "action": "product.images_update",
+      "resourceType": "Product",
+      "resourceId": "6b05836fbcb6b6b43c132546",
+      "before": {
+        "imageCount": 4,
+        "primaryUrl": "/images/products/heelium-men-tee-black.png"
+      },
+      "after": {
+        "imageCount": 2,
+        "primaryUrl": "https://res.cloudinary.com/demo/image/upload/v1/bamboo-hemp-promoted.jpg"
+      },
+      "createdAt": "2026-11-27T11:05:40.472Z"
+    },
     {
       "_id": "aud_1795524725316",
       "actorRole": "order_manager",
@@ -4376,7 +8421,7 @@
     "freeShippingThresholdPaise": 99900,
     "standardShippingFeePaise": 9900,
     "taxRatePercentage": 5,
-    "lowStockThreshold": 5,
+    "lowStockThreshold": 7,
     "maxCartQuantityPerLine": 10,
     "supportedCoupons": {
       "WELCOME10": {

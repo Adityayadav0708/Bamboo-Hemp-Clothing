@@ -4,7 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import AccountLayout from "@/components/AccountLayout";
 import LoadingSpinner from "@/components/LoadingSpinner";
-import { getOrderById } from "@/services/api/orderService";
+import { getOrderById, requestOrderReturnAPI } from "@/services/api/orderService";
+import { getAuthToken } from "@/services/api/apiClient";
 import { formatPrice, formatDate } from "@/utils/formatters";
 import { getProductBySlug } from "@/data/products";
 import styles from "./OrderDetailView.module.css";
@@ -41,6 +42,11 @@ export default function OrderDetailView({ order: initialOrder = null, orderId = 
   const [order, setOrder] = useState(initialOrder);
   const [loading, setLoading] = useState(!initialOrder && !!orderId);
   const [error, setError] = useState("");
+  const [returnOpen, setReturnOpen] = useState(false);
+  const [returnReason, setReturnReason] = useState("Size / Fit Issue");
+  const [returnNotes, setReturnNotes] = useState("");
+  const [returnMsg, setReturnMsg] = useState("");
+  const [submittingReturn, setSubmittingReturn] = useState(false);
 
   useEffect(() => {
     const targetId = orderId || initialOrder?.id;
@@ -88,6 +94,26 @@ export default function OrderDetailView({ order: initialOrder = null, orderId = 
   }
 
   const timelineSteps = buildTimeline(order.status, order.date);
+  const canRequestReturn =
+    order.status?.toLowerCase() === "delivered" && Boolean(getAuthToken());
+
+  const handleSubmitReturn = async (e) => {
+    e.preventDefault();
+    setSubmittingReturn(true);
+    setReturnMsg("");
+    try {
+      await requestOrderReturnAPI(order._id || order.id, {
+        reason: returnReason,
+        customerNotes: returnNotes,
+      });
+      setReturnOpen(false);
+      setReturnMsg("✓ Return request submitted. Our team will review and schedule pickup shortly.");
+    } catch (err) {
+      setReturnMsg(err?.message || "Could not submit return request.");
+    } finally {
+      setSubmittingReturn(false);
+    }
+  };
 
   return (
     <AccountLayout activeTab={`Order #${order.id}`}>
@@ -113,17 +139,134 @@ export default function OrderDetailView({ order: initialOrder = null, orderId = 
           >
             ● {order.status}
           </span>
+          {canRequestReturn && !returnOpen && (
+            <button
+              type="button"
+              onClick={() => setReturnOpen(true)}
+              style={{
+                marginLeft: "0.75rem",
+                padding: "6px 12px",
+                borderRadius: 6,
+                border: "1px solid #2B5741",
+                background: "#FFFFFF",
+                color: "#2B5741",
+                fontSize: "0.8rem",
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              Request Return / Refund
+            </button>
+          )}
         </div>
       </div>
+
+      {returnMsg && (
+        <div
+          style={{
+            padding: "0.75rem 1rem",
+            borderRadius: 8,
+            background: returnMsg.startsWith("✓") ? "#ECFDF3" : "#FEF3F2",
+            color: returnMsg.startsWith("✓") ? "#027A48" : "#B42318",
+            fontSize: "0.875rem",
+            marginBottom: "1rem",
+          }}
+        >
+          {returnMsg}
+        </div>
+      )}
+
+      {returnOpen && (
+        <form
+          onSubmit={handleSubmitReturn}
+          style={{
+            background: "#FFFFFF",
+            border: "1px solid #D1E0D1",
+            borderRadius: 12,
+            padding: "1.25rem",
+            marginBottom: "1rem",
+            display: "flex",
+            flexDirection: "column",
+            gap: "0.75rem",
+          }}
+        >
+          <h3 style={{ margin: 0, fontSize: "1rem", color: "#1E412D" }}>Request Return or Exchange</h3>
+          <select
+            value={returnReason}
+            onChange={(e) => setReturnReason(e.target.value)}
+            style={{ padding: "8px 12px", border: "1px solid #D1E0D1", borderRadius: 8 }}
+          >
+            <option value="Size / Fit Issue">Size / Fit Issue</option>
+            <option value="Damaged / Defective Item">Damaged / Defective Item</option>
+            <option value="Wrong Product Delivered">Wrong Product Delivered</option>
+            <option value="Changed Mind">Changed Mind</option>
+          </select>
+          <textarea
+            rows={2}
+            placeholder="Optional details about your return request…"
+            value={returnNotes}
+            onChange={(e) => setReturnNotes(e.target.value)}
+            style={{ padding: "8px 12px", border: "1px solid #D1E0D1", borderRadius: 8 }}
+          />
+          <div style={{ display: "flex", gap: "0.5rem" }}>
+            <button
+              type="submit"
+              disabled={submittingReturn}
+              style={{
+                padding: "8px 16px",
+                background: "#1E412D",
+                color: "#FFFFFF",
+                border: "none",
+                borderRadius: 8,
+                cursor: "pointer",
+                fontWeight: 600,
+              }}
+            >
+              {submittingReturn ? "Submitting…" : "Submit Return Request"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setReturnOpen(false)}
+              style={{
+                padding: "8px 16px",
+                background: "#FFFFFF",
+                border: "1px solid #D1E0D1",
+                borderRadius: 8,
+                cursor: "pointer",
+              }}
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      )}
 
       {/* Tracking Timeline */}
       <div className={styles.timelineCard}>
         <h3 className={styles.timelineTitle}>Delivery Progress</h3>
         <p className={styles.trackingNotice}>
-          {order.trackingNumber ? (
-            <>Tracking Ref: <strong>{order.trackingNumber}</strong> (Live courier webhook updates pending logistics integration)</>
+          {order.trackingInfo?.trackingNumber || order.trackingNumber ? (
+            <>
+              {order.trackingInfo?.courierName && (
+                <>Courier: <strong>{order.trackingInfo.courierName}</strong> · </>
+              )}
+              Tracking Ref: <strong>{order.trackingInfo?.trackingNumber || order.trackingNumber}</strong>
+              {order.trackingInfo?.trackingUrl && (
+                <>
+                  {" · "}
+                  <a
+                    href={order.trackingInfo.trackingUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ color: "#1E412D", fontWeight: 600, textDecoration: "underline" }}
+                  >
+                    Track Live Shipment ↗
+                  </a>
+                </>
+              )}
+            </>
           ) : (
-            <>⚠️ <strong>Placeholder tracking status:</strong> Live carrier webhook tracking will activate after dispatch.</>
+            <>Tracking details will appear here once your order is dispatched.</>
           )}
         </p>
 

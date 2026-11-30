@@ -4,7 +4,10 @@ const errorHandler = (err, req, res, next) => {
 
   const statusCode = err.statusCode || (err.name === 'ValidationError' ? 422 : 500);
   const code = err.code || (statusCode === 422 ? 'VALIDATION_ERROR' : 'INTERNAL_SERVER_ERROR');
-  const message = err.message || 'An unexpected server error occurred. Please try again.';
+  const isProd500 = statusCode >= 500 && process.env.NODE_ENV === 'production';
+  const message = isProd500
+    ? 'An unexpected server error occurred. Please try again.'
+    : (err.message || 'An unexpected server error occurred. Please try again.');
 
   res.status(statusCode).json({
     success: false,

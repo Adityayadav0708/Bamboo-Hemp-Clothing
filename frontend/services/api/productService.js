@@ -65,9 +65,30 @@ export function normalizeProduct(raw) {
     fallback?.originalPrice ??
     price;
 
-  const images =
+  const orderedImages =
     Array.isArray(raw.images) && raw.images.length > 0
-      ? raw.images.map((img) => (typeof img === "string" ? img : img?.url)).filter(Boolean)
+      ? raw.images
+          .map((img, idx) =>
+            typeof img === "string"
+              ? { url: img, isPrimary: idx === 0, sortOrder: idx }
+              : {
+                  url: img?.url || "",
+                  isPrimary: Boolean(img?.isPrimary),
+                  sortOrder: Number.isFinite(Number(img?.sortOrder)) ? Number(img.sortOrder) : idx,
+                }
+          )
+          .filter((img) => Boolean(img.url))
+          .sort((a, b) => {
+            const pDiff = (b.isPrimary ? 1 : 0) - (a.isPrimary ? 1 : 0);
+            if (pDiff !== 0) return pDiff;
+            return a.sortOrder - b.sortOrder;
+          })
+          .map((img) => img.url)
+      : [];
+
+  const images =
+    orderedImages.length > 0
+      ? orderedImages
       : fallback?.images || ["/images/products/heelium-men-tee-black.png"];
 
   const firstCat = Array.isArray(raw.categoryIds) ? raw.categoryIds[0] : null;

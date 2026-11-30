@@ -10,7 +10,9 @@
   color: var(--color-text);
 }
 
-.required { color: var(--color-error); }
+.required {
+  color: var(--color-error);
+}
 
 .inputWrap {
   position: relative;
@@ -30,7 +32,9 @@
   font-family: var(--font-body);
 }
 
-.input::placeholder { color: var(--color-text-muted); }
+.input::placeholder {
+  color: var(--color-text-muted);
+}
 
 .input:focus {
   border-color: var(--color-primary);

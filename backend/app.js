@@ -2,8 +2,17 @@ const express = require('express');
 const cors = require('cors');
 const apiRoutes = require('./routes/api');
 const errorHandler = require('./middleware/errorHandler');
+const {
+  securityHeaders,
+  authRateLimiter,
+  leadRateLimiter,
+  apiRateLimiter
+} = require('./middleware/security');
 
 const app = express();
+
+app.disable('x-powered-by');
+app.use(securityHeaders);
 
 // Middleware
 app.use(cors({
@@ -36,7 +45,11 @@ app.get('/', (req, res) => {
   });
 });
 
-// Mount /api/v1
+// Rate limiting & /api/v1 routes
+app.use('/api/v1/auth', authRateLimiter);
+app.use('/api/v1/contact', leadRateLimiter);
+app.use('/api/v1/newsletter', leadRateLimiter);
+app.use('/api/v1', apiRateLimiter);
 app.use('/api/v1', apiRoutes);
 
 // 404 handler

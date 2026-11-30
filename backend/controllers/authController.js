@@ -5,6 +5,7 @@ const { User } = require('../models');
 const store = require('../services/storeService');
 const { JWT_SECRET } = require('../middleware/auth');
 const { formatAddresses } = require('./customerController');
+const { createAdminNotification } = require('../services/auditHelper');
 
 const signToken = (user) => {
   const id = user._id ? user._id.toString() : user.id;
@@ -60,6 +61,16 @@ const register = async (req, res, next) => {
         password,
         phone: phone || '',
         role: 'customer'
+      });
+
+      await createAdminNotification({
+        type: 'new_customer',
+        title: `New customer registered: ${user.fullName}`,
+        message: `${user.email} created an account`,
+        severity: 'info',
+        resourceType: 'User',
+        resourceId: user._id,
+        link: '/admin/customers'
       });
 
       const token = signToken(user);

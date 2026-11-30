@@ -109,6 +109,12 @@ const orderSchema = new mongoose.Schema(
     couponCode: {
       type: String,
       default: ''
+    },
+    trackingInfo: {
+      courierName: { type: String, default: '' },
+      trackingNumber: { type: String, default: '' },
+      trackingUrl: { type: String, default: '' },
+      shippedAt: { type: Date, default: null }
     }
   },
   {

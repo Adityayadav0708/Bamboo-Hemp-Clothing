@@ -103,6 +103,7 @@
 
 .couponInput {
   flex: 1;
+  min-width: 0;
   height: 40px;
   padding: 0 var(--space-3);
   border: 1.5px solid var(--color-border);

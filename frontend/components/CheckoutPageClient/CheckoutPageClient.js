@@ -8,7 +8,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 import Button from "@/components/Button";
 import { useCart } from "@/hooks/useCart";
 import { useAuth } from "@/hooks/useAuth";
-import { getCheckoutQuote, placeOrder } from "@/services/api/orderService";
+import { getCheckoutQuote, placeOrder, getPublicStoreSettings } from "@/services/api/orderService";
 import { addAddress as addAddressAPI } from "@/services/api/addressService";
 import {
   validateEmail,
@@ -47,6 +47,12 @@ export default function CheckoutPageClient() {
   const [deliveryMethod, setDeliveryMethod] = useState("standard");
   const [paymentMethod, setPaymentMethod] = useState("upi");
   const [quote, setQuote] = useState(null);
+  const [storeConfig, setStoreConfig] = useState({
+    freeShippingThreshold: 999,
+    standardShippingFee: 99,
+    expressShippingFee: 149,
+    codFee: 49,
+  });
   const [loading, setLoading] = useState(false);
   const [placedOrder, setPlacedOrder] = useState(null);
 
@@ -85,6 +91,16 @@ export default function CheckoutPageClient() {
     pincode: formOverrides.pincode ?? baseDefaults.pincode ?? "",
   };
 
+  useEffect(() => {
+    let active = true;
+    getPublicStoreSettings().then((cfg) => {
+      if (active && cfg) setStoreConfig(cfg);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   // Fetch authoritative backend quote whenever cart items, coupon, delivery, or payment change
   useEffect(() => {
     if (!items.length) return;
@@ -113,10 +129,16 @@ export default function CheckoutPageClient() {
   })();
 
   const discount = activeQuote?.discountRupees ?? localDiscount;
-  const isFreeStandard = Math.max(0, subtotal - discount) >= 999;
+  const freeThreshold = storeConfig.freeShippingThreshold ?? 999;
+  const isFreeStandard = Math.max(0, subtotal - discount) >= freeThreshold;
   const deliveryFee =
-    activeQuote?.shippingFeeRupees ?? (deliveryMethod === "express" ? 149 : isFreeStandard ? 0 : 99);
-  const codFee = activeQuote?.codFeeRupees ?? (paymentMethod === "cod" ? 49 : 0);
+    activeQuote?.shippingFeeRupees ??
+    (deliveryMethod === "express"
+      ? storeConfig.expressShippingFee ?? 149
+      : isFreeStandard
+      ? 0
+      : storeConfig.standardShippingFee ?? 99);
+  const codFee = activeQuote?.codFeeRupees ?? (paymentMethod === "cod" ? storeConfig.codFee ?? 49 : 0);
   const finalTotal = Math.max(0, subtotal - discount + deliveryFee + codFee);
 
   function handleSelectSavedAddress(addr) {

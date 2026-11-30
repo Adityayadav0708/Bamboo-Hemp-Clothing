@@ -20,6 +20,7 @@ const CART_ACTIONS = {
   UPDATE_QUANTITY: "UPDATE_QUANTITY",
   UPDATE_VARIANT: "UPDATE_VARIANT",
   SET_COUPON: "SET_COUPON",
+  UPDATE_VARIANT: "UPDATE_VARIANT",
   CLEAR_CART: "CLEAR_CART",
   LOAD_CART: "LOAD_CART",
 };
@@ -150,6 +151,43 @@ function cartReducer(state, action) {
 
       const existingIndex = state.items.findIndex((item) => item.cartKey === newKey);
       if (existingIndex >= 0) {
+        return {
+          ...state,
+          items: state.items
+            .filter((item) => item.cartKey !== cartKey)
+            .map((item) =>
+              item.cartKey === newKey
+                ? { ...item, quantity: Math.min(item.quantity + target.quantity, 10) }
+                : item
+            ),
+        };
+      }
+
+      return {
+        ...state,
+        items: state.items.map((item) =>
+          item.cartKey === cartKey
+            ? { ...item, cartKey: newKey, size: updatedSize, color: updatedColor }
+            : item
+        ),
+      };
+    }
+
+    case CART_ACTIONS.UPDATE_VARIANT: {
+      const { cartKey, newSize, newColor } = action.payload;
+      const target = state.items.find((item) => item.cartKey === cartKey);
+      if (!target) return state;
+
+      const updatedSize = newSize || target.size;
+      const updatedColor = newColor || target.color;
+      const newKey = makeCartKey(target.productId, updatedSize, updatedColor);
+
+      // If key didn't change, no-op
+      if (newKey === cartKey) return state;
+
+      const existingIndex = state.items.findIndex((item) => item.cartKey === newKey);
+      if (existingIndex >= 0) {
+        // Merge item quantity
         return {
           ...state,
           items: state.items
@@ -393,6 +431,13 @@ export function CartProvider({ children }) {
 
   function setCouponCode(code) {
     dispatch({ type: CART_ACTIONS.SET_COUPON, payload: code });
+  }
+
+  function updateVariant(cartKey, newSize, newColor) {
+    dispatch({
+      type: CART_ACTIONS.UPDATE_VARIANT,
+      payload: { cartKey, newSize, newColor },
+    });
   }
 
   function clearCart() {

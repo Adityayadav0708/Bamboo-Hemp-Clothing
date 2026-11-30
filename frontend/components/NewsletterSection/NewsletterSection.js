@@ -1,10 +1,12 @@
 "use client";
 import { useState } from "react";
+import { API_URL, apiFetch } from "@/services/api/apiClient";
 import styles from "./NewsletterSection.module.css";
 
 export default function NewsletterSection() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState("idle");
+  const [submitting, setSubmitting] = useState(false);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -12,8 +14,21 @@ export default function NewsletterSection() {
       setStatus("error");
       return;
     }
-    setStatus("success");
-    setEmail("");
+    setSubmitting(true);
+    try {
+      if (API_URL) {
+        await apiFetch("/newsletter/subscribe", {
+          method: "POST",
+          body: JSON.stringify({ email: email.trim(), source: "homepage" }),
+        });
+      }
+      setStatus("success");
+      setEmail("");
+    } catch {
+      setStatus("error");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -41,8 +56,8 @@ export default function NewsletterSection() {
                 autoComplete="email"
                 required
               />
-              <button type="submit" className={styles.submitBtn}>
-                Subscribe
+              <button type="submit" className={styles.submitBtn} disabled={submitting}>
+                {submitting ? "Joining…" : "Subscribe"}
               </button>
             </div>
 

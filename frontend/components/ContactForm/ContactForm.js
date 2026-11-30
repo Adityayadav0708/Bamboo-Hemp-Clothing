@@ -3,6 +3,7 @@ import { useState } from "react";
 import FormInput from "@/components/FormInput";
 import Button from "@/components/Button";
 import { validateName, validateEmail, validateRequired } from "@/utils/validators";
+import { API_URL, apiFetch } from "@/services/api/apiClient";
 import styles from "./ContactForm.module.css";
 
 export default function ContactForm() {
@@ -40,11 +41,19 @@ export default function ContactForm() {
     }
 
     setLoading(true);
-    // Simulate sending inquiry
-    setTimeout(() => {
-      setLoading(false);
+    try {
+      if (API_URL) {
+        await apiFetch("/contact", {
+          method: "POST",
+          body: JSON.stringify(formData),
+        });
+      }
       setSubmitted(true);
-    }, 700);
+    } catch (err) {
+      setErrors({ message: err?.message || "Failed to send message. Please try again." });
+    } finally {
+      setLoading(false);
+    }
   }
 
   if (submitted) {

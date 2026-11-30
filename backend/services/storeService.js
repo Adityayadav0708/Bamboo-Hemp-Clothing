@@ -667,7 +667,34 @@ class StoreService {
   }
 
   getProductById(id) {
-    return this.products.find(p => p._id === id);
+    if (!id) return null;
+    const target = id.toString();
+    return this.products.find(p => (p._id && p._id.toString() === target) || p.slug === target);
+  }
+
+  sortImages(images = []) {
+    return [...images]
+      .sort((a, b) => {
+        const orderA = a?.sortOrder ?? 999;
+        const orderB = b?.sortOrder ?? 999;
+        if (orderA !== orderB) return orderA - orderB;
+        return (b?.isPrimary ? 1 : 0) - (a?.isPrimary ? 1 : 0);
+      })
+      .map((img, idx) => ({
+        url: typeof img === 'string' ? img : img.url,
+        publicId: typeof img === 'object' ? (img.publicId || '') : '',
+        altText: typeof img === 'object' ? (img.altText || '') : '',
+        isPrimary: idx === 0,
+        sortOrder: idx
+      }));
+  }
+
+  updateProductImages(idOrSlug, orderedImages) {
+    const product = this.getProductById(idOrSlug);
+    if (!product) return null;
+    product.images = this.sortImages(orderedImages);
+    this.persist();
+    return product;
   }
 
   getVariantById(variantId) {

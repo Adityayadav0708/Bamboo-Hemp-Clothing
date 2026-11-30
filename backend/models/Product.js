@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const imageSchema = new mongoose.Schema(
 	{
 		url: { type: String, required: true },
+		publicId: { type: String, default: '' },
 		altText: { type: String, default: '' },
 		isPrimary: { type: Boolean, default: false },
 		sortOrder: { type: Number, default: 0 }

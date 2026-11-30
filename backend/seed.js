@@ -17,7 +17,9 @@ const {
   Variant,
   Cart,
   Order,
-  AuditLog
+  AuditLog,
+  Coupon,
+  StoreSettings
 } = require('./models');
 
 // Categories definition
@@ -99,7 +101,9 @@ async function seed() {
       User.deleteMany({}),
       Cart.deleteMany({}),
       Order.deleteMany({}),
-      AuditLog.deleteMany({})
+      AuditLog.deleteMany({}),
+      Coupon.deleteMany({}),
+      StoreSettings.deleteMany({})
     ]);
   } else {
     console.log('⚠️ MongoDB offline. Seeding in-memory store.json dataset directly.');
@@ -287,6 +291,37 @@ async function seed() {
   const storeJsonPath = path.resolve(__dirname, 'data/store.json');
   fs.writeFileSync(storeJsonPath, JSON.stringify(storeData, null, 2), 'utf-8');
   console.log(`📁 Synced persisted data to: ${storeJsonPath}`);
+
+  if (mongoConnected) {
+    await Coupon.insertMany([
+      {
+        code: 'WELCOME10',
+        type: 'percent',
+        value: 10,
+        minCartValue: 999,
+        description: '10% off on orders above ₹999 for new customers',
+        isActive: true
+      },
+      {
+        code: 'BAMBOO10',
+        type: 'percent',
+        value: 10,
+        minCartValue: 999,
+        description: '10% off on Bamboo & Hemp essentials',
+        isActive: true
+      },
+      {
+        code: 'HEMP20',
+        type: 'percent',
+        value: 20,
+        minCartValue: 1999,
+        description: '20% off on orders above ₹1,999',
+        isActive: true
+      }
+    ]);
+    await StoreSettings.create({});
+    console.log('✅ Seeded default Coupons and StoreSettings.');
+  }
 
   if (mongoConnected) {
     await mongoose.disconnect();

@@ -28,8 +28,24 @@ export const viewport = {
 };
 
 export default function RootLayout({ children }) {
+  const adminThemeInitScript = `
+    (function() {
+      try {
+        if (!window.location.pathname.startsWith('/admin')) return;
+        var m = localStorage.getItem('bh_admin_theme') || 'system';
+        var r = (m === 'dark' || m === 'light')
+          ? m
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-admin-theme', r);
+      } catch (e) {}
+    })();
+  `;
+
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: adminThemeInitScript }} />
+      </head>
       <body>
         <AuthProvider>
           <CartProvider>

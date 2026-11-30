@@ -270,11 +270,35 @@ function setStorage(key, val) {
   } catch (e) {}
 }
 
+export function sortAdminImages(images) {
+  if (!Array.isArray(images)) return [];
+  return images
+    .map((img, idx) =>
+      typeof img === "string"
+        ? { url: img, publicId: "", altText: "", isPrimary: idx === 0, sortOrder: idx }
+        : {
+            url: img?.url || "",
+            publicId: img?.publicId || "",
+            altText: img?.altText || "",
+            isPrimary: Boolean(img?.isPrimary),
+            sortOrder: Number.isFinite(Number(img?.sortOrder)) ? Number(img.sortOrder) : idx,
+          }
+    )
+    .filter((img) => Boolean(img.url))
+    .sort((a, b) => {
+      const pDiff = (b.isPrimary ? 1 : 0) - (a.isPrimary ? 1 : 0);
+      if (pDiff !== 0) return pDiff;
+      return a.sortOrder - b.sortOrder;
+    })
+    .map((img, idx) => ({ ...img, sortOrder: idx, isPrimary: idx === 0 }));
+}
+
 async function fetchAdminJson(path, options = {}) {
   if (!API_BASE || typeof window === "undefined") return null;
   const token = localStorage.getItem("bh_auth_token");
+  const isFormData = typeof FormData !== "undefined" && options.body instanceof FormData;
   const headers = {
-    "Content-Type": "application/json",
+    ...(isFormData ? {} : { "Content-Type": "application/json" }),
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...options.headers,
   };
@@ -282,7 +306,13 @@ async function fetchAdminJson(path, options = {}) {
   const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
   if (res.status === 401 || res.status === 403) {
     window.dispatchEvent(new Event("bh:unauthorized"));
-    return null;
+    return res.json().catch(() => ({
+      success: false,
+      error: {
+        code: res.status === 401 ? "UNAUTHORIZED" : "FORBIDDEN",
+        message: "Admin session expired or unauthorized. Please log in again.",
+      },
+    }));
   }
   return res.json().catch(() => null);
 }
@@ -320,48 +350,116 @@ export const api = {
       }
 
       if (resProds.status === "fulfilled" && resProds.value?.success && Array.isArray(resProds.value.data) && resProds.value.data.length > 0) {
-        data.products = resProds.value.data.map(p => ({
-          id: p._id || p.id,
-          name: p.name,
-          slug: p.slug,
-          category: Array.isArray(p.categoryIds) ? p.categoryIds[0] : (p.category || 'bamboo-tshirts'),
-          fabricType: p.fabricType || 'bamboo',
-          fabricComposition: Array.isArray(p.fabricComposition) ? p.fabricComposition : [{ material: 'Bamboo Viscose', percentage: 95 }, { material: 'Elastane', percentage: 5 }],
-          pricePaise: p.variants?.[0]?.pricePaise || 99000,
-          compareAtPricePaise: p.variants?.[0]?.compareAtPricePaise || 169900,
-          status: p.status || 'active',
-          image: p.images?.[0]?.url || '/images/products/heelium-men-tee-black.png',
-          variantsCount: p.variants?.length || 4,
-          totalStock: (p.variants || []).reduce((acc, v) => acc + (v.stockQuantity || 0), 0)
-        }));
+        data.products = resProds.value.data.map(p => {
+          const orderedImages = sortAdminImages(p.images);
+          const firstCat = Array.isArray(p.categoryIds) ? p.categoryIds[0] : null;
+          const categoryLabel =
+            typeof firstCat === "string"
+              ? firstCat
+              : firstCat?.slug || firstCat?.name || p.category || "bamboo-tshirts";
+          const categoryName =
+            typeof firstCat === "object" && firstCat?.name ? firstCat.name : categoryLabel;
+          const variantsList = Array.isArray(p.variants) ? p.variants : [];
+          const firstVar = variantsList[0];
+          const pricePaise =
+            firstVar?.pricePaise ??
+            (typeof firstVar?.price === "number" ? Math.round(firstVar.price * 100) : 99000);
+          const compareAtPricePaise =
+            firstVar?.compareAtPricePaise ??
+            (typeof firstVar?.mrp === "number" ? Math.round(firstVar.mrp * 100) : 169900);
+
+          return {
+            id: p._id || p.id,
+            _id: p._id || p.id,
+            name: p.name,
+            slug: p.slug,
+            shortDescription: p.shortDescription || "",
+            description: p.description || "",
+            materialDetails: p.materialDetails || "",
+            careInstructions: Array.isArray(p.careInstructions) ? p.careInstructions : [],
+            badge: p.badge || "",
+            categoryIds: Array.isArray(p.categoryIds)
+              ? p.categoryIds.map((c) => (typeof c === "object" ? c.slug || c._id : c)).filter(Boolean)
+              : [categoryLabel],
+            category: categoryLabel,
+            categoryName,
+            fabricType: p.fabricType || "bamboo",
+            fabricComposition: Array.isArray(p.fabricComposition)
+              ? p.fabricComposition.map((f) => ({
+                  fibre: f.fibre || f.material || "Bamboo Viscose",
+                  material: f.material || f.fibre || "Bamboo Viscose",
+                  percentage: f.percentage || 0,
+                }))
+              : [{ fibre: "Bamboo Viscose", material: "Bamboo Viscose", percentage: 95 }, { fibre: "Elastane", material: "Elastane", percentage: 5 }],
+            pricePaise,
+            compareAtPricePaise,
+            status: p.status || "active",
+            createdAt: p.createdAt || new Date().toISOString(),
+            images: orderedImages.length > 0
+              ? orderedImages
+              : [{ url: p.image || "/images/products/heelium-men-tee-black.png", publicId: "", altText: p.name || "", isPrimary: true, sortOrder: 0 }],
+            image: orderedImages[0]?.url || p.image || "/images/products/heelium-men-tee-black.png",
+            variants: variantsList.map((v) => ({
+              _id: v._id || v.id,
+              sku: v.sku || "",
+              size: v.size || "M",
+              color: {
+                name: v.color?.name || v.colour?.name || (typeof v.colour === "string" ? v.colour : "Natural"),
+                hex: v.color?.hex || v.colour?.hex || "#244B3C",
+              },
+              price: v.price ?? (v.pricePaise ? v.pricePaise / 100 : Math.round(pricePaise / 100)),
+              mrp: v.mrp ?? (v.compareAtPricePaise ? v.compareAtPricePaise / 100 : Math.round(compareAtPricePaise / 100)),
+              inventoryCount: v.inventoryCount ?? v.stockQuantity ?? 0,
+              isActive: v.isActive !== false,
+            })),
+            variantsCount: variantsList.length || 1,
+            totalStock: variantsList.reduce(
+              (acc, v) => acc + (v.stockQuantity ?? v.inventoryCount ?? 0),
+              0
+            ),
+          };
+        });
       }
 
       if (resInv.status === "fulfilled" && resInv.value?.success && Array.isArray(resInv.value.data) && resInv.value.data.length > 0) {
+        const threshold = resInv.value.lowStockThreshold ?? 5;
         data.inventory = resInv.value.data.map(v => ({
           id: v.variantId || v._id,
           sku: v.sku,
           productName: v.productName || 'Bamboo Essential',
           size: v.size,
           colour: v.colour?.name || v.color?.name || (typeof v.colour === 'string' ? v.colour : 'Natural'),
-          stockQuantity: v.stockQuantity,
+          stockQuantity: v.stockQuantity ?? v.inventoryCount ?? 0,
           reservedQuantity: v.reservedQuantity || 0,
-          threshold: 5,
-          pricePaise: v.pricePaise || 99000
+          threshold: v.lowStockThreshold ?? threshold,
+          pricePaise: v.pricePaise || (v.price ? Math.round(v.price * 100) : 99000)
         }));
       }
 
       if (resOrders.status === "fulfilled" && resOrders.value?.success && Array.isArray(resOrders.value.data) && resOrders.value.data.length > 0) {
         data.orders = resOrders.value.data.map(o => ({
           id: o._id || o.id,
+          _id: o._id || o.id,
           orderNumber: o.orderNumber || o._id,
           customerName: o.addressSnapshot?.recipientName || o.shippingAddress?.recipientName || o.customerName || 'Customer',
           customerEmail: o.guestEmail || o.customerEmail || 'customer@example.com',
           phone: o.shippingAddress?.phone || o.phone || '',
-          totalPaise: o.totalAmount ? Math.round(o.totalAmount * 100) : (o.totalPaise || 149900),
+          totalPaise: o.totalAmount !== undefined ? Math.round(o.totalAmount * 100) : (o.totalPaise || 149900),
+          totalAmount: o.totalAmount ?? (o.totalPaise ? o.totalPaise / 100 : 1499),
+          subtotal: o.subtotal,
+          discount: o.discount || 0,
+          couponCode: o.couponCode || '',
+          shippingFee: o.shippingFee || 0,
+          codFee: o.codFee || 0,
+          paymentMethod: o.paymentMethod || 'COD',
           paymentStatus: (o.paymentStatus || 'paid').toLowerCase(),
-          orderStatus: (o.orderStatus || 'confirmed').toLowerCase(),
-          shippingCity: `${o.shippingAddress?.city || 'Bengaluru'}, ${o.shippingAddress?.state || 'Karnataka'}`,
-          itemSummary: (o.items || []).map(i => `${i.name} (${i.size}) x ${i.quantity}`).join(', ') || '1 Item',
+          orderStatus: (o.orderStatus || 'confirmed').toLowerCase() === 'placed' ? 'confirmed' : (o.orderStatus || 'confirmed').toLowerCase(),
+          rawOrderStatus: o.orderStatus || 'Placed',
+          shippingAddress: o.shippingAddress || o.addressSnapshot || null,
+          shippingCity: `${o.shippingAddress?.city || o.addressSnapshot?.city || 'Bengaluru'}, ${o.shippingAddress?.state || o.addressSnapshot?.state || 'Karnataka'}`,
+          items: o.items || o.itemsSnapshot || [],
+          itemSummary: (o.items || o.itemsSnapshot || []).map(i => `${i.name} (${i.size}) x ${i.quantity}`).join(', ') || '1 Item',
+          trackingInfo: o.trackingInfo || null,
           createdAt: o.createdAt || new Date().toISOString()
         }));
       }
@@ -386,33 +484,31 @@ export const api = {
     }
   },
 
-  updateOrderStatus: (orderId, newStatus) => {
+  updateOrderStatus: async (orderId, newStatus, note = "") => {
     const data = getStorage("bh_admin_data", INITIAL_ADMIN_DATA);
-    const order = data.orders.find((o) => o.id === orderId);
-    if (!order) return null;
-    const oldStatus = order.orderStatus;
-    order.orderStatus = newStatus;
+    const order = data.orders.find((o) => o.id === orderId || o._id === orderId || o.orderNumber === orderId);
+    if (order) {
+      const oldStatus = order.orderStatus;
+      order.orderStatus = newStatus.toLowerCase();
+      order.rawOrderStatus = newStatus;
+      data.auditLogs.unshift({
+        id: `log-${Date.now()}`,
+        timestamp: new Date().toISOString(),
+        actorRole: "super_admin",
+        actorEmail: "admin@bamboohemp.com",
+        action: "order.status_transition",
+        resourceType: "Order",
+        resourceId: orderId,
+        summary: `Updated order ${order.orderNumber} status from '${oldStatus}' to '${newStatus}'`,
+      });
+      setStorage("bh_admin_data", data);
+    }
 
-    // Log to audit log
-    data.auditLogs.unshift({
-      id: `log-${Date.now()}`,
-      timestamp: new Date().toISOString(),
-      actorRole: "super_admin",
-      actorEmail: "admin@bamboohemp.com",
-      action: "order.status_transition",
-      resourceType: "Order",
-      resourceId: orderId,
-      summary: `Updated order ${order.orderNumber} status from '${oldStatus}' to '${newStatus}'`,
-    });
-
-    setStorage("bh_admin_data", data);
-
-    fetchAdminJson(`/admin/orders/${orderId}/status`, {
+    const res = await fetchAdminJson(`/admin/orders/${encodeURIComponent(orderId)}/status`, {
       method: "PATCH",
-      body: JSON.stringify({ status: newStatus })
-    }).catch(() => {});
-
-    return order;
+      body: JSON.stringify({ status: newStatus, note }),
+    });
+    return res || { success: Boolean(order), data: order };
   },
 
   adjustStock: (variantId, delta, reason = "manual_correction") => {
@@ -447,24 +543,444 @@ export const api = {
     return variant;
   },
 
-  updateProductPrice: (productId, priceRupees) => {
+  updateProductPrice: async (productId, priceRupees) => {
     const data = getStorage("bh_admin_data", INITIAL_ADMIN_DATA);
-    const product = data.products.find((p) => p.id === productId);
-    if (!product) return null;
-    product.pricePaise = Math.round(priceRupees * 100);
+    const product = data.products.find((p) => p.id === productId || p.slug === productId);
+    if (product) {
+      product.pricePaise = Math.round(priceRupees * 100);
+      if (Array.isArray(product.variants)) {
+        product.variants.forEach((v) => {
+          v.price = priceRupees;
+        });
+      }
+      setStorage("bh_admin_data", data);
+    }
 
-    data.auditLogs.unshift({
-      id: `log-${Date.now()}`,
-      timestamp: new Date().toISOString(),
-      actorRole: "catalogue_manager",
-      actorEmail: "admin@bamboohemp.com",
-      action: "product.price_update",
-      resourceType: "Product",
-      resourceId: productId,
-      summary: `Updated price for ${product.name} to ₹${priceRupees}`,
+    if (!API_BASE) {
+      return product ? { success: true, data: product } : { success: false };
+    }
+    const res = await fetchAdminJson(`/admin/products/${encodeURIComponent(productId)}`, {
+      method: "PATCH",
+      body: JSON.stringify({ variantPrice: priceRupees }),
+    });
+    return res || { success: false, error: { message: "Could not reach backend server." } };
+  },
+
+  getCloudinaryStatus: async () => {
+    if (!API_BASE) {
+      return { success: false, data: { configured: false } };
+    }
+    const res = await fetchAdminJson("/admin/media/status");
+    return res || { success: false, data: { configured: false } };
+  },
+
+  uploadProductImages: async (fileList, altPrefix = "") => {
+    if (!API_BASE) {
+      return {
+        success: false,
+        error: {
+          code: "NO_BACKEND",
+          message: "Backend API URL is not configured for Cloudinary uploads.",
+        },
+      };
+    }
+
+    const files = Array.from(fileList || []);
+    if (files.length === 0) {
+      return {
+        success: false,
+        error: { code: "NO_FILES", message: "Please select at least one image file." },
+      };
+    }
+
+    const formData = new FormData();
+    files.forEach((file) => {
+      formData.append("images", file);
+    });
+    if (altPrefix) {
+      formData.append("altText", altPrefix);
+    }
+
+    const res = await fetchAdminJson("/admin/media/upload", {
+      method: "POST",
+      body: formData,
     });
 
-    setStorage("bh_admin_data", data);
-    return product;
+    return (
+      res || {
+        success: false,
+        error: { code: "UPLOAD_FAILED", message: "Failed to upload images to Cloudinary." },
+      }
+    );
+  },
+
+  updateProductImages: async (productId, orderedImages) => {
+    const normalized = (Array.isArray(orderedImages) ? orderedImages : [])
+      .map((img, idx) => ({
+        url: typeof img === "string" ? img.trim() : (img?.url || "").trim(),
+        publicId: typeof img === "string" ? "" : (img?.publicId || "").trim(),
+        altText: typeof img === "string" ? "" : (img?.altText || "").trim(),
+        isPrimary: idx === 0,
+        sortOrder: idx,
+      }))
+      .filter((img) => Boolean(img.url))
+      .map((img, idx) => ({ ...img, isPrimary: idx === 0, sortOrder: idx }));
+
+    if (normalized.length === 0) {
+      return {
+        success: false,
+        error: { code: "VALIDATION_ERROR", message: "At least one product photo is required." },
+      };
+    }
+
+    let savedImages = normalized;
+    if (API_BASE) {
+      const res = await fetchAdminJson(`/admin/products/${encodeURIComponent(productId)}/images`, {
+        method: "PATCH",
+        body: JSON.stringify({ images: normalized, primaryIndex: 0 }),
+      });
+
+      if (!res) {
+        return {
+          success: false,
+          error: { code: "NETWORK_ERROR", message: "Could not reach backend server." },
+        };
+      }
+      if (!res.success) {
+        return res;
+      }
+      if (Array.isArray(res.data?.images) && res.data.images.length > 0) {
+        savedImages = sortAdminImages(res.data.images);
+      }
+    }
+
+    const data = getStorage("bh_admin_data", INITIAL_ADMIN_DATA);
+    const product = data.products.find((p) => p.id === productId || p.slug === productId);
+    if (product) {
+      product.images = savedImages;
+      product.image = savedImages[0]?.url || product.image;
+      data.auditLogs.unshift({
+        id: `log-${Date.now()}`,
+        timestamp: new Date().toISOString(),
+        actorRole: "catalogue_manager",
+        actorEmail: "admin@bamboohemp.com",
+        action: "product.images_update",
+        resourceType: "Product",
+        resourceId: productId,
+        summary: `Updated ${savedImages.length} photos for ${product.name}`,
+      });
+      setStorage("bh_admin_data", data);
+    }
+
+    return { success: true, data: product || null, images: savedImages };
+  },
+
+  // ── Product CRUD ──
+  getCategories: async () => {
+    if (!API_BASE) return { success: true, data: [] };
+    try {
+      const res = await fetch(`${API_BASE}/categories`);
+      return await res.json();
+    } catch {
+      return { success: false, data: [] };
+    }
+  },
+
+  createProduct: async (productData) => {
+    if (!API_BASE) return { success: false, error: { message: 'No backend configured.' } };
+    const res = await fetchAdminJson('/admin/products', { method: 'POST', body: JSON.stringify(productData) });
+    return res || { success: false, error: { message: 'Failed to create product.' } };
+  },
+
+  updateProduct: async (productId, updates) => {
+    if (!API_BASE) return { success: false, error: { message: 'No backend configured.' } };
+    const res = await fetchAdminJson(`/admin/products/${encodeURIComponent(productId)}`, { method: 'PATCH', body: JSON.stringify(updates) });
+    return res || { success: false, error: { message: 'Failed to update product.' } };
+  },
+
+  publishProduct: async (productId) => {
+    if (!API_BASE) return { success: false };
+    const res = await fetchAdminJson(`/admin/products/${encodeURIComponent(productId)}/publish`, { method: 'POST' });
+    return res || { success: false };
+  },
+
+  archiveProduct: async (productId) => {
+    if (!API_BASE) return { success: false };
+    const res = await fetchAdminJson(`/admin/products/${encodeURIComponent(productId)}/archive`, { method: 'POST' });
+    return res || { success: false };
+  },
+
+  bulkUpdateProductStatus: async (ids, status) => {
+    if (!API_BASE) return { success: false };
+    const res = await fetchAdminJson('/admin/products/bulk-status', {
+      method: 'POST',
+      body: JSON.stringify({ ids, status }),
+    });
+    return res || { success: false };
+  },
+
+  // ── Coupons ──
+  getCoupons: async () => {
+    if (!API_BASE) return { success: false, data: [] };
+    const res = await fetchAdminJson('/admin/coupons');
+    return res || { success: false, data: [] };
+  },
+
+  createCoupon: async (data) => {
+    if (!API_BASE) return { success: false };
+    const res = await fetchAdminJson('/admin/coupons', { method: 'POST', body: JSON.stringify(data) });
+    return res || { success: false };
+  },
+
+  updateCoupon: async (id, data) => {
+    if (!API_BASE) return { success: false };
+    const res = await fetchAdminJson(`/admin/coupons/${id}`, { method: 'PATCH', body: JSON.stringify(data) });
+    return res || { success: false };
+  },
+
+  deleteCoupon: async (id) => {
+    if (!API_BASE) return { success: false };
+    const res = await fetchAdminJson(`/admin/coupons/${id}`, { method: 'DELETE' });
+    return res || { success: false };
+  },
+
+  // ── Settings ──
+  getSettings: async () => {
+    if (!API_BASE) return { success: false };
+    const res = await fetchAdminJson('/admin/settings');
+    return res || { success: false };
+  },
+
+  updateSettings: async (data) => {
+    if (!API_BASE) return { success: false };
+    const res = await fetchAdminJson('/admin/settings', { method: 'PUT', body: JSON.stringify(data) });
+    return res || { success: false };
+  },
+
+  // ── Orders & Tracking ──
+  getOrders: async (params = {}) => {
+    if (!API_BASE) return { success: false, data: [] };
+    const qs = new URLSearchParams(params).toString();
+    const res = await fetchAdminJson(`/admin/orders${qs ? '?' + qs : ''}`);
+    return res || { success: false, data: [] };
+  },
+
+  saveOrderTracking: async (orderId, trackingData) => {
+    if (!API_BASE) return { success: false };
+    const res = await fetchAdminJson(`/admin/orders/${encodeURIComponent(orderId)}/tracking`, { method: 'PATCH', body: JSON.stringify(trackingData) });
+    return res || { success: false };
+  },
+
+  getOrderDetail: async (orderId) => {
+    if (!API_BASE) return { success: false };
+    const res = await fetchAdminJson(`/admin/orders/${encodeURIComponent(orderId)}`);
+    return res || { success: false };
+  },
+
+  // ── Customers ──
+  getCustomers: async (params = {}) => {
+    if (!API_BASE) return { success: false, data: [] };
+    const qs = new URLSearchParams(params).toString();
+    const res = await fetchAdminJson(`/admin/customers${qs ? '?' + qs : ''}`);
+    return res || { success: false, data: [] };
+  },
+
+  getCustomerById: async (id) => {
+    if (!API_BASE) return { success: false };
+    const res = await fetchAdminJson(`/admin/customers/${id}`);
+    return res || { success: false };
+  },
+
+  // ── Phase 4: Sales & Inventory Analytics ──
+  getSalesAnalytics: async (params = {}) => {
+    if (!API_BASE) return { success: false };
+    const qs = new URLSearchParams(params).toString();
+    const res = await fetchAdminJson(`/admin/analytics${qs ? '?' + qs : ''}`);
+    return res || { success: false };
+  },
+
+  getInventoryAnalytics: async (params = {}) => {
+    if (!API_BASE) return { success: false };
+    const qs = new URLSearchParams(params).toString();
+    const res = await fetchAdminJson(`/admin/inventory/analytics${qs ? '?' + qs : ''}`);
+    return res || { success: false };
+  },
+
+  // ── Phase 5: Payments & Returns ──
+  getPayments: async (params = {}) => {
+    if (!API_BASE) return { success: false, data: [] };
+    const qs = new URLSearchParams(params).toString();
+    const res = await fetchAdminJson(`/admin/payments${qs ? '?' + qs : ''}`);
+    return res || { success: false, data: [] };
+  },
+
+  getPaymentGatewayStatus: async () => {
+    if (!API_BASE) return { success: false };
+    const res = await fetchAdminJson('/admin/payments/status');
+    return res || { success: false };
+  },
+
+  getReturns: async (params = {}) => {
+    if (!API_BASE) return { success: false, data: [] };
+    const qs = new URLSearchParams(params).toString();
+    const res = await fetchAdminJson(`/admin/returns${qs ? '?' + qs : ''}`);
+    return res || { success: false, data: [] };
+  },
+
+  updateReturnStatus: async (id, payload) => {
+    if (!API_BASE) return { success: false };
+    const res = await fetchAdminJson(`/admin/returns/${encodeURIComponent(id)}/status`, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    });
+    return res || { success: false };
+  },
+
+  // ── Phase 6: Notifications, CMS Content, Newsletter & Inquiries ──
+  getNotifications: async (params = {}) => {
+    if (!API_BASE) return { success: false, data: { notifications: [], unreadCount: 0 } };
+    const qs = new URLSearchParams(params).toString();
+    const res = await fetchAdminJson(`/admin/notifications${qs ? '?' + qs : ''}`);
+    return res || { success: false, data: { notifications: [], unreadCount: 0 } };
+  },
+
+  getUnreadNotificationCount: async () => {
+    if (!API_BASE) return { success: false, data: { unreadCount: 0 } };
+    const res = await fetchAdminJson('/admin/notifications/unread-count');
+    return res || { success: false, data: { unreadCount: 0 } };
+  },
+
+  markNotificationRead: async (id) => {
+    if (!API_BASE) return { success: false };
+    const res = await fetchAdminJson(`/admin/notifications/${encodeURIComponent(id)}/read`, {
+      method: 'PATCH',
+    });
+    return res || { success: false };
+  },
+
+  markAllNotificationsRead: async () => {
+    if (!API_BASE) return { success: false };
+    const res = await fetchAdminJson('/admin/notifications/read-all', { method: 'PATCH' });
+    return res || { success: false };
+  },
+
+  globalSearch: async (q, limit = 5) => {
+    if (!API_BASE) return { success: false, data: { products: [], orders: [], customers: [], inventory: [] } };
+    const qs = new URLSearchParams({ q: String(q || ''), limit: String(limit) }).toString();
+    const res = await fetchAdminJson(`/admin/search?${qs}`);
+    return res || { success: false, data: { products: [], orders: [], customers: [], inventory: [] } };
+  },
+
+  getAdminContent: async () => {
+    if (!API_BASE) return { success: false };
+    const res = await fetchAdminJson('/admin/content');
+    return res || { success: false };
+  },
+
+  updateAdminContent: async (payload) => {
+    if (!API_BASE) return { success: false };
+    const res = await fetchAdminJson('/admin/content', {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    });
+    return res || { success: false };
+  },
+
+  getNewsletterSubscribers: async (params = {}) => {
+    if (!API_BASE) return { success: false, data: [] };
+    const qs = new URLSearchParams(params).toString();
+    const res = await fetchAdminJson(`/admin/newsletter${qs ? '?' + qs : ''}`);
+    return res || { success: false, data: [] };
+  },
+
+  getInquiries: async (params = {}) => {
+    if (!API_BASE) return { success: false, data: [] };
+    const qs = new URLSearchParams(params).toString();
+    const res = await fetchAdminJson(`/admin/inquiries${qs ? '?' + qs : ''}`);
+    return res || { success: false, data: [] };
+  },
+
+  updateInquiryStatus: async (id, payload) => {
+    if (!API_BASE) return { success: false };
+    const res = await fetchAdminJson(`/admin/inquiries/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    });
+    return res || { success: false };
+  },
+
+  // ── Phase 7 & 8: Bulk Operations, Reports, Audit Filtering, Categories & Users ──
+  bulkUpdateProductCategory: async (payload) => {
+    if (!API_BASE) return { success: false };
+    const res = await fetchAdminJson('/admin/products/bulk-category', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+    return res || { success: false };
+  },
+
+  bulkAdjustStock: async (payload) => {
+    if (!API_BASE) return { success: false };
+    const res = await fetchAdminJson('/admin/inventory/bulk-adjustments', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+    return res || { success: false };
+  },
+
+  getTaxReport: async (params = {}) => {
+    if (!API_BASE) return { success: false };
+    const qs = new URLSearchParams(params).toString();
+    const res = await fetchAdminJson(`/admin/reports/tax${qs ? '?' + qs : ''}`);
+    return res || { success: false };
+  },
+
+  getFilteredAuditLogs: async (params = {}) => {
+    if (!API_BASE) return { success: false, data: [] };
+    const qs = new URLSearchParams(params).toString();
+    const res = await fetchAdminJson(`/admin/audit-logs${qs ? '?' + qs : ''}`);
+    return res || { success: false, data: [] };
+  },
+
+  getAdminCategories: async () => {
+    if (!API_BASE) return { success: false, data: [] };
+    const res = await fetchAdminJson('/admin/categories');
+    return res || { success: false, data: [] };
+  },
+
+  createCategory: async (payload) => {
+    if (!API_BASE) return { success: false };
+    const res = await fetchAdminJson('/admin/categories', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+    return res || { success: false };
+  },
+
+  updateCategory: async (id, payload) => {
+    if (!API_BASE) return { success: false };
+    const res = await fetchAdminJson(`/admin/categories/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    });
+    return res || { success: false };
+  },
+
+  getAdminUsers: async (params = {}) => {
+    if (!API_BASE) return { success: false, data: [] };
+    const qs = new URLSearchParams(params).toString();
+    const res = await fetchAdminJson(`/admin/users${qs ? '?' + qs : ''}`);
+    return res || { success: false, data: [] };
+  },
+
+  updateAdminUserRole: async (id, role) => {
+    if (!API_BASE) return { success: false };
+    const res = await fetchAdminJson(`/admin/users/${encodeURIComponent(id)}/role`, {
+      method: 'PATCH',
+      body: JSON.stringify({ role }),
+    });
+    return res || { success: false };
   },
 };
+
+export default api;
