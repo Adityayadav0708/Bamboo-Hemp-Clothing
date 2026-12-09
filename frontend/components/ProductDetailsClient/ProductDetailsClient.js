@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import ProductImageGallery from "@/components/ProductImageGallery";
 import PriceDisplay from "@/components/PriceDisplay";
@@ -14,6 +15,7 @@ import { findMatchingVariantId } from "@/services/api/productService";
 import styles from "./ProductDetailsClient.module.css";
 
 export default function ProductDetailsClient({ product, relatedProducts = [] }) {
+  const router = useRouter();
   const { addItem } = useCart();
 
   const [selectedSizeState, setSelectedSize] = useState(product.sizes?.[0] || "");
@@ -50,6 +52,17 @@ export default function ProductDetailsClient({ product, relatedProducts = [] }) 
     if (success) {
       setAdded(true);
       setTimeout(() => setAdded(false), 2500);
+    }
+  }
+
+  function handleBuyNow() {
+    if (!product.inStock) return;
+    const sizeToUse = selectedSize || product.sizes?.[0] || "M";
+    const colorToUse = selectedColor || product.colors?.[0]?.slug || "standard";
+    const variantId = findMatchingVariantId(product, sizeToUse, colorToUse);
+    const success = addItem({ ...product, variantId }, quantity, sizeToUse, colorToUse);
+    if (success) {
+      router.push("/checkout");
     }
   }
 
@@ -134,9 +147,16 @@ export default function ProductDetailsClient({ product, relatedProducts = [] }) 
             {/* Size Selector */}
             {product.sizes?.length > 0 && (
               <div className={styles.optionSection}>
-                <div className={styles.optionHeader}>
-                  <span className={styles.optionLabel}>Size:</span>
-                  <span className={styles.optionSelected}>{selectedSize}</span>
+                <div className={styles.optionHeaderBetween}>
+                  <div className={styles.optionHeader}>
+                    <span className={styles.optionLabel}>Size:</span>
+                    <span className={styles.optionSelected}>{selectedSize}</span>
+                  </div>
+                  {product.fitGuide && (
+                    <a href="#size-guide" className={styles.sizeGuideLink}>
+                      Size guide
+                    </a>
+                  )}
                 </div>
                 <SizeSelector
                   sizes={product.sizes}
@@ -146,7 +166,7 @@ export default function ProductDetailsClient({ product, relatedProducts = [] }) 
               </div>
             )}
 
-            {/* Quantity and Add to Cart */}
+            {/* Quantity and Purchase CTAs */}
             <div className={styles.actionRow}>
               <div className={styles.quantityWrap}>
                 <label className={styles.optionLabel}>Quantity:</label>
@@ -158,20 +178,33 @@ export default function ProductDetailsClient({ product, relatedProducts = [] }) 
                 />
               </div>
 
-              <Button
-                variant="primary"
-                size="lg"
-                fullWidth
-                onClick={handleAddToCart}
-                disabled={!product.inStock}
-                className={added ? styles.btnAdded : ""}
-              >
-                {!product.inStock
-                  ? "Out of Stock"
-                  : added
-                  ? "✓ Added to Cart!"
-                  : `Add to Cart • ₹${(product.price * quantity).toLocaleString("en-IN")}`}
-              </Button>
+              <div className={styles.ctaButtonsStack}>
+                <Button
+                  variant="primary"
+                  size="lg"
+                  fullWidth
+                  onClick={handleAddToCart}
+                  disabled={!product.inStock}
+                  className={added ? styles.btnAdded : ""}
+                >
+                  {!product.inStock
+                    ? "Out of Stock"
+                    : added
+                    ? "✓ Added to Cart!"
+                    : `Add to Cart — ₹${(product.price * quantity).toLocaleString("en-IN")}`}
+                </Button>
+
+                {product.inStock && (
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    fullWidth
+                    onClick={handleBuyNow}
+                  >
+                    Buy Now
+                  </Button>
+                )}
+              </div>
             </div>
 
             {/* Reassurance Features */}
@@ -378,7 +411,7 @@ export default function ProductDetailsClient({ product, relatedProducts = [] }) 
 
         {/* ── SECTION 4: CHOOSE WITH CONFIDENCE (FIT GUIDE) ── */}
         {product.fitGuide && (
-          <section className={styles.fitSection}>
+          <section id="size-guide" className={styles.fitSection}>
             <div className={styles.sectionHeaderCenter}>
               <span className={styles.sectionEyebrow}>CHOOSE WITH CONFIDENCE</span>
               <h2 className={styles.sectionTitle}>{product.fitGuide.headline || "Find your everyday fit."}</h2>
@@ -499,17 +532,20 @@ export default function ProductDetailsClient({ product, relatedProducts = [] }) 
           </section>
         )}
 
-        {/* ── RELATED PRODUCTS SECTION ── */}
-        {relatedProducts.length > 0 && (
-          <section className={styles.relatedSection}>
+      </div>
+
+      {/* ── RELATED PRODUCTS BAND ── */}
+      {relatedProducts.length > 0 && (
+        <section className={styles.relatedBand}>
+          <div className={styles.container}>
             <div className={styles.relatedHead}>
               <span className={styles.relatedEyebrow}>Complete Your Capsule</span>
               <h2 className={styles.relatedTitle}>You May Also Like</h2>
             </div>
             <ProductGrid products={relatedProducts} columns={4} />
-          </section>
-        )}
-      </div>
+          </div>
+        </section>
+      )}
 
       {/* ── SECTION 7: STICKY BOTTOM ACTION BAR (HEELIUM PILOT STYLE) ── */}
       <aside

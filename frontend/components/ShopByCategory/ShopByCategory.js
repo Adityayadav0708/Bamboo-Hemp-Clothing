@@ -34,11 +34,9 @@ export default function ShopByCategory() {
   return (
     <section className={styles.section} aria-labelledby="featured-categories-heading">
       <div className={styles.container}>
-        <span className={styles.eyebrow}>02 / Curated Silhouettes</span>
-
         <div className={styles.header}>
           <h2 id="featured-categories-heading" className={styles.heading}>
-            Featured Categories
+            Shop by Category
           </h2>
           <Link href="/shop" className={styles.viewAll}>
             View All Essentials &rarr;
@@ -64,7 +62,7 @@ export default function ShopByCategory() {
               </div>
               <div className={styles.cardLabel}>
                 <h3 className={styles.cardName}>{cat.name}</h3>
-                <span className={styles.cardShop}>Shop Now →</span>
+                <span className={styles.cardShop}>Explore →</span>
               </div>
             </Link>
           ))}

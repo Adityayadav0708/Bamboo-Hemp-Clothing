@@ -85,11 +85,13 @@ export default function CoolingBundles() {
                   className={styles.img}
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
-                <span className={styles.badge}>{b.tag}</span>
-                <span className={styles.savingsPill}>{b.savings}</span>
               </div>
 
               <div className={styles.content}>
+                <div className={styles.tagRow}>
+                  <span className={styles.badge}>{b.tag}</span>
+                  <span className={styles.savingsPill}>{b.savings}</span>
+                </div>
                 <h3 className={styles.cardTitle}>{b.title}</h3>
                 <p className={styles.fabric}>{b.fabric}</p>
 

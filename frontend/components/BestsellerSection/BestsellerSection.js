@@ -50,16 +50,13 @@ export default function BestsellerSection() {
   return (
     <section className={styles.section} aria-labelledby="bestsellers-heading">
       <div className={styles.container}>
-        {/* Eyebrow */}
-        <span className={styles.eyebrow}>03 / Most Loved Essentials</span>
-
         {/* Section Header */}
         <div className={styles.header}>
           <h2 id="bestsellers-heading" className={styles.heading}>
-            Bestselling Products
+            Bestsellers
           </h2>
           <p className={styles.description}>
-            Tried, tested, and worn daily across India. Made from certified bamboo viscose and heritage Himalayan hemp.
+            Tried, tested, and worn daily across India in certified bamboo viscose and Himalayan hemp.
           </p>
         </div>
 
@@ -78,26 +75,25 @@ export default function BestsellerSection() {
                   alt={item.name}
                   fill
                   className={styles.img}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
                 />
               </div>
 
               <div className={styles.info}>
-                <div className={styles.titlePriceRow}>
-                  <h3 className={styles.name}>{item.name}</h3>
-                  <span className={styles.price}>{item.price}</span>
-                </div>
-
+                <h3 className={styles.name}>{item.name}</h3>
                 <p className={styles.material}>{item.material}</p>
 
-                <div className={styles.colorDots} aria-label="Available color swatches">
-                  {item.colors.map((hex, idx) => (
-                    <span
-                      key={idx}
-                      className={styles.dot}
-                      style={{ backgroundColor: hex }}
-                    />
-                  ))}
+                <div className={styles.priceSwatchRow}>
+                  <span className={styles.price}>{item.price}</span>
+                  <div className={styles.colorDots} aria-label="Available color swatches">
+                    {item.colors.map((hex, idx) => (
+                      <span
+                        key={idx}
+                        className={styles.dot}
+                        style={{ backgroundColor: hex }}
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
             </Link>

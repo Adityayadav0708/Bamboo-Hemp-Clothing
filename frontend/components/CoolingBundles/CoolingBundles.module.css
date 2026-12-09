@@ -1,10 +1,10 @@
-/* ── CoolingBundles — BambooCool Multi-Pack Advantage ── */
+/* ── CoolingBundles — Warm Sand Multi-Pack Band ── */
 
 .section {
-  padding: 5rem 0 5.5rem;
-  background-color: #FBF9F6;
-  border-top: 1px solid #EDEAE5;
-  border-bottom: 1px solid #EDEAE5;
+  padding: 4.5rem 0 5rem;
+  background-color: #EAE4D7;
+  border-top: 1px solid #DFD9CB;
+  border-bottom: 1px solid #DFD9CB;
   width: 100%;
 }
 
@@ -17,7 +17,7 @@
 
 .header {
   text-align: center;
-  margin-bottom: 3rem;
+  margin-bottom: 2.75rem;
   max-width: 640px;
   margin-left: auto;
   margin-right: auto;
@@ -27,93 +27,94 @@
   font-family: var(--font-body);
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #767676;
+  color: #6C706A;
   display: block;
   margin-bottom: 0.5rem;
 }
 
 .heading {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(2rem, 3.2vw, 2.75rem);
-  font-weight: 400;
-  color: #1A1A1A;
+  font-size: clamp(1.85rem, 3vw, 2.45rem);
+  font-weight: 500;
+  color: #1B211D;
   margin: 0 0 0.75rem;
-  line-height: 1.15;
+  line-height: 1.18;
 }
 
 .description {
   font-family: var(--font-body);
   font-size: 0.9375rem;
   line-height: 1.6;
-  color: #5A5A5A;
+  color: #555952;
   margin: 0;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.75rem;
+  gap: 1.5rem;
 }
 
 .card {
   background: #FFFFFF;
   border-radius: 8px;
   overflow: hidden;
-  border: 1px solid #EDEAE5;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+  border: 1px solid #DDD6C8;
   display: flex;
   flex-direction: column;
-  transition: transform 250ms ease, box-shadow 250ms ease;
+  transition: transform 220ms ease, border-color 220ms ease;
 }
 
 .card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 28px rgba(43, 87, 65, 0.08);
+  transform: translateY(-2px);
+  border-color: #C4BDB0;
 }
 
 .imgWrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  background-color: #EAE6DF;
+  aspect-ratio: 16 / 10;
+  background-color: #E6E0D3;
 }
 
 .img {
   object-fit: cover;
 }
 
+.tagRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
 .badge {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  background-color: #2B5741;
-  color: #FFFFFF;
+  background-color: #EDE8DC;
+  color: #234232;
   font-family: var(--font-body);
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  padding: 0.35rem 0.65rem;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.6rem;
   border-radius: 4px;
 }
 
 .savingsPill {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  background-color: #E2ECE5;
-  color: #2B5741;
+  background-color: #E6EFE9;
+  color: #234232;
   font-family: var(--font-body);
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  padding: 0.35rem 0.65rem;
-  border-radius: 20px;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
 }
 
 .content {
-  padding: 1.75rem 1.5rem 1.5rem;
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -121,16 +122,16 @@
 
 .cardTitle {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.35rem;
-  font-weight: 600;
-  color: #1A1A1A;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #1B211D;
   margin: 0 0 0.35rem;
 }
 
 .fabric {
   font-family: var(--font-body);
   font-size: 0.8125rem;
-  color: #767676;
+  color: #6C706A;
   margin: 0 0 1rem;
 }
 
@@ -138,16 +139,16 @@
   display: flex;
   align-items: baseline;
   gap: 0.65rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.15rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid #F0ECE6;
+  border-bottom: 1px solid #EFEBE1;
 }
 
 .price {
   font-family: var(--font-body);
   font-size: 1.35rem;
   font-weight: 700;
-  color: #2B5741;
+  color: #1B211D;
 }
 
 .originalPrice {
@@ -190,10 +191,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: #2B5741;
-  color: #FFFFFF;
+  background-color: #234232;
+  color: #FAF8F3;
   padding: 0.85rem 1.25rem;
-  border-radius: 4px;
+  border-radius: 6px;
   font-family: var(--font-body);
   font-size: 0.875rem;
   font-weight: 500;
@@ -202,7 +203,7 @@
 }
 
 .btn:hover {
-  background-color: #1E3D2F;
+  background-color: #1A3326;
 }
 
 /* ── Tablet ── */

@@ -1,16 +1,16 @@
-/* ── Footer — BambooCool Minimalist Multi-Column Style ── */
+/* ── Footer — Deep Forest Green Editorial Style ── */
 
 .footer {
-  background-color: #1A1F1B;
-  color: #FFFFFF;
+  background-color: #233E30;
+  color: #FAF8F3;
   margin-top: auto;
   width: 100%;
 }
 
 /* ── Certification Strip ── */
 .certStrip {
-  background-color: #232A24;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #1C3327;
+  border-bottom: 1px solid rgba(250, 248, 243, 0.1);
   padding: 1rem 0;
 }
 
@@ -31,7 +31,7 @@
   gap: 0.5rem;
   font-family: var(--font-body);
   font-size: 0.75rem;
-  color: #C2DEC0;
+  color: #D4DFD5;
   font-weight: 500;
   letter-spacing: 0.02em;
 }
@@ -68,8 +68,8 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background-color: #2B5741;
-  color: #FFFFFF;
+  background-color: #FAF8F3;
+  color: #233E30;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -80,17 +80,17 @@
 
 .logoText {
   font-family: var(--font-heading);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  color: #FFFFFF;
+  letter-spacing: 0.06em;
+  color: #FAF8F3;
 }
 
 .tagline {
   font-family: var(--font-body);
   font-size: 0.875rem;
   line-height: 1.65;
-  color: #9AA69A;
+  color: #C7D3C8;
   margin: 0;
 }
 
@@ -104,7 +104,7 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(250, 248, 243, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -114,7 +114,7 @@
 }
 
 .socialLink:hover {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(250, 248, 243, 0.2);
 }
 
 /* ── Link Columns ── */
@@ -128,9 +128,9 @@
   font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #E2ECE0;
+  color: #FAF8F3;
   margin: 0;
 }
 
@@ -146,7 +146,7 @@
 .colLink {
   font-family: var(--font-body);
   font-size: 0.875rem;
-  color: #9AA69A;
+  color: #C7D3C8;
   text-decoration: none;
   transition: color 150ms ease;
 }
@@ -157,7 +157,7 @@
 
 /* ── Bottom Bar ── */
 .bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(250, 248, 243, 0.12);
   padding: 1.5rem 0;
 }
 
@@ -176,7 +176,7 @@
 .made {
   font-family: var(--font-body);
   font-size: 0.75rem;
-  color: #6D776D;
+  color: #A8B7AB;
   margin: 0;
 }
 

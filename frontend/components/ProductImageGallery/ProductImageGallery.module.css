@@ -9,10 +9,11 @@
 
 .mainImg {
   position: relative;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius-2xl);
+  aspect-ratio: 4 / 4.4;
+  border-radius: 10px;
   overflow: hidden;
-  background: var(--color-bg-warm);
+  background: var(--color-bg-cream);
+  border: 1px solid var(--color-border);
   touch-action: pan-y;
 }
 
@@ -77,33 +78,29 @@
 }
 
 .thumbs {
-  display: flex;
-  gap: var(--space-2);
-  overflow-x: auto;
-  padding-bottom: var(--space-1);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
   width: 100%;
   max-width: 100%;
-  -webkit-overflow-scrolling: touch;
 }
 
 .thumb {
   position: relative;
-  width: 72px;
-  height: 88px;
-  flex-shrink: 0;
-  border-radius: var(--radius-lg);
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 6px;
   overflow: hidden;
-  border: 2px solid var(--color-border);
-  background: var(--color-bg-warm);
+  border: 1.5px solid var(--color-border);
+  background: var(--color-bg-cream);
   cursor: pointer;
   padding: 0;
   transition: border-color var(--transition-fast);
 }
 
 @media (max-width: 480px) {
-  .thumb {
-    width: 60px;
-    height: 74px;
+  .thumbs {
+    gap: 0.5rem;
   }
 
   .navBtn {

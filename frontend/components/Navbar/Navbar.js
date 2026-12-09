@@ -38,18 +38,18 @@ export default function Navbar() {
           {/* ── Brand Logo ── */}
           <Link href="/" className={styles.logo} aria-label="Go to homepage">
             <div className={styles.logoBadge}>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path
                   d="M12 2L14.5 9H21.5L16 13.5L18 20.5L12 16.5L6 20.5L8 13.5L2.5 9H9.5L12 2Z"
-                  stroke="#234938"
-                  strokeWidth="1.2"
+                  stroke="#FAF8F3"
+                  strokeWidth="1.4"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
-                <circle cx="12" cy="12" r="2.5" fill="#234938" />
+                <circle cx="12" cy="12" r="2.2" fill="#FAF8F3" />
               </svg>
             </div>
-            <span className={styles.brandTitle}>BAMBOO &amp; HEMP</span>
+            <span className={styles.brandTitle}>Bamboo &amp; Hemp</span>
           </Link>
 
           {/* ── Desktop Nav ── */}

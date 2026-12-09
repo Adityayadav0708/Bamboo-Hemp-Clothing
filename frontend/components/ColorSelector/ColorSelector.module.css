@@ -22,6 +22,6 @@
 
 .selected {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 2px var(--color-bg-light), 0 0 0 4px var(--color-primary);
-  transform: scale(1.1);
+  box-shadow: 0 0 0 2px #FAF8F3, 0 0 0 4px var(--color-primary);
+  transform: scale(1.06);
 }
