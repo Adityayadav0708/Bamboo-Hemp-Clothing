@@ -63,7 +63,7 @@ export default function Footer() {
           {/* Brand Column */}
           <div className={styles.brandCol}>
             <Link href="/" className={styles.logo}>
-              <span className={styles.logoBadge}>T</span>
+              <span className={styles.logoBadge}>TV</span>
               <span className={styles.logoText}>TERVANA</span>
             </Link>
             <p className={styles.tagline}>

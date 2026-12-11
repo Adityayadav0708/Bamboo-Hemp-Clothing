@@ -36,19 +36,10 @@ export default function Navbar() {
       <header className={`${styles.navbar} ${scrolled ? styles.scrolled : ""}`}>
         <div className={styles.inner}>
           {/* ── Brand Logo ── */}
-          <Link href="/" className={styles.logo} aria-label="Go to homepage">
-            <div className={styles.logoBadge}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path
-                  d="M12 2L14.5 9H21.5L16 13.5L18 20.5L12 16.5L6 20.5L8 13.5L2.5 9H9.5L12 2Z"
-                  stroke="#FAF8F3"
-                  strokeWidth="1.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <circle cx="12" cy="12" r="2.2" fill="#FAF8F3" />
-              </svg>
-            </div>
+          <Link href="/" className={styles.logo} aria-label="Tervana homepage">
+            <span className={styles.logoBadge} aria-hidden="true">
+              TV
+            </span>
             <span className={styles.brandTitle}>Tervana</span>
           </Link>
 
