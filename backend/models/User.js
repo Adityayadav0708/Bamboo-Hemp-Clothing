@@ -47,6 +47,16 @@ const userSchema = new mongoose.Schema(
 		isVerified: {
 			type: Boolean,
 			default: true
+		},
+		resetPasswordTokenHash: {
+			type: String,
+			default: '',
+			select: false
+		},
+		resetPasswordExpires: {
+			type: Date,
+			default: null,
+			select: false
 		}
 	},
 	{

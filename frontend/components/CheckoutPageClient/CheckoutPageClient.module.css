@@ -152,6 +152,36 @@
   border-radius: var(--radius-full);
 }
 
+.badgePending {
+  background: #b26a00;
+}
+
+.badgeFailed {
+  background: var(--color-error);
+}
+
+.paidNotice {
+  width: 100%;
+  background: #edf5ef;
+  border: 1px solid #b8d5c0;
+  color: #1d4628;
+  padding: var(--space-3) var(--space-4);
+  border-radius: 6px;
+  font-size: var(--text-xs);
+}
+
+.errorNotice {
+  width: 100%;
+  background: var(--color-error-light);
+  border: 1px solid rgba(192, 57, 43, 0.35);
+  color: var(--color-error);
+  padding: var(--space-3) var(--space-4);
+  border-radius: 6px;
+  font-size: var(--text-xs);
+  text-align: left;
+  line-height: 1.5;
+}
+
 .successTitle {
   font-family: var(--font-heading);
   font-size: var(--text-3xl);

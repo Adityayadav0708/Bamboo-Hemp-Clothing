@@ -8,7 +8,35 @@ import Breadcrumb from "@/components/Breadcrumb";
 import Button from "@/components/Button";
 import { useCart } from "@/hooks/useCart";
 import { useAuth } from "@/hooks/useAuth";
-import { getCheckoutQuote, placeOrder, getPublicStoreSettings } from "@/services/api/orderService";
+import {
+  getCheckoutQuote,
+  placeOrder,
+  getPublicStoreSettings,
+  getPaymentGatewayConfig,
+  createRazorpayOrder,
+  verifyRazorpayPayment,
+  reportRazorpayFailure,
+} from "@/services/api/orderService";
+
+function loadRazorpayScript() {
+  if (typeof window === "undefined") return Promise.resolve(false);
+  if (window.Razorpay) return Promise.resolve(true);
+
+  return new Promise((resolve) => {
+    const existing = document.querySelector('script[src="https://checkout.razorpay.com/v1/checkout.js"]');
+    if (existing) {
+      existing.addEventListener("load", () => resolve(true));
+      existing.addEventListener("error", () => resolve(false));
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.async = true;
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+}
 import { addAddress as addAddressAPI } from "@/services/api/addressService";
 import {
   validateEmail,
@@ -53,7 +81,14 @@ export default function CheckoutPageClient() {
     expressShippingFee: 149,
     codFee: 49,
   });
+  const [gatewayStatus, setGatewayStatus] = useState({
+    provider: "razorpay",
+    configured: false,
+    isTestMode: false,
+    keyId: "",
+  });
   const [loading, setLoading] = useState(false);
+  const [retryingPayment, setRetryingPayment] = useState(false);
   const [placedOrder, setPlacedOrder] = useState(null);
 
   const activeAddressId =
@@ -93,8 +128,10 @@ export default function CheckoutPageClient() {
 
   useEffect(() => {
     let active = true;
-    getPublicStoreSettings().then((cfg) => {
-      if (active && cfg) setStoreConfig(cfg);
+    Promise.all([getPublicStoreSettings(), getPaymentGatewayConfig()]).then(([cfg, gw]) => {
+      if (!active) return;
+      if (cfg) setStoreConfig(cfg);
+      if (gw) setGatewayStatus(gw);
     });
     return () => {
       active = false;
@@ -188,6 +225,114 @@ export default function CheckoutPageClient() {
     return errs;
   }
 
+  async function launchRazorpayModal(orderRecord) {
+    const targetOrderId = orderRecord.orderDbId || orderRecord.orderId;
+    const rzpOrder = await createRazorpayOrder(targetOrderId);
+    const loaded = await loadRazorpayScript();
+    if (!loaded || typeof window === "undefined" || !window.Razorpay) {
+      setPlacedOrder((prev) => ({
+        ...(prev || orderRecord),
+        paymentStatus: "Pending",
+        paymentError: "Unable to load Razorpay Checkout SDK. Please verify your internet connection and retry.",
+      }));
+      return;
+    }
+
+    return new Promise((resolve) => {
+      let settled = false;
+      const options = {
+        key: rzpOrder.keyId,
+        amount: rzpOrder.amountPaise,
+        currency: rzpOrder.currency || "INR",
+        name: "Bamboo & Hemp",
+        description: `Order #${rzpOrder.orderNumber}`,
+        order_id: rzpOrder.razorpayOrderId,
+        prefill: {
+          name: orderRecord.shippingAddress?.name || "",
+          email: orderRecord.shippingAddress?.email || "",
+          contact: orderRecord.shippingAddress?.phone || "",
+        },
+        notes: {
+          orderNumber: rzpOrder.orderNumber,
+          preferredMethod: orderRecord.paymentMethod,
+        },
+        theme: {
+          color: "#234232",
+        },
+        handler: async (response) => {
+          settled = true;
+          try {
+            await verifyRazorpayPayment({
+              orderId: rzpOrder.orderId,
+              gatewayOrderId: response.razorpay_order_id,
+              gatewayPaymentId: response.razorpay_payment_id,
+              signature: response.razorpay_signature,
+            });
+            setPlacedOrder((prev) => ({
+              ...(prev || orderRecord),
+              paymentStatus: "Paid",
+              gatewayPaymentId: response.razorpay_payment_id,
+              paymentError: "",
+            }));
+          } catch (verifyErr) {
+            setPlacedOrder((prev) => ({
+              ...(prev || orderRecord),
+              paymentStatus: "Failed",
+              paymentError: verifyErr?.message || "Signature verification failed.",
+            }));
+          }
+          resolve();
+        },
+        modal: {
+          ondismiss: () => {
+            if (!settled) {
+              setPlacedOrder((prev) => ({
+                ...(prev || orderRecord),
+                paymentStatus: "Pending",
+                paymentError: "Payment checkout window was closed before completing payment.",
+              }));
+              resolve();
+            }
+          },
+        },
+      };
+
+      const rzp = new window.Razorpay(options);
+      rzp.on("payment.failed", async (resp) => {
+        settled = true;
+        const reason = resp?.error?.description || resp?.error?.reason || "Payment was declined by the gateway.";
+        const code = resp?.error?.code || "";
+        await reportRazorpayFailure({
+          orderId: rzpOrder.orderId,
+          gatewayOrderId: rzpOrder.razorpayOrderId,
+          reason,
+          code,
+        });
+        setPlacedOrder((prev) => ({
+          ...(prev || orderRecord),
+          paymentStatus: "Failed",
+          paymentError: reason,
+        }));
+        resolve();
+      });
+      rzp.open();
+    });
+  }
+
+  async function handleRetryRazorpay() {
+    if (!placedOrder || retryingPayment) return;
+    setRetryingPayment(true);
+    try {
+      await launchRazorpayModal(placedOrder);
+    } catch (err) {
+      setPlacedOrder((prev) =>
+        prev ? { ...prev, paymentError: err?.message || "Could not launch Razorpay checkout." } : prev
+      );
+    } finally {
+      setRetryingPayment(false);
+    }
+  }
+
   async function handlePlaceOrder(e) {
     e.preventDefault();
     setSubmitError("");
@@ -233,17 +378,38 @@ export default function CheckoutPageClient() {
         }
       }
 
-      setPlacedOrder({
+      const orderSummary = {
         orderId: res.orderId,
+        orderDbId: res.orderDbId || null,
         isLiveOrder: res.isLiveOrder,
         items: [...items],
         total: res.order?.total ?? finalTotal,
         paymentMethod,
+        paymentStatus: "Pending",
+        gatewayPaymentId: "",
+        paymentError: "",
         shippingAddress: {
           ...formData,
         },
-      });
+      };
+
+      setPlacedOrder(orderSummary);
       clearCart();
+
+      if (paymentMethod !== "cod" && gatewayStatus?.configured && res.isLiveOrder) {
+        try {
+          await launchRazorpayModal(orderSummary);
+        } catch (gwErr) {
+          setPlacedOrder((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  paymentError: gwErr?.message || "Could not initialize Razorpay checkout.",
+                }
+              : prev
+          );
+        }
+      }
     } catch (err) {
       setSubmitError(err.message || "Something went wrong while placing your order.");
       window.scrollTo({ top: 100, behavior: "smooth" });
@@ -270,22 +436,78 @@ export default function CheckoutPageClient() {
   }
 
   if (placedOrder) {
+    const isPaid = placedOrder.paymentStatus === "Paid";
+    const isFailed = placedOrder.paymentStatus === "Failed";
+    const isOnlinePending = placedOrder.paymentMethod !== "cod" && !isPaid;
+
     return (
       <div className={styles.page}>
         <div className={styles.container}>
           <div className={styles.successCard}>
-            <div className={styles.successBadge}>✓ Order Placed</div>
-            <h1 className={styles.successTitle}>Thank You for Your Order!</h1>
+            <div
+              className={`${styles.successBadge} ${
+                isFailed ? styles.badgeFailed : isOnlinePending ? styles.badgePending : ""
+              }`}
+            >
+              {isPaid
+                ? "✓ Payment Verified & Order Confirmed"
+                : isFailed
+                ? "! Order Created — Payment Failed"
+                : placedOrder.paymentMethod === "cod"
+                ? "✓ Order Placed (Cash on Delivery)"
+                : "Order Created — Payment Pending"}
+            </div>
+            <h1 className={styles.successTitle}>
+              {isPaid
+                ? "Thank You for Your Order!"
+                : isOnlinePending
+                ? "Complete Your Payment"
+                : "Thank You for Your Order!"}
+            </h1>
             <p className={styles.orderId}>
-              Order Number: <strong>#{placedOrder.orderId}</strong>
+              Order Number: <strong>#{placedOrder.orderId}</strong> · Total:{" "}
+              <strong>₹{Number(placedOrder.total || 0).toLocaleString("en-IN")}</strong>
             </p>
             <p className={styles.successText}>
-              Your order has been recorded under <strong>{placedOrder.shippingAddress.email}</strong>.
+              Confirmation details are recorded under <strong>{placedOrder.shippingAddress.email}</strong>.
             </p>
 
-            {placedOrder.paymentMethod !== "cod" && (
-              <div className={styles.mockNotice}>
-                ℹ️ <strong>Payment Gateway Notice:</strong> Order created with status <em>Pending</em>; live online payment capture will activate after payment gateway provider confirmation.
+            {isPaid && placedOrder.gatewayPaymentId && (
+              <div className={styles.paidNotice}>
+                Razorpay Transaction ID: <strong>{placedOrder.gatewayPaymentId}</strong>
+              </div>
+            )}
+
+            {isOnlinePending && (
+              <div className={isFailed ? styles.errorNotice : styles.mockNotice}>
+                {placedOrder.paymentError ? (
+                  <>
+                    <strong>Payment Status:</strong> {placedOrder.paymentError}
+                  </>
+                ) : !gatewayStatus?.configured ? (
+                  <>
+                    <strong>Payment Gateway Pending Keys:</strong> Your order is saved as <em>Pending</em>. Configure{" "}
+                    <code>RAZORPAY_KEY_ID</code> and <code>RAZORPAY_KEY_SECRET</code> in <code>backend/.env</code> to enable live online payment capture.
+                  </>
+                ) : (
+                  <>
+                    <strong>Awaiting Razorpay Payment:</strong> Click below to open Razorpay Checkout and pay for Order #{placedOrder.orderId}.
+                  </>
+                )}
+
+                {gatewayStatus?.configured && placedOrder.isLiveOrder && (
+                  <div style={{ marginTop: "0.75rem" }}>
+                    <Button
+                      variant="primary"
+                      size="md"
+                      onClick={handleRetryRazorpay}
+                      loading={retryingPayment}
+                      disabled={retryingPayment}
+                    >
+                      {isFailed ? "Retry Razorpay Payment" : "Pay Now with Razorpay"}
+                    </Button>
+                  </div>
+                )}
               </div>
             )}
 
@@ -385,6 +607,8 @@ export default function CheckoutPageClient() {
               onDeliveryMethodChange={setDeliveryMethod}
               paymentMethod={paymentMethod}
               onPaymentMethodChange={setPaymentMethod}
+              gatewayStatus={gatewayStatus}
+              finalTotal={finalTotal}
               onSubmit={handlePlaceOrder}
               loading={loading}
             />

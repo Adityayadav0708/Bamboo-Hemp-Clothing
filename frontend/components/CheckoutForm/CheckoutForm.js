@@ -39,9 +39,21 @@ export default function CheckoutForm({
   onDeliveryMethodChange,
   paymentMethod,
   onPaymentMethodChange,
+  gatewayStatus = null,
+  finalTotal = 0,
   onSubmit,
   loading,
 }) {
+  const isOnlineMethod = paymentMethod !== "cod";
+  const gatewayConfigured = Boolean(gatewayStatus?.configured);
+  const formattedTotal = Number(finalTotal || 0).toLocaleString("en-IN");
+
+  const submitLabel =
+    paymentMethod === "cod"
+      ? `Place COD Order${finalTotal > 0 ? ` • ₹${formattedTotal}` : ""}`
+      : gatewayConfigured
+      ? `Pay ₹${formattedTotal} Securely with Razorpay`
+      : `Place Order (Payment Pending)${finalTotal > 0 ? ` • ₹${formattedTotal}` : ""}`;
   return (
     <form onSubmit={onSubmit} className={styles.form} noValidate>
       {/* 1. Contact Information */}
@@ -207,10 +219,25 @@ export default function CheckoutForm({
           <h2 className={styles.sectionTitle}>Payment Method</h2>
         </div>
 
-        {/* Company Disclaimer Notice */}
-        <div className={styles.paymentDisclaimer}>
-          ⚠️ <strong>Integration Notice:</strong> Payment gateway will be implemented after company confirms provider (Razorpay / PayU / Stripe). No real monetary transaction will take place during development.
-        </div>
+        {/* Razorpay Gateway Readiness Banner */}
+        {gatewayConfigured ? (
+          <div className={styles.gatewayReadyBanner}>
+            <span className={styles.gatewayReadyDot} aria-hidden="true" />
+            <div>
+              <strong>
+                Razorpay Secured Checkout {gatewayStatus?.isTestMode ? "(Test Mode)" : "(Live)"}
+              </strong>
+              <span>
+                UPI, cards, and net banking open directly in Razorpay&apos;s encrypted checkout modal.
+              </span>
+            </div>
+          </div>
+        ) : (
+          <div className={styles.paymentDisclaimer}>
+            <strong>Gateway Setup Pending:</strong> Razorpay API keys are not configured on the backend yet.
+            Cash on Delivery is active now, or online orders can be placed with <em>Pending</em> status until Razorpay keys are added.
+          </div>
+        )}
 
         <div className={styles.paymentList}>
           {PAYMENT_METHODS.map((method) => (
@@ -233,6 +260,9 @@ export default function CheckoutForm({
                 <strong>{method.name}</strong>
                 <span>{method.desc}</span>
               </div>
+              {method.id !== "cod" && (
+                <span className={styles.razorpayPill}>Razorpay</span>
+              )}
             </label>
           ))}
         </div>
@@ -248,10 +278,12 @@ export default function CheckoutForm({
           loading={loading}
           disabled={loading}
         >
-          Place Order
+          {submitLabel}
         </Button>
         <p className={styles.legalNotice}>
-          By placing your order, you agree to our Terms &amp; Conditions and Return Policy.
+          {isOnlineMethod && gatewayConfigured
+            ? "256-bit SSL encrypted payment powered by Razorpay. By continuing, you agree to our Terms & Return Policy."
+            : "By placing your order, you agree to our Terms & Conditions and Return Policy."}
         </p>
       </div>
     </form>

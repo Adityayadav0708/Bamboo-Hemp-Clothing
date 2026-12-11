@@ -3,16 +3,22 @@ import Breadcrumb from "@/components/Breadcrumb";
 
 export const metadata = {
   title: "Sign In – Bamboo & Hemp Everyday Essentials",
-  description: "Sign in to your customer account to view your orders, delivery status, and saved preferences.",
+  description: "Sign in to track your orders, manage saved delivery addresses, and request 15-day doorstep returns.",
 };
 
 export default function LoginPage() {
   return (
-    <div style={{ backgroundColor: "var(--color-bg-light)", minHeight: "80vh", padding: "var(--space-7) var(--container-pad)" }}>
+    <section
+      style={{
+        backgroundColor: "var(--color-bg-page)",
+        minHeight: "calc(100vh - 140px)",
+        padding: "var(--space-7) var(--container-pad) var(--space-12)",
+      }}
+    >
       <div style={{ maxWidth: "var(--container-max)", margin: "0 auto", marginBottom: "var(--space-6)" }}>
         <Breadcrumb items={[{ label: "Sign In" }]} />
       </div>
       <LoginForm />
-    </div>
+    </section>
   );
 }

@@ -301,6 +301,7 @@ export async function placeOrder(orderPayload) {
         success: true,
         isLiveOrder: true,
         orderId: normalized.id,
+        orderDbId: normalized._id || null,
         order: normalized,
         message: "Order placed successfully.",
       };
@@ -329,4 +330,53 @@ export async function placeOrder(orderPayload) {
     },
     message: "Order placed successfully.",
   };
+}
+
+/** Fetch public payment gateway readiness status (never exposes secrets). */
+export async function getPaymentGatewayConfig() {
+  if (!API_URL) return { provider: "razorpay", configured: false, isTestMode: false, keyId: "" };
+  try {
+    const res = await apiFetch("/payments/config");
+    return res?.data || { provider: "razorpay", configured: false, isTestMode: false, keyId: "" };
+  } catch {
+    return { provider: "razorpay", configured: false, isTestMode: false, keyId: "" };
+  }
+}
+
+/** Create a Razorpay gateway order for an existing MongoDB order. */
+export async function createRazorpayOrder(orderId) {
+  if (!API_URL) {
+    throw new Error("Backend API is required for online Razorpay checkout.");
+  }
+  const res = await apiFetch("/payments/create-order", {
+    method: "POST",
+    body: JSON.stringify({ orderId }),
+  });
+  return res?.data;
+}
+
+/** Verify Razorpay HMAC signature on the backend and mark order as Paid. */
+export async function verifyRazorpayPayment(payload) {
+  if (!API_URL) {
+    throw new Error("Backend API is required to verify payment.");
+  }
+  const res = await apiFetch("/payments/verify", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+  return res?.data;
+}
+
+/** Record failed or aborted payment attempt so Admin Payments/Notifications stay synced. */
+export async function reportRazorpayFailure(payload) {
+  if (!API_URL) return null;
+  try {
+    const res = await apiFetch("/payments/failed", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+    return res?.data || null;
+  } catch {
+    return null;
+  }
 }

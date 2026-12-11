@@ -15,16 +15,41 @@ function escapeRegex(str = '') {
 }
 
 function getGatewayConfig() {
-  const keyId = process.env.RAZORPAY_KEY_ID || '';
-  const keySecret = process.env.RAZORPAY_KEY_SECRET || '';
-  const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET || '';
+  const keyId = (process.env.RAZORPAY_KEY_ID || '').trim();
+  const keySecret = (process.env.RAZORPAY_KEY_SECRET || '').trim();
+  const webhookSecret = (process.env.RAZORPAY_WEBHOOK_SECRET || '').trim();
   return {
     provider: 'razorpay',
     configured: Boolean(keyId && keySecret),
     webhookConfigured: Boolean(webhookSecret),
+    isTestMode: keyId.startsWith('rzp_test_'),
     keyIdPreview: keyId ? `${keyId.slice(0, 8)}…` : ''
   };
 }
+
+async function findOrderByIdentifier(identifier) {
+  if (!identifier) return null;
+  const raw = String(identifier).trim();
+  if (mongoose.Types.ObjectId.isValid(raw)) {
+    const byId = await Order.findById(raw);
+    if (byId) return byId;
+  }
+  return Order.findOne({ orderNumber: raw });
+}
+
+const getPublicPaymentConfig = (req, res) => {
+  const cfg = getGatewayConfig();
+  const publicKeyId = cfg.configured ? (process.env.RAZORPAY_KEY_ID || '').trim() : '';
+  res.json({
+    success: true,
+    data: {
+      provider: cfg.provider,
+      configured: cfg.configured,
+      isTestMode: cfg.isTestMode,
+      keyId: publicKeyId
+    }
+  });
+};
 
 const VALID_RETURN_TRANSITIONS = {
   Requested: ['Approved', 'Rejected'],
@@ -151,9 +176,126 @@ const getAdminPayments = async (req, res, next) => {
   }
 };
 
+const createRazorpayOrder = async (req, res, next) => {
+  try {
+    const keyId = (process.env.RAZORPAY_KEY_ID || '').trim();
+    const keySecret = (process.env.RAZORPAY_KEY_SECRET || '').trim();
+    if (!keyId || !keySecret) {
+      return res.status(503).json({
+        success: false,
+        error: {
+          code: 'GATEWAY_NOT_CONFIGURED',
+          message: 'Razorpay credentials (RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET) are not configured on the backend yet.'
+        },
+        data: { gatewayConfigured: false }
+      });
+    }
+
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({
+        success: false,
+        error: { code: 'DB_UNAVAILABLE', message: 'Database connection required to initialize online payment.' }
+      });
+    }
+
+    const { orderId } = req.body || {};
+    if (!orderId) {
+      return res.status(400).json({
+        success: false,
+        error: { code: 'BAD_REQUEST', message: 'orderId is required.' }
+      });
+    }
+
+    const order = await findOrderByIdentifier(orderId);
+    if (!order) {
+      return res.status(404).json({
+        success: false,
+        error: { code: 'NOT_FOUND', message: 'Order not found.' }
+      });
+    }
+    if (order.paymentStatus === 'Paid') {
+      return res.status(400).json({
+        success: false,
+        error: { code: 'ALREADY_PAID', message: 'This order has already been paid.' }
+      });
+    }
+    if (order.orderStatus === 'Cancelled') {
+      return res.status(400).json({
+        success: false,
+        error: { code: 'ORDER_CANCELLED', message: 'Cannot pay for a cancelled order.' }
+      });
+    }
+
+    const amountPaise = Math.max(100, Math.round(Number(order.totalAmount || 0) * 100));
+    const basicAuth = Buffer.from(`${keyId}:${keySecret}`).toString('base64');
+
+    const rzpRes = await fetch('https://api.razorpay.com/v1/orders', {
+      method: 'POST',
+      headers: {
+        Authorization: `Basic ${basicAuth}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        amount: amountPaise,
+        currency: order.currency || 'INR',
+        receipt: order.orderNumber,
+        notes: {
+          orderNumber: order.orderNumber,
+          orderId: order._id.toString()
+        }
+      })
+    });
+
+    const rzpJson = await rzpRes.json().catch(() => ({}));
+    if (!rzpRes.ok || !rzpJson.id) {
+      return res.status(502).json({
+        success: false,
+        error: {
+          code: 'RAZORPAY_ORDER_FAILED',
+          message: rzpJson?.error?.description || 'Failed to initialize payment order with Razorpay.'
+        }
+      });
+    }
+
+    await Payment.findOneAndUpdate(
+      { orderId: order._id },
+      {
+        $set: {
+          orderNumber: order.orderNumber,
+          userId: order.userId || null,
+          customerEmail: order.guestEmail || '',
+          paymentMethod: order.paymentMethod,
+          provider: 'razorpay',
+          amount: order.totalAmount,
+          currency: order.currency || 'INR',
+          status: 'Created',
+          gatewayResponse: { razorpayOrderId: rzpJson.id }
+        }
+      },
+      { upsert: true }
+    );
+
+    return res.json({
+      success: true,
+      data: {
+        gatewayConfigured: true,
+        isTestMode: keyId.startsWith('rzp_test_'),
+        keyId,
+        razorpayOrderId: rzpJson.id,
+        amountPaise: rzpJson.amount,
+        currency: rzpJson.currency || 'INR',
+        orderId: order._id.toString(),
+        orderNumber: order.orderNumber
+      }
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
 const verifyPaymentSignature = async (req, res, next) => {
   try {
-    const keySecret = process.env.RAZORPAY_KEY_SECRET;
+    const keySecret = (process.env.RAZORPAY_KEY_SECRET || '').trim();
     if (!keySecret) {
       return res.status(503).json({
         success: false,
@@ -192,7 +334,7 @@ const verifyPaymentSignature = async (req, res, next) => {
       });
     }
 
-    const order = await Order.findById(orderId);
+    const order = await findOrderByIdentifier(orderId);
     if (!order) {
       return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Order not found.' } });
     }
@@ -208,6 +350,7 @@ const verifyPaymentSignature = async (req, res, next) => {
       { orderId: order._id },
       {
         $set: {
+          orderNumber: order.orderNumber,
           status: 'Captured',
           gatewayTransactionId: gatewayPaymentId,
           verifiedAt: new Date(),
@@ -216,6 +359,61 @@ const verifyPaymentSignature = async (req, res, next) => {
       },
       { upsert: true, new: true }
     );
+
+    res.json({ success: true, data: { payment, orderNumber: order.orderNumber, paymentStatus: order.paymentStatus } });
+  } catch (err) {
+    next(err);
+  }
+};
+
+const recordPaymentFailure = async (req, res, next) => {
+  try {
+    if (mongoose.connection.readyState !== 1) {
+      return res.json({ success: true, recorded: false });
+    }
+
+    const { orderId, gatewayOrderId = '', reason = 'Payment failed or cancelled by customer', code = '' } = req.body || {};
+    if (!orderId) {
+      return res.status(400).json({ success: false, error: { code: 'BAD_REQUEST', message: 'orderId is required.' } });
+    }
+
+    const order = await findOrderByIdentifier(orderId);
+    if (!order) {
+      return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Order not found.' } });
+    }
+
+    if (order.paymentStatus === 'Paid') {
+      return res.json({ success: true, alreadyPaid: true });
+    }
+
+    order.paymentStatus = 'Failed';
+    await order.save();
+
+    const failureText = code ? `${code}: ${reason}` : String(reason);
+    const payment = await Payment.findOneAndUpdate(
+      { orderId: order._id },
+      {
+        $set: {
+          orderNumber: order.orderNumber,
+          status: 'Failed',
+          failureReason: failureText,
+          provider: 'razorpay',
+          gatewayResponse: { gatewayOrderId, code, reason }
+        }
+      },
+      { upsert: true, new: true }
+    );
+
+    await createAdminNotification({
+      type: 'payment_failure',
+      title: `Payment failed for #${order.orderNumber}`,
+      message: failureText,
+      severity: 'urgent',
+      resourceType: 'Order',
+      resourceId: order.orderNumber,
+      link: '/admin/payments',
+      dedupeKey: `payment_failure:${order.orderNumber}:${gatewayOrderId || 'checkout'}`
+    });
 
     res.json({ success: true, data: payment });
   } catch (err) {
@@ -600,8 +798,11 @@ const getCustomerReturns = async (req, res, next) => {
 
 module.exports = {
   getPaymentStatusConfig,
+  getPublicPaymentConfig,
   getAdminPayments,
+  createRazorpayOrder,
   verifyPaymentSignature,
+  recordPaymentFailure,
   handlePaymentWebhook,
   getAdminReturns,
   updateReturnStatus,

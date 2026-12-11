@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import FormInput from "@/components/FormInput";
@@ -10,219 +11,445 @@ import { isAdminRole } from "@/services/api/authService";
 import { validateEmail, validatePassword } from "@/utils/validators";
 import styles from "./LoginForm.module.css";
 
+function subscribeToLocation(callback) {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("popstate", callback);
+  return () => window.removeEventListener("popstate", callback);
+}
+
+function getLocationSearch() {
+  return typeof window === "undefined" ? "" : window.location.search;
+}
+
+function getServerLocationSearch() {
+  return "";
+}
+
+const ACCOUNT_HIGHLIGHTS = [
+  {
+    id: "orders",
+    title: "Live order & dispatch tracking",
+    summary: "Follow every stage from packing to doorstep delivery.",
+    detail:
+      "Review real-time order statuses, courier updates, and GST invoices inside Orders & Returns anytime.",
+    icon: "package",
+  },
+  {
+    id: "addresses",
+    title: "Saved shipping addresses",
+    summary: "Keep home and studio pincodes ready for faster checkout.",
+    detail:
+      "Your saved addresses auto-populate at Razorpay and Cash on Delivery checkout without re-entry.",
+    icon: "map",
+  },
+  {
+    id: "returns",
+    title: "15-day doorstep returns",
+    summary: "Submit return or size-exchange requests right from your order.",
+    detail:
+      "Unworn garments with original tags qualify for easy pickup scheduling from your account portal.",
+    icon: "refresh",
+  },
+];
+
+function getSafeRedirectPath(rawRedirect) {
+  if (!rawRedirect || typeof rawRedirect !== "string") return null;
+  const trimmed = rawRedirect.trim();
+  if (!trimmed.startsWith("/") || trimmed.startsWith("//") || trimmed.includes("\\")) {
+    return null;
+  }
+  if (trimmed === "/login" || trimmed.startsWith("/login?")) {
+    return null;
+  }
+  return trimmed;
+}
+
+function getInitials(name, email) {
+  const source = (name || email || "B").trim();
+  const parts = source.split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) {
+    return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+  }
+  return source.slice(0, 2).toUpperCase();
+}
+
+function HighlightIcon({ name }) {
+  if (name === "package") {
+    return (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M16.5 9.4 7.55 4.24" />
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+        <polyline points="3.29 7 12 12 20.71 7" />
+        <line x1="12" y1="22" x2="12" y2="12" />
+      </svg>
+    );
+  }
+  if (name === "map") {
+    return (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+        <circle cx="12" cy="10" r="3" />
+      </svg>
+    );
+  }
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+      <path d="M21 3v5h-5" />
+      <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+      <path d="M8 16H3v5" />
+    </svg>
+  );
+}
+
 export default function LoginForm() {
   const router = useRouter();
-  const { login, error, clearError, loading } = useAuth();
+  const searchString = useSyncExternalStore(
+    subscribeToLocation,
+    getLocationSearch,
+    getServerLocationSearch
+  );
+  const searchParams = new URLSearchParams(searchString);
+  const { user, isAuthenticated, isAdmin, loading: authLoading, login, logout, error, clearError } = useAuth();
+
+  const safeRedirect = getSafeRedirectPath(searchParams.get("redirect"));
+  const resetSuccess = searchParams.get("reset") === "success";
+  const registerHref = safeRedirect
+    ? `/register?redirect=${encodeURIComponent(safeRedirect)}`
+    : "/register";
 
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [fieldErrors, setFieldErrors] = useState({});
-  const [rememberMe, setRememberMe] = useState(true);
-  const [socialLoading, setSocialLoading] = useState(null);
+  const [capsLockOn, setCapsLockOn] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  const [activeHighlight, setActiveHighlight] = useState(ACCOUNT_HIGHLIGHTS[0].id);
 
-  function handleChange(field, value) {
-    setFormData((prev) => ({ ...prev, [field]: value }));
-    if (fieldErrors[field]) {
-      setFieldErrors((prev) => ({ ...prev, [field]: null }));
+  const emailIsValid = Boolean(formData.email.trim()) && !validateEmail(formData.email.trim());
+
+  function validateField(name, value) {
+    if (name === "email") {
+      return validateEmail(value.trim());
     }
-    if (error) clearError();
+    if (name === "password") {
+      return validatePassword(value);
+    }
+    return null;
+  }
+
+  function handleChange(e) {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+
+    if (fieldErrors[name]) {
+      const nextErr = validateField(name, value);
+      setFieldErrors((prev) => ({ ...prev, [name]: nextErr }));
+    }
+    if (error) {
+      clearError();
+    }
+  }
+
+  function handleBlur(e) {
+    const { name, value } = e.target;
+    if (!value.trim()) return;
+    const err = validateField(name, value);
+    if (err) {
+      setFieldErrors((prev) => ({ ...prev, [name]: err }));
+    }
+  }
+
+  function handlePasswordKeyState(e) {
+    if (typeof e.getModifierState === "function") {
+      setCapsLockOn(e.getModifierState("CapsLock"));
+    }
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
-    const errors = {};
-    const emailErr = validateEmail(formData.email);
-    const passErr = validatePassword(formData.password);
+    clearError();
 
-    if (emailErr) errors.email = emailErr;
-    if (passErr) errors.password = passErr;
+    const trimmedEmail = formData.email.trim();
+    const emailErr = validateEmail(trimmedEmail);
+    const passwordErr = validatePassword(formData.password);
 
-    if (Object.keys(errors).length > 0) {
-      setFieldErrors(errors);
+    if (emailErr || passwordErr) {
+      setFieldErrors({ email: emailErr, password: passwordErr });
+      const firstInvalidId = emailErr ? "login-email" : "login-password";
+      document.getElementById(firstInvalidId)?.focus();
       return;
     }
 
-    const res = await login(formData.email, formData.password);
-    if (res.success) {
-      if (isAdminRole(res.user?.role)) {
-        router.push("/admin");
-      } else {
-        router.push("/account");
-      }
-    }
-  }
-
-  async function handleSocialLogin(provider) {
-    setSocialLoading(provider);
-    clearError();
-    // Simulate instant secure OAuth flow
-    setTimeout(async () => {
-      const email = provider === "google" ? "member@gmail.com" : "shopper@bamboohemp.in";
-      const res = await login(email, "SecurePass123!");
-      setSocialLoading(null);
+    setSubmitting(true);
+    try {
+      const res = await login(trimmedEmail, formData.password);
       if (res.success) {
-        if (isAdminRole(res.user?.role)) {
+        if (safeRedirect) {
+          router.push(safeRedirect);
+        } else if (isAdminRole(res.user?.role)) {
           router.push("/admin");
         } else {
           router.push("/account");
         }
       }
-    }, 600);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
+  async function handleSwitchAccount() {
+    setSigningOut(true);
+    try {
+      await logout();
+    } finally {
+      setSigningOut(false);
+    }
+  }
+
+  const destinationPath = safeRedirect || (isAdmin ? "/admin" : "/account");
+  const destinationLabel = safeRedirect
+    ? safeRedirect.startsWith("/checkout")
+      ? "Continue to checkout"
+      : "Continue to requested page"
+    : isAdmin
+      ? "Open admin console"
+      : "Go to my account";
+
   return (
-    <div className={styles.card}>
-      <div className={styles.header}>
-        <span className={styles.badge}>MEMBER ACCESS</span>
-        <h1 className={styles.title}>Welcome Back</h1>
-        <p className={styles.subtitle}>
-          Sign in to access your orders, saved addresses, and member-exclusive perks.
-        </p>
-
-        <div style={{
-          marginTop: "1rem",
-          padding: "0.75rem 1rem",
-          background: "#F4F6F4",
-          border: "1px solid #D6E0D6",
-          borderRadius: "8px",
-          fontSize: "0.8125rem",
-          lineHeight: "1.4",
-          textAlign: "left"
-        }}>
-          <div style={{ fontWeight: 600, color: "#1E412D", marginBottom: "4px" }}>Test Credentials for Company Review:</div>
-          <div style={{ color: "#3A453A" }}>
-            🛡️ <strong>Admin:</strong> <code>admin@bamboohemp.com</code> / <code>Admin@12345</code>
-          </div>
-          <div style={{ color: "#3A453A", marginTop: "2px" }}>
-            👤 <strong>Customer:</strong> <code>customer@bamboohemp.com</code> / <code>Customer@12345</code>
-          </div>
-        </div>
-      </div>
-
-      {error && (
-        <div className={styles.errorWrap}>
-          <ErrorMessage message={error} onRetry={clearError} />
-        </div>
-      )}
-
-      {/* Social Login Options */}
-      <div className={styles.socialGroup}>
-        <button
-          type="button"
-          className={styles.socialBtn}
-          onClick={() => handleSocialLogin("google")}
-          disabled={loading || !!socialLoading}
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" className={styles.socialIcon} aria-hidden="true">
-            <path
-              fill="#4285F4"
-              d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-            />
-            <path
-              fill="#34A853"
-              d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-            />
-            <path
-              fill="#FBBC05"
-              d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
-            />
-            <path
-              fill="#EA4335"
-              d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
-            />
-          </svg>
-          <span>{socialLoading === "google" ? "Connecting..." : "Continue with Google"}</span>
-        </button>
-
-        <button
-          type="button"
-          className={styles.socialBtnSecondary}
-          onClick={() => handleSocialLogin("otp")}
-          disabled={loading || !!socialLoading}
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-            <line x1="12" y1="18" x2="12.01" y2="18"></line>
-          </svg>
-          <span>{socialLoading === "otp" ? "Sending code..." : "Sign in with OTP"}</span>
-        </button>
-      </div>
-
-      <div className={styles.divider}>
-        <span className={styles.dividerLine}></span>
-        <span className={styles.dividerText}>or continue with email</span>
-        <span className={styles.dividerLine}></span>
-      </div>
-
-      <form onSubmit={handleSubmit} className={styles.form} noValidate>
-        <FormInput
-          id="email"
-          label="Email Address"
-          type="email"
-          placeholder="e.g. name@example.com"
-          value={formData.email}
-          onChange={(e) => handleChange("email", e.target.value)}
-          error={fieldErrors.email}
-          required
-          autoComplete="email"
-        />
-
-        <FormInput
-          id="password"
-          label="Password"
-          type="password"
-          placeholder="Enter your password"
-          value={formData.password}
-          onChange={(e) => handleChange("password", e.target.value)}
-          error={fieldErrors.password}
-          required
-          autoComplete="current-password"
-        />
-
-        <div className={styles.optionsRow}>
-          <label className={styles.remember}>
-            <input
-              type="checkbox"
-              checked={rememberMe}
-              onChange={(e) => setRememberMe(e.target.checked)}
-              className={styles.checkbox}
-            />
-            <span>Remember this device</span>
-          </label>
-
-          <Link href="/forgot-password" className={styles.forgotLink}>
-            Forgot password?
+    <div className={styles.shell}>
+      <div className={styles.card}>
+        <nav className={styles.modeTabs} aria-label="Authentication mode">
+          <span className={`${styles.modeTab} ${styles.modeTabActive}`} aria-current="page">
+            Sign in
+          </span>
+          <Link href={registerHref} className={styles.modeTab}>
+            Create account
           </Link>
+        </nav>
+
+        {!authLoading && isAuthenticated && user ? (
+          <div className={styles.sessionBox}>
+            <div className={styles.sessionIdentity}>
+              <div className={styles.avatar} aria-hidden="true">
+                {getInitials(user.name, user.email)}
+              </div>
+              <div className={styles.sessionMeta}>
+                <span className={styles.sessionKicker}>Signed in</span>
+                <h1 className={styles.sessionName}>{user.name || "Customer Account"}</h1>
+                <p className={styles.sessionEmail}>{user.email}</p>
+              </div>
+              {isAdmin && <span className={styles.roleTag}>Admin</span>}
+            </div>
+
+            <div className={styles.sessionActions}>
+              <Button
+                type="button"
+                variant="primary"
+                size="lg"
+                fullWidth
+                onClick={() => router.push(destinationPath)}
+              >
+                {destinationLabel}
+              </Button>
+              <div className={styles.sessionSecondaryRow}>
+                <Link href="/shop" className={styles.secondaryAction}>
+                  Browse collection
+                </Link>
+                <button
+                  type="button"
+                  className={styles.switchBtn}
+                  onClick={handleSwitchAccount}
+                  disabled={signingOut}
+                >
+                  {signingOut ? "Signing out..." : "Use another account"}
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <>
+            <div className={styles.header}>
+              <h1 className={styles.title}>Welcome back</h1>
+              <p className={styles.subtitle}>
+                Sign in with your email and password to manage orders, saved addresses, and returns.
+              </p>
+            </div>
+
+            {resetSuccess && (
+              <div className={styles.successBanner} role="status">
+                Your password has been updated. Sign in below with your new password.
+              </div>
+            )}
+
+            {!resetSuccess && safeRedirect && (
+              <div className={styles.contextBanner} role="status">
+                {safeRedirect.startsWith("/checkout")
+                  ? "Sign in to load your saved shipping addresses for faster checkout."
+                  : "Sign in to continue to your requested page."}
+              </div>
+            )}
+
+            {error && (
+              <div className={styles.errorWrap}>
+                <ErrorMessage message={error} />
+                <div className={styles.errorRecovery}>
+                  <span>Need help?</span>
+                  <Link href="/forgot-password" className={styles.inlineLink}>
+                    Reset password
+                  </Link>
+                  <span aria-hidden="true">·</span>
+                  <Link href={registerHref} className={styles.inlineLink}>
+                    Create account
+                  </Link>
+                </div>
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} className={styles.form} noValidate>
+              <div className={styles.fieldGroup}>
+                <div className={styles.labelRow}>
+                  <label htmlFor="login-email" className={styles.fieldLabel}>
+                    Email address <span className={styles.required} aria-hidden="true">*</span>
+                  </label>
+                  {emailIsValid && !fieldErrors.email && (
+                    <span className={styles.validBadge}>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                      Valid format
+                    </span>
+                  )}
+                </div>
+                <FormInput
+                  id="login-email"
+                  name="email"
+                  type="email"
+                  inputMode="email"
+                  placeholder="name@example.com"
+                  value={formData.email}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  error={fieldErrors.email}
+                  autoComplete="email"
+                  required
+                />
+              </div>
+
+              <div className={styles.fieldGroup}>
+                <div className={styles.labelRow}>
+                  <label htmlFor="login-password" className={styles.fieldLabel}>
+                    Password <span className={styles.required} aria-hidden="true">*</span>
+                  </label>
+                  <Link href="/forgot-password" className={styles.forgotLink}>
+                    Forgot password?
+                  </Link>
+                </div>
+                <FormInput
+                  id="login-password"
+                  name="password"
+                  type="password"
+                  placeholder="Enter your password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  onKeyDown={handlePasswordKeyState}
+                  onKeyUp={handlePasswordKeyState}
+                  error={fieldErrors.password}
+                  autoComplete="current-password"
+                  required
+                />
+                {capsLockOn && (
+                  <p className={styles.capsNotice} role="status">
+                    Caps Lock is turned on
+                  </p>
+                )}
+              </div>
+
+              <Button
+                type="submit"
+                variant="primary"
+                size="lg"
+                fullWidth
+                loading={submitting}
+                disabled={submitting}
+              >
+                {submitting ? "Signing in..." : "Sign in"}
+              </Button>
+            </form>
+
+            <div className={styles.cardFooter}>
+              <span>New to Bamboo &amp; Hemp?</span>
+              <Link href={registerHref} className={styles.inlineLink}>
+                Create an account
+              </Link>
+            </div>
+          </>
+        )}
+      </div>
+
+      <aside className={styles.companion} aria-label="Account benefits and guest options">
+        <div className={styles.companionHeader}>
+          <span className={styles.companionEyebrow}>Customer account</span>
+          <h2 className={styles.companionTitle}>Built for everyday reorders and easy returns</h2>
+          <p className={styles.companionSubtitle}>
+            Select a feature below to see what unlocks when you sign in.
+          </p>
         </div>
 
-        <Button
-          type="submit"
-          variant="primary"
-          size="lg"
-          fullWidth
-          loading={loading}
-          disabled={loading}
-        >
-          Sign In
-        </Button>
-      </form>
+        <div className={styles.highlightList}>
+          {ACCOUNT_HIGHLIGHTS.map((item) => {
+            const isSelected = activeHighlight === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-expanded={isSelected}
+                onClick={() => setActiveHighlight(item.id)}
+                className={`${styles.highlightItem} ${isSelected ? styles.highlightItemActive : ""}`}
+              >
+                <div className={styles.highlightTop}>
+                  <span className={styles.highlightIcon}>
+                    <HighlightIcon name={item.icon} />
+                  </span>
+                  <div className={styles.highlightText}>
+                    <span className={styles.highlightTitle}>{item.title}</span>
+                    <span className={styles.highlightSummary}>{item.summary}</span>
+                  </div>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className={`${styles.chevron} ${isSelected ? styles.chevronOpen : ""}`}
+                    aria-hidden="true"
+                  >
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </div>
+                {isSelected && (
+                  <p className={styles.highlightDetail}>{item.detail}</p>
+                )}
+              </button>
+            );
+          })}
+        </div>
 
-      {/* Security Reassurance */}
-      <div className={styles.securityBadge}>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-        </svg>
-        <span>256-Bit SSL Encrypted & Protected Session</span>
-      </div>
-
-      <div className={styles.footer}>
-        <p>
-          Don&apos;t have an account?{" "}
-          <Link href="/register" className={styles.switchLink}>
-            Create an account
-          </Link>
-        </p>
-      </div>
+        <div className={styles.guestFooter}>
+          <p className={styles.guestText}>Shopping without signing in? You can browse and check out as a guest anytime.</p>
+          <div className={styles.guestLinks}>
+            <Link href="/shop" className={styles.guestLinkPrimary}>
+              Continue shopping
+            </Link>
+            <Link href="/cart" className={styles.guestLinkSecondary}>
+              View cart
+            </Link>
+          </div>
+        </div>
+      </aside>
     </div>
   );
 }

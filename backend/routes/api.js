@@ -24,12 +24,9 @@ router.post('/auth/register', authController.register);
 router.post('/auth/login', authController.login);
 router.get('/auth/me', requireAuth, authController.getMe);
 router.put('/auth/profile', requireAuth, authController.updateProfile);
-router.post('/auth/forgot-password', (req, res) => {
-  res.json({
-    success: true,
-    message: 'If an account matches this email, password reset instructions have been sent.'
-  });
-});
+router.post('/auth/forgot-password', authController.forgotPassword);
+router.get('/auth/reset-password/verify', authController.verifyResetToken);
+router.post('/auth/reset-password', authController.resetPassword);
 router.post('/auth/logout', (req, res) => {
   res.json({ success: true, message: 'Logged out successfully.' });
 });
@@ -54,8 +51,11 @@ router.get('/store/content', contentNotificationController.getPublicContent);
 router.post('/newsletter/subscribe', contentNotificationController.subscribeNewsletter);
 router.post('/contact', contentNotificationController.submitInquiry);
 
-// ── Public Payment Webhook & Server Verification ──
+// ── Public Payment Gateway & Server Verification ──
+router.get('/payments/config', paymentReturnController.getPublicPaymentConfig);
+router.post('/payments/create-order', optionalAuth, paymentReturnController.createRazorpayOrder);
 router.post('/payments/verify', optionalAuth, paymentReturnController.verifyPaymentSignature);
+router.post('/payments/failed', optionalAuth, paymentReturnController.recordPaymentFailure);
 router.post('/webhooks/payment', paymentReturnController.handlePaymentWebhook);
 
 // ── Cart APIs (Section 53) ──

@@ -1,3 +1,4 @@
+const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
@@ -6,6 +7,13 @@ const store = require('../services/storeService');
 const { JWT_SECRET } = require('../middleware/auth');
 const { formatAddresses } = require('./customerController');
 const { createAdminNotification } = require('../services/auditHelper');
+const { sendPasswordResetEmail } = require('../services/emailService');
+
+function hashResetToken(rawToken = '') {
+  return crypto.createHash('sha256').update(String(rawToken)).digest('hex');
+}
+
+const RESET_TOKEN_TTL_MS = 15 * 60 * 1000; // 15 minutes
 
 const signToken = (user) => {
   const id = user._id ? user._id.toString() : user.id;
@@ -208,9 +216,166 @@ const updateProfile = async (req, res, next) => {
   }
 };
 
+const forgotPassword = async (req, res, next) => {
+  try {
+    const { email } = req.body || {};
+    const cleanEmail = String(email || '').toLowerCase().trim();
+    if (!cleanEmail || !/^\S+@\S+\.\S+$/.test(cleanEmail)) {
+      return res.status(400).json({
+        success: false,
+        error: { code: 'BAD_REQUEST', message: 'Please provide a valid registered email address.' }
+      });
+    }
+
+    const genericMessage =
+      'If an account exists for that email address, we have sent password reset instructions.';
+    const clientBase = (process.env.CLIENT_URL || 'http://localhost:3000').replace(/\/+$/, '');
+    const isProd = process.env.NODE_ENV === 'production';
+
+    const rawToken = crypto.randomBytes(32).toString('hex');
+    const tokenHash = hashResetToken(rawToken);
+    const expiresAt = new Date(Date.now() + RESET_TOKEN_TTL_MS);
+
+    let matchedUser = null;
+    if (mongoose.connection.readyState === 1) {
+      matchedUser = await User.findOneAndUpdate(
+        { email: cleanEmail },
+        { $set: { resetPasswordTokenHash: tokenHash, resetPasswordExpires: expiresAt } },
+        { new: false }
+      );
+    }
+
+    if (!matchedUser) {
+      matchedUser = store.setUserResetToken(cleanEmail, tokenHash, expiresAt);
+    }
+
+    let devResetUrl = null;
+    let emailSent = false;
+    if (matchedUser) {
+      const resetUrl = `${clientBase}/reset-password?token=${encodeURIComponent(rawToken)}`;
+      const emailRes = await sendPasswordResetEmail({
+        to: cleanEmail,
+        fullName: matchedUser.fullName || 'Customer',
+        resetUrl,
+        expiresMinutes: 15
+      });
+      emailSent = Boolean(emailRes?.sent);
+
+      if (!isProd && !emailSent) {
+        devResetUrl = resetUrl;
+        console.log(`[Auth] Password reset link (${cleanEmail}): ${resetUrl}`);
+      }
+    }
+
+    return res.json({
+      success: true,
+      message: genericMessage,
+      data: {
+        emailSent,
+        ...(!isProd && devResetUrl ? { devResetUrl } : {})
+      }
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+const verifyResetToken = async (req, res, next) => {
+  try {
+    const token = String(req.query.token || '').trim();
+    if (!token) {
+      return res.json({ success: true, data: { valid: false } });
+    }
+
+    const tokenHash = hashResetToken(token);
+    const now = new Date();
+    let valid = false;
+
+    if (mongoose.connection.readyState === 1) {
+      const found = await User.findOne({
+        resetPasswordTokenHash: tokenHash,
+        resetPasswordExpires: { $gt: now }
+      })
+        .select('_id')
+        .lean();
+      if (found) valid = true;
+    }
+
+    if (!valid && store.findUserByResetToken(tokenHash)) {
+      valid = true;
+    }
+
+    return res.json({ success: true, data: { valid } });
+  } catch (err) {
+    next(err);
+  }
+};
+
+const resetPassword = async (req, res, next) => {
+  try {
+    const { token, password } = req.body || {};
+    const cleanToken = String(token || '').trim();
+    if (!cleanToken) {
+      return res.status(400).json({
+        success: false,
+        error: { code: 'BAD_REQUEST', message: 'Reset token is required.' }
+      });
+    }
+    if (!password || String(password).length < 8) {
+      return res.status(422).json({
+        success: false,
+        error: { code: 'WEAK_PASSWORD', message: 'New password must be at least 8 characters long.' }
+      });
+    }
+
+    const tokenHash = hashResetToken(cleanToken);
+    let updated = false;
+
+    if (mongoose.connection.readyState === 1) {
+      const user = await User.findOne({
+        resetPasswordTokenHash: tokenHash,
+        resetPasswordExpires: { $gt: new Date() }
+      }).select('+resetPasswordTokenHash +resetPasswordExpires');
+
+      if (user) {
+        user.password = String(password);
+        user.resetPasswordTokenHash = '';
+        user.resetPasswordExpires = null;
+        await user.save();
+        updated = true;
+      }
+    }
+
+    if (!updated) {
+      const storeUser = store.resetUserPasswordByToken(tokenHash, String(password));
+      if (storeUser) updated = true;
+    }
+
+    if (!updated) {
+      return res.status(400).json({
+        success: false,
+        error: {
+          code: 'INVALID_OR_EXPIRED_TOKEN',
+          message: 'This password reset link is invalid or has expired. Please request a new one.'
+        }
+      });
+    }
+
+    return res.json({
+      success: true,
+      message: 'Your password has been reset successfully. You can now sign in with your new password.'
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
 module.exports = {
   register,
   login,
   getMe,
-  updateProfile
+  updateProfile,
+  forgotPassword,
+  verifyResetToken,
+  resetPassword
 };

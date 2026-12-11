@@ -1314,6 +1314,41 @@ class StoreService {
     return user;
   }
 
+  setUserResetToken(email, tokenHash, expiresAt) {
+    const user = this.getUserByEmail(email);
+    if (!user) return null;
+    user.resetPasswordTokenHash = tokenHash;
+    user.resetPasswordExpires = expiresAt;
+    this.persist();
+    return user;
+  }
+
+  findUserByResetToken(tokenHash) {
+    if (!tokenHash) return null;
+    const now = Date.now();
+    return (
+      this.users.find(
+        (u) =>
+          u.resetPasswordTokenHash &&
+          u.resetPasswordTokenHash === tokenHash &&
+          u.resetPasswordExpires &&
+          new Date(u.resetPasswordExpires).getTime() > now
+      ) || null
+    );
+  }
+
+  resetUserPasswordByToken(tokenHash, newPassword) {
+    const user = this.findUserByResetToken(tokenHash);
+    if (!user) return null;
+    const salt = bcrypt.genSaltSync(10);
+    user.passwordHash = bcrypt.hashSync(newPassword, salt);
+    user.password = user.passwordHash;
+    user.resetPasswordTokenHash = '';
+    user.resetPasswordExpires = null;
+    this.persist();
+    return user;
+  }
+
   getUserAddresses(userId) {
     const user = this.getUserById(userId);
     if (!user) return [];

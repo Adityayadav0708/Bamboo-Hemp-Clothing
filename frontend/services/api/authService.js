@@ -249,23 +249,69 @@ export async function getCurrentUser() {
 }
 
 /**
- * Request a password reset email.
+ * Request a password reset email / token.
  * @param {{ email: string }} payload
  */
 export async function forgotPassword(payload) {
-  if (API_URL) {
-    try {
-      await apiFetch("/auth/forgot-password", {
-        method: "POST",
-        body: JSON.stringify(payload),
-      });
-    } catch {
-      // Silent catch so UI does not break
-    }
+  const email = (payload?.email || "").trim().toLowerCase();
+  if (!email) {
+    throw new Error("Please enter your registered email address.");
   }
+
+  if (API_URL) {
+    const res = await apiFetch("/auth/forgot-password", {
+      method: "POST",
+      body: JSON.stringify({ email }),
+    });
+    return {
+      success: true,
+      message:
+        res?.message ||
+        "If an account exists for that email address, we have sent password reset instructions.",
+      emailSent: Boolean(res?.data?.emailSent),
+      devResetUrl: res?.data?.devResetUrl || null,
+    };
+  }
+
   return {
     success: true,
-    message: "If an account matches this email, password reset instructions have been sent (email notifications deferred).",
+    message:
+      "If an account exists for that email address, password reset instructions have been sent.",
+    emailSent: false,
+    devResetUrl: null,
+  };
+}
+
+/**
+ * Check whether a password reset token is currently valid.
+ * @param {string} token
+ */
+export async function verifyResetToken(token) {
+  const clean = String(token || "").trim();
+  if (!clean || !API_URL) return { valid: false };
+  try {
+    const res = await apiFetch(`/auth/reset-password/verify?token=${encodeURIComponent(clean)}`);
+    return { valid: Boolean(res?.data?.valid) };
+  } catch {
+    return { valid: false };
+  }
+}
+
+/**
+ * Complete password reset with token and new password.
+ * @param {{ token: string, password: string }} payload
+ */
+export async function resetPassword({ token, password }) {
+  if (!API_URL) {
+    throw new Error("Backend API URL is required to reset password.");
+  }
+  const res = await apiFetch("/auth/reset-password", {
+    method: "POST",
+    body: JSON.stringify({ token, password }),
+  });
+  return {
+    success: Boolean(res?.success),
+    message: res?.message || "Your password has been reset successfully.",
   };
 }
 
