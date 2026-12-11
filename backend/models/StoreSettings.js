@@ -2,8 +2,8 @@ const mongoose = require('mongoose');
 
 const storeSettingsSchema = new mongoose.Schema(
   {
-    storeName: { type: String, default: 'Bamboo & Hemp Everyday Essentials' },
-    storeEmail: { type: String, default: 'hello@bamboohemp.in' },
+    storeName: { type: String, default: 'Tervana' },
+    storeEmail: { type: String, default: 'care@tervana.cv' },
     contactPhone: { type: String, default: '+91 98765 43210' },
     storeAddress: { type: String, default: 'Eco Hub, Indiranagar, Bengaluru, Karnataka 560038' },
     currency: { type: String, default: 'INR' },
@@ -21,7 +21,7 @@ const storeSettingsSchema = new mongoose.Schema(
     gstPercent: { type: Number, default: 5 },
     taxIncluded: { type: Boolean, default: true },
     gstin: { type: String, default: '' },
-    invoicePrefix: { type: String, default: 'BH-INV' },
+    invoicePrefix: { type: String, default: 'TRV-INV' },
 
     // Inventory
     lowStockThreshold: { type: Number, default: 5 },

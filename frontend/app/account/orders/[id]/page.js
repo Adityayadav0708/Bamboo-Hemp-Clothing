@@ -11,7 +11,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { id } = await params;
   return {
-    title: `Order Details #${id} – Bamboo & Hemp`,
+    title: `Order Details #${id} – Tervana`,
     description: `Track delivery progress and view items for order #${id}.`,
   };
 }

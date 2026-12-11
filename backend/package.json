@@ -1,7 +1,7 @@
 {
   "name": "bamboo-hemp-backend",
   "version": "1.0.0",
-  "description": "Express.js REST API for Bamboo & Hemp Everyday Essentials D2C Platform",
+  "description": "Express.js REST API for Tervana D2C Platform",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

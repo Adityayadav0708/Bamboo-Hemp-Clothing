@@ -38,7 +38,7 @@ app.use((req, res, next) => {
 // Root welcome
 app.get('/', (req, res) => {
   res.json({
-    name: 'Bamboo & Hemp Everyday Essentials REST API',
+    name: 'Tervana REST API',
     version: '2.0.0',
     spec: 'PRD v2.0 AI-Ready Specification',
     endpoints: '/api/v1'

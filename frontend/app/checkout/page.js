@@ -1,9 +1,9 @@
 import CheckoutPageClient from "@/components/CheckoutPageClient";
 
 export const metadata = {
-  title: "Secure Checkout – Bamboo & Hemp Everyday Essentials",
+  title: "Secure Checkout – Tervana",
   description:
-    "Complete your order of sustainable bamboo and hemp clothing with secure delivery in India. [Placeholder]",
+    "Complete your Tervana order of sustainable bamboo and hemp clothing with secure delivery in India.",
 };
 
 export default function CheckoutPage() {

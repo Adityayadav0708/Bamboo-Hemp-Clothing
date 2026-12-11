@@ -1,8 +1,8 @@
 import PolicyLayout from "@/components/PolicyLayout";
 
 export const metadata = {
-  title: "Shipping & Delivery Policy – Bamboo & Hemp Everyday Essentials",
-  description: "Learn about our shipping timelines, domestic courier partners, and free delivery thresholds across India. [Placeholder]",
+  title: "Shipping & Delivery Policy – Tervana",
+  description: "Learn about Tervana's shipping timelines, domestic courier partners, and free delivery thresholds across India.",
 };
 
 export default function ShippingPolicyPage() {

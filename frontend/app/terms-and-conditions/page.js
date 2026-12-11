@@ -1,8 +1,8 @@
 import PolicyLayout from "@/components/PolicyLayout";
 
 export const metadata = {
-  title: "Terms and Conditions – Bamboo & Hemp Everyday Essentials",
-  description: "Terms of service, website usage agreement, pricing rules, and intellectual property terms. [Placeholder]",
+  title: "Terms and Conditions – Tervana",
+  description: "Tervana terms of service, website usage agreement, pricing rules, and intellectual property terms.",
 };
 
 export default function TermsAndConditionsPage() {

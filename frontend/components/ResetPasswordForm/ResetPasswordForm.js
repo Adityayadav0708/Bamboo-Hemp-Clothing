@@ -71,7 +71,7 @@ export default function ResetPasswordForm() {
         <span className={styles.badge}>Account Security</span>
         <h1 className={styles.title}>Set New Password</h1>
         <p className={styles.subtitle}>
-          Choose a strong password of at least 8 characters for your Bamboo &amp; Hemp account.
+          Choose a strong password of at least 8 characters for your Tervana account.
         </p>
       </div>
 

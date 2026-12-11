@@ -12,9 +12,9 @@ import NewsletterSection from "@/components/NewsletterSection";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Bamboo & Hemp Everyday Essentials | Sustainable Clothing India",
+  title: "Tervana | Bamboo & Hemp Everyday Essentials India",
   description:
-    "Shop premium bamboo and hemp everyday clothing — T-shirts, innerwear, and more. Soft, breathable, sustainable. Free shipping on orders above ₹999.",
+    "Shop Tervana bamboo and hemp everyday clothing — T-shirts, innerwear, and more. Soft, breathable, sustainable. Free shipping on orders above ₹999.",
 };
 
 export default function HomePage() {

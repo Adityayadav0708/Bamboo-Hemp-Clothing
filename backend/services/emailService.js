@@ -7,14 +7,14 @@ function getSmtpConfig() {
     secure: process.env.SMTP_SECURE === 'true',
     user: (process.env.SMTP_USER || '').trim(),
     pass: (process.env.SMTP_PASS || '').trim(),
-    from: (process.env.SMTP_FROM || process.env.SMTP_USER || 'no-reply@bamboohemp.in').trim()
+    from: (process.env.SMTP_FROM || process.env.SMTP_USER || 'no-reply@tervana.cv').trim()
   };
 }
 
 function getResendConfig() {
   return {
     apiKey: (process.env.RESEND_API_KEY || '').trim(),
-    from: (process.env.EMAIL_FROM || process.env.SMTP_FROM || 'Bamboo & Hemp <onboarding@resend.dev>').trim()
+    from: (process.env.EMAIL_FROM || process.env.SMTP_FROM || 'Tervana <onboarding@resend.dev>').trim()
   };
 }
 
@@ -83,11 +83,11 @@ async function sendEmail({ to, subject, html, text }) {
  */
 async function sendPasswordResetEmail({ to, fullName = 'Customer', resetUrl, expiresMinutes = 15 }) {
   const safeName = String(fullName || 'Customer').replace(/[<>]/g, '');
-  const subject = 'Reset your Bamboo & Hemp password';
+  const subject = 'Reset your Tervana password';
   const text = [
     `Hi ${safeName},`,
     '',
-    'We received a request to reset the password for your Bamboo & Hemp account.',
+    'We received a request to reset the password for your Tervana account.',
     `Open this link within ${expiresMinutes} minutes to set a new password:`,
     resetUrl,
     '',
@@ -98,7 +98,7 @@ async function sendPasswordResetEmail({ to, fullName = 'Customer', resetUrl, exp
     <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; padding: 24px; background: #FAF8F3; color: #1B211D; border: 1px solid #E4DFD4; border-radius: 10px;">
       <h2 style="margin: 0 0 12px; color: #234232;">Reset your password</h2>
       <p style="margin: 0 0 14px; line-height: 1.6; color: #3A3F3B;">
-        Hi ${safeName}, we received a request to reset the password for your <strong>Bamboo &amp; Hemp</strong> account.
+        Hi ${safeName}, we received a request to reset the password for your <strong>Tervana</strong> account.
       </p>
       <p style="margin: 0 0 20px; line-height: 1.6; color: #3A3F3B;">
         This link expires in <strong>${expiresMinutes} minutes</strong>:

@@ -8,7 +8,7 @@ const PORT = process.env.PORT || 5000;
 connectDB().finally(() => {
   const server = app.listen(PORT, () => {
     console.log(`=======================================================`);
-    console.log(` Bamboo & Hemp Everyday Essentials API running on:`);
+    console.log(` Tervana API running on:`);
     console.log(` http://localhost:${PORT}/api/v1`);
     console.log(` Health check: http://localhost:${PORT}/api/v1/health`);
     console.log(`=======================================================`);

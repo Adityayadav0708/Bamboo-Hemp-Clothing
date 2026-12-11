@@ -2,9 +2,9 @@ import Breadcrumb from "@/components/Breadcrumb";
 import ContactForm from "@/components/ContactForm";
 
 export const metadata = {
-  title: "Contact Us – Bamboo & Hemp Everyday Essentials",
+  title: "Contact Us – Tervana",
   description:
-    "Get in touch with our customer support team for inquiries, sizing questions, or bulk orders. [Placeholder]",
+    "Get in touch with the Tervana customer support team for inquiries, sizing questions, or bulk orders.",
 };
 
 export default function ContactPage() {
@@ -34,7 +34,7 @@ export default function ContactPage() {
                 <span style={{ fontSize: "1.75rem" }}>📧</span>
                 <div>
                   <strong style={{ display: "block", fontSize: "var(--text-sm)", color: "var(--color-text)" }}>Customer Support</strong>
-                  <span style={{ fontSize: "var(--text-xs)", color: "var(--color-text-muted)" }}>care@bamboo-hemp-placeholder.com</span>
+                  <span style={{ fontSize: "var(--text-xs)", color: "var(--color-text-muted)" }}>care@tervana.cv</span>
                 </div>
               </div>
 
@@ -42,7 +42,7 @@ export default function ContactPage() {
                 <span style={{ fontSize: "1.75rem" }}>📞</span>
                 <div>
                   <strong style={{ display: "block", fontSize: "var(--text-sm)", color: "var(--color-text)" }}>Helpline (Mon - Sat, 10 AM - 7 PM IST)</strong>
-                  <span style={{ fontSize: "var(--text-xs)", color: "var(--color-text-muted)" }}>+91 (080) 4567-8900 [Placeholder]</span>
+                  <span style={{ fontSize: "var(--text-xs)", color: "var(--color-text-muted)" }}>+91 (080) 4567-8900</span>
                 </div>
               </div>
 
@@ -50,7 +50,7 @@ export default function ContactPage() {
                 <span style={{ fontSize: "1.75rem" }}>📍</span>
                 <div>
                   <strong style={{ display: "block", fontSize: "var(--text-sm)", color: "var(--color-text)" }}>Headquarters / Studio</strong>
-                  <span style={{ fontSize: "var(--text-xs)", color: "var(--color-text-muted)" }}>102 Green Enclave, Indiranagar, Bengaluru, KA - 560038 [Placeholder]</span>
+                  <span style={{ fontSize: "var(--text-xs)", color: "var(--color-text-muted)" }}>102 Green Enclave, Indiranagar, Bengaluru, KA - 560038</span>
                 </div>
               </div>
             </div>

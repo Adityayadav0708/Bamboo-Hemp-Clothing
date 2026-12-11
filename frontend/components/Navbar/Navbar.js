@@ -49,7 +49,7 @@ export default function Navbar() {
                 <circle cx="12" cy="12" r="2.2" fill="#FAF8F3" />
               </svg>
             </div>
-            <span className={styles.brandTitle}>Bamboo &amp; Hemp</span>
+            <span className={styles.brandTitle}>Tervana</span>
           </Link>
 
           {/* ── Desktop Nav ── */}

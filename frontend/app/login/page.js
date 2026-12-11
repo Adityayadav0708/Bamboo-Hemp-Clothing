@@ -2,8 +2,8 @@ import LoginForm from "@/components/LoginForm";
 import Breadcrumb from "@/components/Breadcrumb";
 
 export const metadata = {
-  title: "Sign In – Bamboo & Hemp Everyday Essentials",
-  description: "Sign in to track your orders, manage saved delivery addresses, and request 15-day doorstep returns.",
+  title: "Sign In – Tervana",
+  description: "Sign in to your Tervana account to track your orders, manage saved delivery addresses, and request 15-day doorstep returns.",
 };
 
 export default function LoginPage() {

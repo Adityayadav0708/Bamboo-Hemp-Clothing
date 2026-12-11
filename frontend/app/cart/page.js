@@ -1,9 +1,9 @@
 import CartPageClient from "@/components/CartPageClient";
 
 export const metadata = {
-  title: "Shopping Bag – Bamboo & Hemp Everyday Essentials",
+  title: "Shopping Bag – Tervana",
   description:
-    "Review your sustainable bamboo and hemp clothing items, calculate shipping, and proceed to checkout. [Placeholder]",
+    "Review your Tervana bamboo and hemp clothing items, calculate shipping, and proceed to checkout.",
 };
 
 export default function CartPage() {

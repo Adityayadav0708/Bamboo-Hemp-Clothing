@@ -98,7 +98,7 @@ export default function TaxReportButton({
     downloadCsv({
       headers,
       rows,
-      filename: `bamboo-hemp-gst-tax-report-${new Date().toISOString().slice(0, 10)}.csv`,
+      filename: `tervana-gst-tax-report-${new Date().toISOString().slice(0, 10)}.csv`,
     });
 
     if (onComplete) onComplete(orders.length, summary);

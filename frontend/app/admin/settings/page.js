@@ -5,8 +5,8 @@ import styles from "../admin.module.css";
 
 function normalizeSettingsToForm(d = {}) {
   return {
-    storeName: d.storeName || d.siteName || "Bamboo & Hemp Everyday Essentials",
-    storeEmail: d.storeEmail || "hello@bamboohemp.in",
+    storeName: d.storeName || d.siteName || "Tervana",
+    storeEmail: d.storeEmail || "care@tervana.cv",
     contactPhone: d.contactPhone || "+91 98765 43210",
     storeAddress: d.storeAddress || "Eco Hub, Indiranagar, Bengaluru, Karnataka 560038",
     currency: d.currency || "INR",
@@ -26,7 +26,7 @@ function normalizeSettingsToForm(d = {}) {
     gstPercent: d.gstPercent ?? d.taxRatePercentage ?? 5,
     taxIncluded: d.taxIncluded !== false,
     gstin: d.gstin || "",
-    invoicePrefix: d.invoicePrefix || "BH-INV",
+    invoicePrefix: d.invoicePrefix || "TRV-INV",
 
     lowStockThreshold: d.lowStockThreshold ?? 5,
     outOfStockMessage: d.outOfStockMessage || "Out of stock",

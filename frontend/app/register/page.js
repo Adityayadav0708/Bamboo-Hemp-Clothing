@@ -2,8 +2,8 @@ import RegisterForm from "@/components/RegisterForm";
 import Breadcrumb from "@/components/Breadcrumb";
 
 export const metadata = {
-  title: "Create Account – Bamboo & Hemp Everyday Essentials",
-  description: "Register for a new customer account to enjoy seamless checkout, track deliveries, and join our sustainable fashion community.",
+  title: "Create Account – Tervana",
+  description: "Create a Tervana customer account to enjoy seamless checkout, track deliveries, and manage saved addresses.",
 };
 
 export default function RegisterPage() {

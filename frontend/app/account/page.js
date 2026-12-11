@@ -1,8 +1,8 @@
 import AccountOverview from "@/components/AccountOverview";
 
 export const metadata = {
-  title: "Account Dashboard – Bamboo & Hemp Everyday Essentials",
-  description: "View and manage your Bamboo & Hemp account profile, saved addresses, and orders.",
+  title: "Account Dashboard – Tervana",
+  description: "View and manage your Tervana account profile, saved addresses, and orders.",
 };
 
 export default function AccountPage() {

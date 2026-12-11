@@ -378,7 +378,7 @@ export default function LoginForm() {
             </form>
 
             <div className={styles.cardFooter}>
-              <span>New to Bamboo &amp; Hemp?</span>
+              <span>New to Tervana?</span>
               <Link href={registerHref} className={styles.inlineLink}>
                 Create an account
               </Link>
@@ -389,7 +389,7 @@ export default function LoginForm() {
 
       <aside className={styles.companion} aria-label="Account benefits and guest options">
         <div className={styles.companionHeader}>
-          <span className={styles.companionEyebrow}>Customer account</span>
+          <span className={styles.companionEyebrow}>Tervana account</span>
           <h2 className={styles.companionTitle}>Built for everyday reorders and easy returns</h2>
           <p className={styles.companionSubtitle}>
             Select a feature below to see what unlocks when you sign in.

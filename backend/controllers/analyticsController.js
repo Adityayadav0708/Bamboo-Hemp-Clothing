@@ -426,7 +426,7 @@ const getTaxReport = async (req, res, next) => {
             gstPercent: 5,
             taxIncluded: true,
             gstin: '',
-            invoicePrefix: 'BH-INV'
+            invoicePrefix: 'TRV-INV'
           },
           orders: []
         }
@@ -452,7 +452,7 @@ const getTaxReport = async (req, res, next) => {
     const gstPercent = Number(settingsDoc?.gstPercent ?? 5);
     const taxIncluded = settingsDoc?.taxIncluded !== false;
     const gstin = settingsDoc?.gstin || '';
-    const invoicePrefix = settingsDoc?.invoicePrefix || 'BH-INV';
+    const invoicePrefix = settingsDoc?.invoicePrefix || 'TRV-INV';
 
     let totalRevenue = 0;
     let totalTaxableValue = 0;

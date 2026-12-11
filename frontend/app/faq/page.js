@@ -2,9 +2,9 @@ import Breadcrumb from "@/components/Breadcrumb";
 import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata = {
-  title: "Frequently Asked Questions – Bamboo & Hemp Everyday Essentials",
+  title: "Frequently Asked Questions – Tervana",
   description:
-    "Find answers to common questions about our bamboo & hemp fabrics, sizing, shipping, and return policies. [Placeholder]",
+    "Find answers to common questions about Tervana bamboo & hemp fabrics, sizing, shipping, and return policies.",
 };
 
 const FAQ_ITEMS = [

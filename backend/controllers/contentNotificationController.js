@@ -22,7 +22,7 @@ const DEFAULT_CONTENT = {
   heroSecondaryCtaLabel: 'Shop Innerwear',
   heroSecondaryCtaHref: '/category/mens-innerwear',
   announcementText:
-    '🌿 Free Shipping on Orders Over ₹999  |  Bamboo & Hemp Essentials  |  100% Skin-Friendly',
+    '🌿 Free Shipping on Orders Over ₹999  |  Tervana Everyday Essentials  |  100% Skin-Friendly',
   announcementActive: true,
   promoBanners: [],
   featuredProductSlugs: [],

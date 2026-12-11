@@ -4,8 +4,8 @@ import Breadcrumb from "@/components/Breadcrumb";
 import LoadingSpinner from "@/components/LoadingSpinner";
 
 export const metadata = {
-  title: "Set New Password – Bamboo & Hemp Everyday Essentials",
-  description: "Set a new password for your Bamboo & Hemp account using your secure reset link.",
+  title: "Set New Password – Tervana",
+  description: "Set a new password for your Tervana account using your secure reset link.",
 };
 
 export default function ResetPasswordPage() {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Page Not Found | Bamboo & Hemp",
+  title: "Page Not Found | Tervana",
 };
 
 export default function NotFound() {

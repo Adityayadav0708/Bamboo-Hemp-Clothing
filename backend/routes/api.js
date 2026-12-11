@@ -17,7 +17,7 @@ const { handleProductImagesUpload } = require('../middleware/upload');
 // ── System / Health Endpoints (Section 53) ──
 router.get('/health', (req, res) => res.json({ success: true, status: 'healthy', timestamp: new Date() }));
 router.get('/ready', (req, res) => res.json({ success: true, status: 'ready', uptime: process.uptime() }));
-router.get('/version', (req, res) => res.json({ success: true, version: '2.0.0', platform: 'Bamboo & Hemp D2C' }));
+router.get('/version', (req, res) => res.json({ success: true, version: '2.0.0', platform: 'Tervana D2C' }));
 
 // ── Authentication APIs (Section 53) ──
 router.post('/auth/register', authController.register);

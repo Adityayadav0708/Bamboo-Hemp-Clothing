@@ -20,12 +20,12 @@ export async function generateMetadata({ params }) {
   const product = await getProductBySlugAPI(slug);
   if (!product) {
     return {
-      title: "Product Not Found | Bamboo & Hemp",
+      title: "Product Not Found | Tervana",
     };
   }
 
   return {
-    title: `${product.name} – Bamboo & Hemp Everyday Essentials`,
+    title: `${product.name} – Tervana`,
     description: product.description,
     openGraph: {
       title: product.name,

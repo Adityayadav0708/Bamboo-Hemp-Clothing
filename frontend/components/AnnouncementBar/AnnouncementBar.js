@@ -4,7 +4,7 @@ import { getPublicStoreContent } from "@/services/api/orderService";
 import styles from "./AnnouncementBar.module.css";
 
 const DEFAULT_ANNOUNCEMENT =
-  "🌿 Free Shipping on Orders Over ₹999  |  Bamboo & Hemp Essentials  |  100% Skin-Friendly";
+  "🌿 Free Shipping on Orders Over ₹999  |  Tervana Everyday Essentials  |  100% Skin-Friendly";
 
 export default function AnnouncementBar() {
   const [text, setText] = useState(DEFAULT_ANNOUNCEMENT);

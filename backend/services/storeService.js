@@ -493,7 +493,7 @@ class StoreService {
     this.inventoryMovements = [];
     this.auditLogs = [];
     this.settings = {
-      siteName: 'Bamboo & Hemp Everyday Essentials',
+      siteName: 'Tervana',
       currency: 'INR',
       freeShippingThresholdPaise: 99900,
       standardShippingFeePaise: 9900,

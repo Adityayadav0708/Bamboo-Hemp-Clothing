@@ -8,17 +8,17 @@ import Footer from "@/components/Footer";
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: {
-    default: "Bamboo & Hemp Everyday Essentials | Sustainable Clothing",
-    template: "%s | Bamboo & Hemp",
+    default: "Tervana | Bamboo & Hemp Everyday Essentials",
+    template: "%s | Tervana",
   },
   description:
-    "Discover premium everyday clothing made from bamboo and hemp fabrics. Soft, sustainable, and kind to the planet. [Placeholder – company to provide final copy.]",
-  keywords: ["bamboo clothing", "hemp clothing", "sustainable fashion", "eco-friendly", "innerwear", "t-shirts"],
-  authors: [{ name: "[Brand Name Placeholder]" }],
+    "Discover premium everyday clothing by Tervana made from organic bamboo and Himalayan hemp fabrics. Soft, breathable, and crafted for daily comfort.",
+  keywords: ["Tervana", "bamboo clothing", "hemp clothing", "sustainable fashion", "eco-friendly", "innerwear", "t-shirts"],
+  authors: [{ name: "Tervana" }],
   openGraph: {
     type: "website",
     locale: "en_IN",
-    siteName: "Bamboo & Hemp Everyday Essentials",
+    siteName: "Tervana",
   },
 };
 

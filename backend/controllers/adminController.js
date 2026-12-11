@@ -1738,8 +1738,8 @@ const getAdminAuditLogs = async (req, res, next) => {
 
 async function fetchMergedSettings() {
   const defaults = {
-    storeName: store.settings.storeName || store.settings.siteName || 'Bamboo & Hemp Everyday Essentials',
-    storeEmail: store.settings.storeEmail || 'hello@bamboohemp.in',
+    storeName: store.settings.storeName || store.settings.siteName || 'Tervana',
+    storeEmail: store.settings.storeEmail || 'care@tervana.cv',
     contactPhone: store.settings.contactPhone || '+91 98765 43210',
     storeAddress: store.settings.storeAddress || 'Eco Hub, Indiranagar, Bengaluru, Karnataka 560038',
     currency: store.settings.currency || 'INR',
@@ -1757,7 +1757,7 @@ async function fetchMergedSettings() {
     gstPercent: store.settings.gstPercent ?? store.settings.taxRatePercentage ?? 5,
     taxIncluded: store.settings.taxIncluded !== false,
     gstin: store.settings.gstin || '',
-    invoicePrefix: store.settings.invoicePrefix || 'BH-INV',
+    invoicePrefix: store.settings.invoicePrefix || 'TRV-INV',
     lowStockThreshold: store.settings.lowStockThreshold ?? 5,
     outOfStockMessage: store.settings.outOfStockMessage || 'Out of stock',
     allowBackorders: Boolean(store.settings.allowBackorders),

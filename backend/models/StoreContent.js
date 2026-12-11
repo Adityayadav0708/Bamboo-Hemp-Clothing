@@ -29,7 +29,7 @@ const storeContentSchema = new mongoose.Schema(
     announcementText: {
       type: String,
       default:
-        '🌿 Free Shipping on Orders Over ₹999  |  Bamboo & Hemp Essentials  |  100% Skin-Friendly'
+        '🌿 Free Shipping on Orders Over ₹999  |  Tervana Everyday Essentials  |  100% Skin-Friendly'
     },
     announcementActive: { type: Boolean, default: true },
     promoBanners: [promoBannerSchema],

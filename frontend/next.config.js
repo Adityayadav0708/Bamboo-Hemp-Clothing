@@ -7,7 +7,7 @@ const nextConfig = {
   },
   // Environment variable prefix NEXT_PUBLIC_ makes variables available in browser
   env: {
-    NEXT_PUBLIC_SITE_NAME: process.env.NEXT_PUBLIC_SITE_NAME || "[Brand Name]",
+    NEXT_PUBLIC_SITE_NAME: process.env.NEXT_PUBLIC_SITE_NAME || "Tervana",
   },
 };
 

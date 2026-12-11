@@ -18,7 +18,7 @@ const DEFAULT_COUPONS = [
     value: 10,
     minCartValue: 999,
     maxDiscount: 0,
-    description: '10% off on Bamboo & Hemp essentials (min ₹999)',
+    description: '10% off on Tervana essentials (min ₹999)',
     isActive: true
   },
   {

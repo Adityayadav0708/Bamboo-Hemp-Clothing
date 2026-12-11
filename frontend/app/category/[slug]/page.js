@@ -21,7 +21,7 @@ export async function generateMetadata({ params }) {
   const cat = await getCategoryBySlugAPI(slug);
   if (!cat) return { title: "Category Not Found" };
   return {
-    title: `${cat.name} – Bamboo & Hemp`,
+    title: `${cat.name} – Tervana`,
     description: cat.description,
   };
 }

@@ -161,7 +161,7 @@ export default function AdminCategoriesPage() {
               c.productCount ?? 0,
               c.isActive !== false ? "Yes" : "No",
             ])}
-            filename={`bamboo-hemp-categories-${new Date().toISOString().slice(0, 10)}.csv`}
+            filename={`tervana-categories-${new Date().toISOString().slice(0, 10)}.csv`}
             label="⬇ Export CSV"
           />
           <button type="button" className={styles.btnPrimary} onClick={openCreateModal}>

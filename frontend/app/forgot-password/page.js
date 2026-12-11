@@ -2,8 +2,8 @@ import ForgotPasswordForm from "@/components/ForgotPasswordForm";
 import Breadcrumb from "@/components/Breadcrumb";
 
 export const metadata = {
-  title: "Forgot Password – Bamboo & Hemp Everyday Essentials",
-  description: "Recover your account credentials securely with your registered email address.",
+  title: "Forgot Password – Tervana",
+  description: "Recover your Tervana account credentials securely with your registered email address.",
 };
 
 export default function ForgotPasswordPage() {

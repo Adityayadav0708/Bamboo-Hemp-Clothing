@@ -104,7 +104,7 @@ export default function CustomersPage() {
               fmtDate(c.lastOrderDate),
               fmtDate(c.createdAt),
             ])}
-            filename={`bamboo-hemp-customers-${segment.toLowerCase()}-${new Date().toISOString().slice(0, 10)}.csv`}
+            filename={`tervana-customers-${segment.toLowerCase()}-${new Date().toISOString().slice(0, 10)}.csv`}
             label="⬇ Export Customers CSV"
           />
         </div>

@@ -1,8 +1,8 @@
 import PolicyLayout from "@/components/PolicyLayout";
 
 export const metadata = {
-  title: "Return & Exchange Policy – Bamboo & Hemp Everyday Essentials",
-  description: "Review our 15-day return and exchange guidelines for sustainable outerwear and innerwear hygiene conditions. [Placeholder]",
+  title: "Return & Exchange Policy – Tervana",
+  description: "Review Tervana's 15-day return and exchange guidelines for sustainable outerwear and innerwear hygiene conditions.",
 };
 
 export default function ReturnPolicyPage() {

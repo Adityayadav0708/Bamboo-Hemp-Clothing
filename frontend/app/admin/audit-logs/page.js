@@ -92,7 +92,7 @@ export default function AdminAuditLogsPage() {
             log.resourceId,
             log.summary,
           ])}
-          filename={`bamboo-hemp-audit-logs-${new Date().toISOString().slice(0, 10)}.csv`}
+          filename={`tervana-audit-logs-${new Date().toISOString().slice(0, 10)}.csv`}
           label="⬇ Export Audit CSV"
         />
       </div>

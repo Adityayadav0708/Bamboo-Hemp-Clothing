@@ -1,6 +1,6 @@
 /**
  * seed.js
- * Database Seeder for Bamboo & Hemp Everyday Essentials Platform
+ * Database Seeder for Tervana Platform
  * Seeds all 4 categories, 18 authentic products, variants, and initial users.
  */
 require('dotenv').config();
@@ -63,7 +63,7 @@ const CATEGORIES = [
 ];
 
 async function seed() {
-  console.log('🌱 Starting Bamboo & Hemp Database Seeding...');
+  console.log('🌱 Starting Tervana Database Seeding...');
 
   // Load products from frontend data file dynamically
   const frontendDataPath = path.resolve(__dirname, '../frontend/data/products.js');
@@ -307,7 +307,7 @@ async function seed() {
         type: 'percent',
         value: 10,
         minCartValue: 999,
-        description: '10% off on Bamboo & Hemp essentials',
+        description: '10% off on Tervana essentials',
         isActive: true
       },
       {

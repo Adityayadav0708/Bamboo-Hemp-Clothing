@@ -2,9 +2,9 @@ import ShopPageClient from "@/components/ShopPageClient";
 import { getAllCategories, getAllProducts, searchProductsAPI } from "@/services/api/productService";
 
 export const metadata = {
-  title: "Shop All – Bamboo & Hemp Sustainable Clothing",
+  title: "Shop All – Tervana",
   description:
-    "Browse our full range of bamboo and hemp everyday clothing — T-shirts and innerwear for men and women. [Placeholder]",
+    "Browse Tervana's full range of bamboo and hemp everyday clothing — T-shirts and innerwear for men and women.",
 };
 
 export default async function ShopPage({ searchParams }) {

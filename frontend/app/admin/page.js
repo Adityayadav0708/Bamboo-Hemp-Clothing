@@ -164,7 +164,7 @@ export default function AdminOverviewPage() {
           <CsvExportButton
             headers={["Period", "Revenue (INR)", "Orders"]}
             rows={revenueSeries.map((r) => [r.period, r.revenue, r.orders])}
-            filename={`bamboo-hemp-sales-${range}-${granularity}.csv`}
+            filename={`tervana-sales-${range}-${granularity}.csv`}
             label="⬇ Sales Report CSV"
           />
           <TaxReportButton

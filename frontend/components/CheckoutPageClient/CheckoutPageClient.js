@@ -244,7 +244,7 @@ export default function CheckoutPageClient() {
         key: rzpOrder.keyId,
         amount: rzpOrder.amountPaise,
         currency: rzpOrder.currency || "INR",
-        name: "Bamboo & Hemp",
+        name: "Tervana",
         description: `Order #${rzpOrder.orderNumber}`,
         order_id: rzpOrder.razorpayOrderId,
         prefill: {

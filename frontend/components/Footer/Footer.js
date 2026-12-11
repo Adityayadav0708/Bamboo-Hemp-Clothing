@@ -63,8 +63,8 @@ export default function Footer() {
           {/* Brand Column */}
           <div className={styles.brandCol}>
             <Link href="/" className={styles.logo}>
-              <span className={styles.logoBadge}>BH</span>
-              <span className={styles.logoText}>BAMBOO &amp; HEMP</span>
+              <span className={styles.logoBadge}>T</span>
+              <span className={styles.logoText}>TERVANA</span>
             </Link>
             <p className={styles.tagline}>
               Conscious everyday essentials crafted from closed-loop bamboo and rain-fed Himalayan hemp. Built for lasting comfort in Indian weather.
@@ -106,7 +106,7 @@ export default function Footer() {
       <div className={styles.bottom}>
         <div className={styles.bottomInner}>
           <p className={styles.copyright}>
-            &copy; {currentYear} BAMBOO &amp; HEMP India. All rights reserved. Prices in INR (₹).
+            &copy; {currentYear} Tervana India. All rights reserved. Prices in INR (₹).
           </p>
           <p className={styles.made}>
             Designed for conscious living · T-Shirts &amp; Everyday Innerwear

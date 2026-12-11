@@ -1,8 +1,8 @@
 import PolicyLayout from "@/components/PolicyLayout";
 
 export const metadata = {
-  title: "Privacy Policy – Bamboo & Hemp Everyday Essentials",
-  description: "Learn how we handle your personal data, transaction details, and cookie consent in accordance with Indian IT laws. [Placeholder]",
+  title: "Privacy Policy – Tervana",
+  description: "Learn how Tervana handles your personal data, transaction details, and cookie consent in accordance with Indian IT laws.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -38,7 +38,7 @@ export default function PrivacyPolicyPage() {
 
       <h2>5. Your Rights &amp; Data Deletion</h2>
       <p>
-        You have the right to request a copy of your stored personal details or request deletion of your account by emailing privacy@bamboo-hemp-placeholder.com.
+        You have the right to request a copy of your stored personal details or request deletion of your account by emailing privacy@tervana.cv.
       </p>
     </PolicyLayout>
   );

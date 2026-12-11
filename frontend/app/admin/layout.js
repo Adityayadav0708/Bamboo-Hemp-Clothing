@@ -122,8 +122,8 @@ export default function AdminLayout({ children }) {
               {mobileMenuOpen ? "✕" : "☰"}
             </button>
             <Link href="/admin" className={styles.brandLogo}>
-              <span className={styles.logoBadge}>BH</span>
-              <span className={styles.brandTitle}>Admin Console</span>
+              <span className={styles.logoBadge}>T</span>
+              <span className={styles.brandTitle}>Tervana Admin</span>
             </Link>
             <span className={styles.roleTag}>{roleLabel}</span>
           </div>

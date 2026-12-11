@@ -4,9 +4,9 @@ import Breadcrumb from "@/components/Breadcrumb";
 import Button from "@/components/Button";
 
 export const metadata = {
-  title: "About Us – Bamboo & Hemp Everyday Essentials",
+  title: "About Us – Tervana",
   description:
-    "Learn about our mission to bring sustainable, biodegradable bamboo and hemp clothing to modern Indian wardrobes.",
+    "Learn about Tervana's mission to bring sustainable, biodegradable bamboo and hemp clothing to modern Indian wardrobes.",
 };
 
 export default function AboutPage() {

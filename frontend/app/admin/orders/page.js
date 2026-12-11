@@ -196,7 +196,7 @@ export default function AdminOrdersPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `bamboo-hemp-orders-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `tervana-orders-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -216,7 +216,7 @@ export default function AdminOrdersPage() {
       <html><head><title>Invoice #${orderDetail.orderNumber}</title>
       <style>body{font-family:Arial,sans-serif;padding:32px;color:#1A201A}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border:1px solid #ddd;padding:8px;text-align:left}th{background:#f0f5f0}</style>
       </head><body>
-      <h2>Bamboo &amp; Hemp Everyday Essentials — Order Invoice</h2>
+      <h2>Tervana — Order Invoice</h2>
       <p><strong>Order #:</strong> ${orderDetail.orderNumber} &nbsp; | &nbsp; <strong>Date:</strong> ${fmtDate(orderDetail.createdAt)}</p>
       <p><strong>Customer:</strong> ${orderDetail.shippingAddress?.recipientName || orderDetail.customerName || "Guest"} (${orderDetail.guestEmail || ""})</p>
       <p><strong>Ship To:</strong> ${orderDetail.shippingAddress?.addressLine1 || ""}, ${orderDetail.shippingAddress?.city || ""}, ${orderDetail.shippingAddress?.state || ""} - ${orderDetail.shippingAddress?.postalCode || ""}</p>

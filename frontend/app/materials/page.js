@@ -3,9 +3,9 @@ import Link from "next/link";
 import styles from "./materials.module.css";
 
 export const metadata = {
-  title: "Fabric Guide: Organic Bamboo & Heritage Hemp | Bamboo & Hemp India",
+  title: "Fabric Guide: Organic Bamboo & Heritage Hemp | Tervana",
   description:
-    "Discover why organic bamboo viscose and Himalayan hemp are the world's most comfortable, breathable, and sustainable fabrics for T-shirts and innerwear.",
+    "Discover why organic bamboo viscose and Himalayan hemp used by Tervana are the most comfortable, breathable, and sustainable fabrics for T-shirts and innerwear.",
 };
 
 export default function MaterialsPage() {
