@@ -1,9 +1,10 @@
 .bar {
-  background-color: #234232;
-  color: #FAF8F3;
+  background-color: #F4F2EC;
+  color: #16201A;
+  border-bottom: 1px solid #DDD9CF;
   text-align: center;
-  padding: 8px var(--space-4);
-  min-height: 36px;
+  padding: 6px var(--space-4);
+  min-height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -15,15 +16,15 @@
 .text {
   font-family: var(--font-body);
   font-size: 12px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.015em;
-  color: #FAF8F3;
+  color: #1F3D2B;
   margin: 0;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
 .text a {
-  color: #FFFFFF;
+  color: #132A1D;
   text-decoration: underline;
   text-underline-offset: 2px;
 }

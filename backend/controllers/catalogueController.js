@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const { Product, Category, Variant } = require('../models');
 const store = require('../services/storeService');
+const { matchesProductFacets } = require('../services/productFacets');
 
 function toSlug(val = '') {
   return val.toString().trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
@@ -94,6 +95,8 @@ const getProducts = async (req, res, next) => {
     const {
       category,
       fabric,
+      gender,
+      collection,
       size,
       color,
       minPrice,
@@ -141,6 +144,10 @@ const getProducts = async (req, res, next) => {
 
       if (rawProducts.length > 0 || await Product.countDocuments({ status: 'active' }) > 0) {
         let formatted = await attachVariants(rawProducts);
+
+        if (gender || collection) {
+          formatted = formatted.filter((p) => matchesProductFacets(p, { gender, collection }));
+        }
 
         if (size) {
           const targetSize = size.trim().toLowerCase();
@@ -202,6 +209,8 @@ const getProducts = async (req, res, next) => {
     const result = store.getProducts({
       categorySlug: category,
       fabricType: fabric,
+      gender,
+      collection,
       size,
       color,
       minPrice,

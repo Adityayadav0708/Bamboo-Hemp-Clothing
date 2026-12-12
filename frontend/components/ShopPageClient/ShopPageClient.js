@@ -16,11 +16,15 @@ export default function ShopPageClient({
   initialTotal = null,
   initialSearch = "",
   initialCategory = "",
+  initialGender = "",
+  initialCollection = "",
 }) {
   const router = useRouter();
 
   const [filters, setFilters] = useState({
     category: initialCategory,
+    gender: initialGender,
+    collection: initialCollection,
     size: "",
     color: "",
     minPrice: 0,
@@ -33,6 +37,8 @@ export default function ShopPageClient({
   const [categories, setCategories] = useState(initialCategories);
   const initialKey = JSON.stringify({
     category: initialCategory,
+    gender: initialGender,
+    collection: initialCollection,
     size: "",
     color: "",
     minPrice: 0,
@@ -49,6 +55,8 @@ export default function ShopPageClient({
 
   const currentKey = JSON.stringify({
     category: filters.category,
+    gender: filters.gender,
+    collection: filters.collection,
     size: filters.size,
     color: filters.color,
     minPrice: filters.minPrice,
@@ -76,6 +84,8 @@ export default function ShopPageClient({
     let cancelled = false;
     const apiFilters = {
       ...(filters.category ? { category: filters.category } : {}),
+      ...(filters.gender ? { gender: filters.gender } : {}),
+      ...(filters.collection ? { collection: filters.collection } : {}),
       ...(filters.size ? { size: filters.size } : {}),
       ...(filters.color ? { color: filters.color } : {}),
       ...(filters.minPrice > 0 ? { minPrice: filters.minPrice } : {}),
@@ -122,10 +132,18 @@ export default function ShopPageClient({
   }, [initialProducts, catalogueState.products]);
 
   function resetFilters() {
-    setFilters({ category: initialCategory, size: "", color: "", minPrice: 0, maxPrice: 10000 });
+    setFilters({
+      category: initialCategory,
+      gender: "",
+      collection: "",
+      size: "",
+      color: "",
+      minPrice: 0,
+      maxPrice: 10000,
+    });
     setSort("default");
     setSearch("");
-    if (initialSearch) {
+    if (initialSearch || initialGender || initialCollection) {
       router.push(initialCategory ? `/category/${initialCategory}` : "/shop");
     }
   }
@@ -142,19 +160,31 @@ export default function ShopPageClient({
   const isLoading = catalogueState.loadedKey !== currentKey;
   const products = catalogueState.products;
 
+  const pageTitle = initialCategory
+    ? categories.find((c) => c.slug === initialCategory)?.name || "Collection"
+    : filters.gender === "men"
+    ? "Men's Bamboo & Hemp Essentials"
+    : filters.gender === "women"
+    ? "Women's Bamboo & Hemp Essentials"
+    : filters.gender === "undergarments"
+    ? "Bamboo & Hemp Undergarments"
+    : filters.collection === "bestsellers"
+    ? "Bestsellers"
+    : filters.collection === "new-launch"
+    ? "New Launches"
+    : filters.collection === "combo-pack"
+    ? "Combo Packs & Multi-Packs"
+    : "Shop All";
+
   return (
     <div className={styles.page}>
       <div className={styles.container}>
-        {!initialCategory && <Breadcrumb items={[{ label: "Shop All" }]} />}
+        {!initialCategory && <Breadcrumb items={[{ label: pageTitle }]} />}
 
         {/* Page header */}
         <div className={styles.pageHeader}>
           <div>
-            <h1 className={styles.heading}>
-              {initialCategory
-                ? categories.find((c) => c.slug === initialCategory)?.name || "Collection"
-                : "Shop All"}
-            </h1>
+            <h1 className={styles.heading}>{pageTitle}</h1>
             <p className={styles.count}>
               Showing {products.length} {products.length === 1 ? "product" : "products"}
               {search && <> for &ldquo;<strong>{search}</strong>&rdquo;</>}
@@ -166,6 +196,40 @@ export default function ShopPageClient({
             </button>
             <SortDropdown value={sort} onChange={setSort} />
           </div>
+        </div>
+
+        {/* Ecentric-style quick department & collection pills */}
+        <div className={styles.quickTabsBar} role="group" aria-label="Quick collections">
+          {[
+            { label: "All Essentials", gender: "", collection: "" },
+            { label: "Men", gender: "men", collection: "" },
+            { label: "Women", gender: "women", collection: "" },
+            { label: "Undergarments", gender: "undergarments", collection: "" },
+            { label: "Bestsellers", gender: "", collection: "bestsellers" },
+            { label: "New Launch", gender: "", collection: "new-launch" },
+            { label: "Combo Packs", gender: "", collection: "combo-pack" },
+          ].map((pill) => {
+            const active =
+              (pill.gender === "" && pill.collection === "" && !filters.gender && !filters.collection) ||
+              (pill.gender !== "" && filters.gender === pill.gender) ||
+              (pill.collection !== "" && filters.collection === pill.collection);
+            return (
+              <button
+                key={pill.label}
+                type="button"
+                className={`${styles.quickTabPill} ${active ? styles.quickTabPillActive : ""}`}
+                onClick={() =>
+                  setFilters((prev) => ({
+                    ...prev,
+                    gender: pill.gender,
+                    collection: pill.collection,
+                  }))
+                }
+              >
+                {pill.label}
+              </button>
+            );
+          })}
         </div>
 
         <div className={styles.layout}>

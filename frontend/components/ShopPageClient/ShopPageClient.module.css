@@ -34,6 +34,50 @@
   gap: var(--space-3);
 }
 
+.quickTabsBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+  margin-bottom: var(--space-6);
+}
+
+.quickTabsBar::-webkit-scrollbar {
+  display: none;
+}
+
+.quickTabPill {
+  flex: 0 0 auto;
+  height: 36px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-dark);
+  background: var(--color-white);
+  color: var(--color-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.quickTabPill:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.quickTabPillActive {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.quickTabPillActive:hover {
+  color: var(--color-white);
+}
+
 .filterToggle {
   display: none;
   align-items: center;

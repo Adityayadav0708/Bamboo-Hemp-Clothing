@@ -20,8 +20,12 @@ export default function ProductDetailsClient({ product, relatedProducts = [] }) 
 
   const [selectedSizeState, setSelectedSize] = useState(product.sizes?.[0] || "");
   const [selectedColorState, setSelectedColor] = useState(product.colors?.[0]?.slug || "");
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
+  const [copiedCode, setCopiedCode] = useState(false);
+  const [pincode, setPincode] = useState("");
+  const [pincodeResult, setPincodeResult] = useState(null);
   const [activeTab, setActiveTab] = useState("description");
   const [openFaq, setOpenFaq] = useState(0);
   const [showStickyBar, setShowStickyBar] = useState(false);
@@ -43,6 +47,37 @@ export default function ProductDetailsClient({ product, relatedProducts = [] }) 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  function handleColorChange(colorSlug) {
+    setSelectedColor(colorSlug);
+    if (product.colorImageMap && product.colorImageMap[colorSlug] !== undefined) {
+      setActiveImageIndex(product.colorImageMap[colorSlug]);
+    }
+  }
+
+  function handleCopyCoupon() {
+    const code = product.price * quantity >= 1999 ? "HEMP20" : "WELCOME10";
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(code).catch(() => {});
+    }
+    setCopiedCode(true);
+    setTimeout(() => setCopiedCode(false), 1800);
+  }
+
+  function handleCheckPincode(e) {
+    e.preventDefault();
+    const cleaned = pincode.replace(/\D/g, "").slice(0, 6);
+    if (!/^[1-9]\d{5}$/.test(cleaned)) {
+      setPincodeResult({ valid: false, message: "Enter a valid 6-digit Indian pincode." });
+      return;
+    }
+    const metroPrefix = ["1", "4", "5", "6"].includes(cleaned[0]);
+    setPincodeResult({
+      valid: true,
+      code: cleaned,
+      eta: metroPrefix ? "2–4 business days" : "3–5 business days",
+    });
+  }
 
   function handleAddToCart() {
     const sizeToUse = selectedSize || product.sizes?.[0] || "M";
@@ -83,6 +118,8 @@ export default function ProductDetailsClient({ product, relatedProducts = [] }) 
             <ProductImageGallery
               images={product.images || []}
               productName={product.name}
+              activeIndex={activeImageIndex}
+              onSelectIndex={setActiveImageIndex}
             />
           </div>
 
@@ -125,6 +162,34 @@ export default function ProductDetailsClient({ product, relatedProducts = [] }) 
               <span className={styles.taxNotice}>Inclusive of all taxes · Free shipping &gt; ₹999</span>
             </div>
 
+            {/* Ecentric-style Dashed Coupon Offer Box */}
+            <div className={styles.couponCard}>
+              <div className={styles.couponMeta}>
+                <span className={styles.couponHeadline}>
+                  Get it for ₹
+                  {Math.round(
+                    product.price * (product.price * quantity >= 1999 ? 0.8 : 0.9)
+                  ).toLocaleString("en-IN")}{" "}
+                  with code{" "}
+                  <strong>{product.price * quantity >= 1999 ? "HEMP20" : "WELCOME10"}</strong>
+                </span>
+                <span className={styles.couponSub}>
+                  {product.price * quantity >= 1999
+                    ? "20% off orders ₹1,999+ at checkout"
+                    : "10% off orders ₹999+ at checkout"}
+                </span>
+              </div>
+              <button
+                type="button"
+                className={styles.couponApplyBtn}
+                onClick={handleCopyCoupon}
+              >
+                {copiedCode
+                  ? "✓ Copied"
+                  : `Copy ${product.price * quantity >= 1999 ? "HEMP20" : "WELCOME10"}`}
+              </button>
+            </div>
+
             <p className={styles.shortDesc}>{product.description}</p>
 
             <hr className={styles.divider} />
@@ -139,7 +204,7 @@ export default function ProductDetailsClient({ product, relatedProducts = [] }) 
                 <ColorSelector
                   colors={product.colors}
                   selected={selectedColor}
-                  onChange={setSelectedColor}
+                  onChange={handleColorChange}
                 />
               </div>
             )}
@@ -178,9 +243,9 @@ export default function ProductDetailsClient({ product, relatedProducts = [] }) 
                 />
               </div>
 
-              <div className={styles.ctaButtonsStack}>
+              <div className={styles.ctaButtonsRow}>
                 <Button
-                  variant="primary"
+                  variant="outline"
                   size="lg"
                   fullWidth
                   onClick={handleAddToCart}
@@ -191,20 +256,68 @@ export default function ProductDetailsClient({ product, relatedProducts = [] }) 
                     ? "Out of Stock"
                     : added
                     ? "✓ Added to Cart!"
-                    : `Add to Cart — ₹${(product.price * quantity).toLocaleString("en-IN")}`}
+                    : `Add to Cart`}
                 </Button>
 
                 {product.inStock && (
                   <Button
-                    variant="outline"
+                    variant="primary"
                     size="lg"
                     fullWidth
                     onClick={handleBuyNow}
                   >
-                    Buy Now
+                    Buy Now — ₹{(product.price * quantity).toLocaleString("en-IN")}
                   </Button>
                 )}
               </div>
+            </div>
+
+            {/* Ecentric-style Pincode Delivery Checker */}
+            <div className={styles.pincodeCard}>
+              <form onSubmit={handleCheckPincode} className={styles.pincodeForm}>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={6}
+                  value={pincode}
+                  onChange={(e) => {
+                    setPincode(e.target.value.replace(/\D/g, "").slice(0, 6));
+                    if (pincodeResult) setPincodeResult(null);
+                  }}
+                  placeholder="Enter delivery pincode"
+                  aria-label="Enter 6-digit delivery pincode"
+                  className={styles.pincodeInput}
+                />
+                <button type="submit" className={styles.pincodeCheckBtn}>
+                  Check
+                </button>
+              </form>
+
+              {pincodeResult && !pincodeResult.valid && (
+                <p className={styles.pincodeError}>{pincodeResult.message}</p>
+              )}
+
+              {pincodeResult?.valid && (
+                <div className={styles.pincodeTimeline}>
+                  <div className={styles.timelineStep}>
+                    <span className={styles.timelineDot} />
+                    <strong>Ordered</strong>
+                    <span>Today</span>
+                  </div>
+                  <div className={styles.timelineLine} aria-hidden="true" />
+                  <div className={styles.timelineStep}>
+                    <span className={styles.timelineDot} />
+                    <strong>Shipped</strong>
+                    <span>Within 24 hrs</span>
+                  </div>
+                  <div className={styles.timelineLine} aria-hidden="true" />
+                  <div className={styles.timelineStep}>
+                    <span className={styles.timelineDot} />
+                    <strong>Delivered ({pincodeResult.code})</strong>
+                    <span>{pincodeResult.eta}</span>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Reassurance Features */}
@@ -593,6 +706,15 @@ export default function ProductDetailsClient({ product, relatedProducts = [] }) 
             >
               {!product.inStock ? "Out of Stock" : added ? "✓ Added!" : "Add to Cart"}
             </button>
+            {product.inStock && (
+              <button
+                type="button"
+                className={styles.stickyBuyBtn}
+                onClick={handleBuyNow}
+              >
+                Buy Now
+              </button>
+            )}
           </div>
         </div>
       </aside>

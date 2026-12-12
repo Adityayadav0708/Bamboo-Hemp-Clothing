@@ -9,17 +9,29 @@ export const metadata = {
 
 export default async function ShopPage({ searchParams }) {
   const sp = await searchParams;
-  const search = sp?.search || "";
+  const search = sp?.search || sp?.q || "";
+  const category = sp?.category || "";
+  const gender = sp?.gender || "";
+  const collection = sp?.collection || "";
+
+  const apiFilters = {
+    ...(category ? { category } : {}),
+    ...(gender ? { gender } : {}),
+    ...(collection ? { collection } : {}),
+  };
 
   const [categories, productResult] = await Promise.all([
     getAllCategories(),
-    search ? searchProductsAPI(search) : getAllProducts(),
+    search ? searchProductsAPI(search, apiFilters) : getAllProducts(apiFilters),
   ]);
 
   return (
     <ShopPageClient
-      key={search}
+      key={`${search}-${category}-${gender}-${collection}`}
       initialSearch={search}
+      initialCategory={category}
+      initialGender={gender}
+      initialCollection={collection}
       initialCategories={categories}
       initialProducts={productResult.products || []}
       initialTotal={productResult.total ?? 0}

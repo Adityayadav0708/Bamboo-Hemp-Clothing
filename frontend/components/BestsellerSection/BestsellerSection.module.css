@@ -1,8 +1,8 @@
-/* ── BestsellerSection — Clean Editorial Product Grid ── */
+/* ── BestsellerSection — Ecentric "Shop our favourites" Tabbed Grid ── */
 
 .section {
-  padding: 2.5rem 0 4.5rem;
-  background-color: #FAF8F3;
+  padding: 2.5rem 0 4rem;
+  background-color: #F4F2EC;
   width: 100%;
 }
 
@@ -17,158 +17,321 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  margin-bottom: 1.75rem;
-  gap: 2rem;
+  margin-bottom: 1.25rem;
+  gap: 1.5rem;
+  flex-wrap: wrap;
 }
 
 .heading {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
-  font-weight: 500;
-  color: #1B211D;
+  font-size: clamp(1.65rem, 2.6vw, 2.2rem);
+  font-weight: 600;
+  color: #16201A;
   margin: 0;
-  line-height: 1.2;
+  line-height: 1.18;
 }
 
 .description {
   font-family: var(--font-body);
   font-size: 0.875rem;
-  line-height: 1.55;
-  color: #6C706A;
-  max-width: 340px;
-  margin: 0;
-  text-align: right;
+  line-height: 1.5;
+  color: #45524A;
+  margin: 0.35rem 0 0;
 }
 
-/* ── 4 Column Product Grid ── */
+.viewAllLink {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #1F3D2B;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.viewAllLink:hover {
+  text-decoration: underline;
+}
+
+/* Interactive Pills Row */
+.tabsRow {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabsRow::-webkit-scrollbar {
+  display: none;
+}
+
+.tabPill {
+  flex: 0 0 auto;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid #C9CFC6;
+  background: #FFFFFF;
+  color: #16201A;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.tabPill:hover {
+  border-color: #1F3D2B;
+  color: #1F3D2B;
+}
+
+.tabPillActive {
+  background: #1F3D2B;
+  border-color: #1F3D2B;
+  color: #FFFFFF;
+}
+
+.tabPillActive:hover {
+  color: #FFFFFF;
+}
+
+/* 4-Column Product Grid */
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  text-decoration: none;
-  background: transparent;
-  transition: transform 220ms ease;
+  background: #FFFFFF;
+  border: 1px solid #DDD9CF;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
 .card:hover {
   transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(22, 32, 26, 0.08);
 }
 
 .imgWrap {
   position: relative;
+  display: block;
   width: 100%;
-  aspect-ratio: 1 / 1.08;
-  border-radius: 8px;
-  overflow: hidden;
+  aspect-ratio: 4 / 4.6;
   background-color: #E6E0D3;
-  border: 1px solid #E4DFD4;
+  overflow: hidden;
 }
 
 .img {
   object-fit: cover;
-  transition: transform 450ms ease;
+  object-position: top center;
+  transition: transform 350ms ease;
 }
 
 .card:hover .img {
   transform: scale(1.03);
 }
 
-.imgWrap::after {
-  content: "Quick View";
+.discountBadge {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: rgba(35, 66, 50, 0.92);
-  color: #FAF8F3;
-  font-family: var(--font-body);
-  font-size: 0.8125rem;
-  font-weight: 500;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  background: #B4532A;
+  color: #FFFFFF;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
   letter-spacing: 0.02em;
-  text-align: center;
-  padding: 0.65rem;
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 200ms ease, transform 200ms ease;
 }
 
-.card:hover .imgWrap::after {
-  opacity: 1;
-  transform: translateY(0);
+.angleHint {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 2;
+  background: rgba(22, 32, 26, 0.72);
+  color: #FFFFFF;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
 }
 
 .info {
-  padding-top: 0.8rem;
+  padding: 0.9rem;
   display: flex;
   flex-direction: column;
-  gap: 0.28rem;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.ratingLine {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #45524A;
+}
+
+.stars {
+  color: #C17A12;
+  font-size: 0.85rem;
+}
+
+.nameLink {
+  text-decoration: none;
+  color: inherit;
 }
 
 .name {
   font-family: var(--font-body);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: #1B211D;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #16201A;
   margin: 0;
   line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.nameLink:hover .name {
+  color: #1F3D2B;
+  text-decoration: underline;
 }
 
 .material {
-  font-family: var(--font-body);
   font-size: 0.75rem;
-  color: #6C706A;
+  color: #6B746E;
   margin: 0;
-  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.priceSwatchRow {
+.priceRow {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-top: 0.25rem;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 2px;
 }
 
 .price {
-  font-family: var(--font-body);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: #1B211D;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #16201A;
 }
 
-.colorDots {
+.mrp {
+  font-size: 0.8125rem;
+  color: #6B746E;
+  text-decoration: line-through;
+}
+
+.offText {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1F3D2B;
+}
+
+/* Interactive Swatches */
+.swatchRow {
   display: flex;
   align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.colorBtn {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid #C9CFC6;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.colorBtn:hover {
+  transform: scale(1.1);
+}
+
+.colorBtnActive {
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3.5px #1F3D2B;
+}
+
+/* Quick-tap Size Row */
+.quickSizeGroup {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 4px;
 }
 
-.dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  display: block;
-  border: 1px solid rgba(27, 33, 29, 0.16);
-  flex-shrink: 0;
+.sizeBtn {
+  height: 30px;
+  border: 1px solid #C9CFC6;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: #16201A;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
-/* Responsive */
+.sizeBtn:hover {
+  border-color: #1F3D2B;
+  background: #E7EFE9;
+  color: #1F3D2B;
+}
+
+.sizeBtnAdded {
+  background: #1F3D2B;
+  border-color: #1F3D2B;
+  color: #FFFFFF;
+}
+
 @media (max-width: 1024px) {
-  .grid { grid-template-columns: repeat(2, 1fr); gap: 1.15rem; }
-  .section { padding: 2rem 0 3.5rem; }
-  .header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
-  .description { text-align: left; max-width: 100%; }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
 }
 
 @media (max-width: 640px) {
-  .section   { padding: 1.75rem 0 2.75rem; }
-  .grid      { grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
-  .name      { font-size: 0.84rem; }
-  .material  { font-size: 0.7rem; }
-  .price     { font-size: 0.875rem; }
-  .imgWrap::after { display: none; }
+  .section {
+    padding: 2rem 0 3rem;
+  }
+
+  .grid {
+    gap: 0.65rem;
+  }
+
+  .info {
+    padding: 0.7rem;
+  }
+
+  .name {
+    font-size: 0.8125rem;
+  }
+
+  .quickSizeGroup {
+    gap: 3px;
+  }
+
+  .sizeBtn {
+    height: 27px;
+    font-size: 0.66rem;
+  }
 }

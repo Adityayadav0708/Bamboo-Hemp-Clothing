@@ -55,6 +55,42 @@ export default function FilterSidebar({
         )}
       </div>
 
+      {/* Department / Gender */}
+      <FilterGroup title="Shop For">
+        {[
+          { label: "Men", slug: "men" },
+          { label: "Women", slug: "women" },
+          { label: "Undergarments", slug: "undergarments" },
+        ].map((g) => (
+          <button
+            key={g.slug}
+            className={`${styles.chip} ${filters.gender === g.slug ? styles.chipActive : ""}`}
+            onClick={() => set("gender", g.slug)}
+            aria-pressed={filters.gender === g.slug}
+          >
+            {g.label}
+          </button>
+        ))}
+      </FilterGroup>
+
+      {/* Collection */}
+      <FilterGroup title="Collection">
+        {[
+          { label: "Bestsellers", slug: "bestsellers" },
+          { label: "New Launch", slug: "new-launch" },
+          { label: "Combo Packs", slug: "combo-pack" },
+        ].map((col) => (
+          <button
+            key={col.slug}
+            className={`${styles.chip} ${filters.collection === col.slug ? styles.chipActive : ""}`}
+            onClick={() => set("collection", col.slug)}
+            aria-pressed={filters.collection === col.slug}
+          >
+            {col.label}
+          </button>
+        ))}
+      </FilterGroup>
+
       {/* Category */}
       <FilterGroup title="Category">
         {categories.map((cat) => (

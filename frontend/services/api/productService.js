@@ -19,6 +19,238 @@ import { MOCK_CATEGORIES, getCategoryBySlug as getMockCategoryBySlug } from "@/d
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 const SIZE_ORDER = ["XS", "S", "M", "L", "XL", "2XL", "XXL"];
 
+const PRODUCT_STORE_META = {
+  "bamboo-round-neck-tshirt-men": {
+    gender: "men",
+    isCombo: false,
+    extraImages: [
+      "/images/products/heelium-men-tee-black.png",
+      "/images/products/heelium-men-tee-grey.png",
+      "/images/products/heelium-men-tee-blue.png",
+      "/images/products/heelium-men-tee-white.png",
+      "/images/products/features/neckline_detail.png",
+      "/images/products/features/fabric_blend_macro.jpg",
+    ],
+    colorImageMap: {
+      "pitch-black": 0,
+      "charcoal-grey": 1,
+      "navy-blue": 2,
+      "cloud-white": 3,
+    },
+  },
+  "bamboo-polo-tshirt-men": {
+    gender: "men",
+    isCombo: false,
+    extraImages: [
+      "/images/products/heelium-men-polo-black.png",
+      "/images/products/heelium-men-polo-teal.webp",
+      "/images/products/features/fabric_blend_macro.jpg",
+      "/images/products/features/stretch_detail.jpg",
+    ],
+    colorImageMap: {
+      "obsidian-black": 0,
+      "forest-teal": 1,
+    },
+  },
+  "bamboo-round-neck-tshirt-women": {
+    gender: "women",
+    isCombo: false,
+    extraImages: [
+      "/images/products/heelium-women-tee-white.png",
+      "/images/products/heelium-women-tee-blue.png",
+      "/images/products/features/neckline_detail.png",
+      "/images/products/features/fabric_blend_macro.jpg",
+    ],
+    colorImageMap: {
+      "pristine-white": 0,
+      "deep-navy": 1,
+    },
+  },
+  "bamboo-racerback-tank-top-women": {
+    gender: "women",
+    isCombo: false,
+    extraImages: [
+      "/images/products/heelium-women-tank-blue.png",
+      "/images/products/features/stretch_detail.jpg",
+      "/images/products/features/fabric_blend_macro.jpg",
+    ],
+  },
+  "heritage-hemp-boxy-tee": {
+    gender: "unisex",
+    isCombo: true,
+    extraImages: [
+      "/images/home/bestseller_2.png",
+      "/images/home/hd/neutral_tee_hd.jpg",
+      "/images/home/hd/green_tee_hd.jpg",
+      "/images/products/features/fabric_blend_macro.jpg",
+    ],
+    colorImageMap: {
+      "natural-sand": 0,
+      "forest-moss": 2,
+      "earthy-charcoal": 1,
+    },
+  },
+  "himalayan-hemp-classic-crew": {
+    gender: "unisex",
+    isCombo: false,
+    extraImages: [
+      "/images/home/hd/green_tee_hd.jpg",
+      "/images/home/hd/folded_tees_hd.jpg",
+      "/images/home/hd/linen_texture_hd.jpg",
+      "/images/products/features/neckline_detail.png",
+    ],
+    colorImageMap: {
+      "pine-green": 0,
+      "raw-oatmeal": 1,
+    },
+  },
+  "organic-hemp-crew-tshirt": {
+    gender: "unisex",
+    isCombo: false,
+    extraImages: [
+      "/images/products/hemp-organic-hemp-t-shirts-2.webp",
+      "/images/products/hemp-organic-hemp-t-shirts-3.webp",
+      "/images/products/hemp-organic-hemp-t-shirts-4.webp",
+      "/images/products/features/fabric_blend_macro.jpg",
+    ],
+  },
+  "hemp-graphic-tshirt-retro-aviator": {
+    gender: "unisex",
+    isCombo: false,
+    extraImages: [
+      "/images/products/hemp-100-hemp-t-shirts-2.webp",
+      "/images/products/hemp-100-hemp-t-shirts-3.webp",
+      "/images/products/hemp-100-hemp-t-shirts-4.webp",
+      "/images/products/features/neckline_detail.png",
+    ],
+  },
+  "eco-friendly-oversized-hemp-tshirt-dino": {
+    gender: "unisex",
+    isCombo: false,
+    extraImages: [
+      "/images/products/hemp-eco-friendly-oversized-t-shirts-in-hemp-2.webp",
+      "/images/products/hemp-eco-friendly-oversized-t-shirts-in-hemp-3.webp",
+      "/images/products/hemp-eco-friendly-oversized-t-shirts-in-hemp-4.webp",
+      "/images/products/features/stretch_detail.jpg",
+    ],
+  },
+  "mens-hemp-round-neck-tshirt-be-strong": {
+    gender: "men",
+    isCombo: false,
+    extraImages: [
+      "/images/products/hemp-men-round-neck-t-shirt-2-2.webp",
+      "/images/products/hemp-men-round-neck-t-shirt-2-3.webp",
+      "/images/products/hemp-men-round-neck-t-shirt-2-4.webp",
+      "/images/products/features/neckline_detail.png",
+    ],
+  },
+  "oversized-hemp-japanese-dragon-tshirt": {
+    gender: "unisex",
+    isCombo: false,
+    extraImages: [
+      "/images/products/hemp-oversized-t-shirts-in-organic-cotton-2.webp",
+      "/images/products/hemp-oversized-t-shirts-in-organic-cotton-3.webp",
+      "/images/products/hemp-oversized-t-shirts-in-organic-cotton-4.webp",
+      "/images/products/features/fabric_blend_macro.jpg",
+    ],
+  },
+  "oversized-unisex-hemp-graphic-tee-better-days": {
+    gender: "unisex",
+    isCombo: false,
+    extraImages: [
+      "/images/products/hemp-cute-oversized-unisex-t-shirts-2.webp",
+      "/images/products/hemp-cute-oversized-unisex-t-shirts-3.webp",
+      "/images/products/hemp-cute-oversized-unisex-t-shirts-4.webp",
+      "/images/products/features/stretch_detail.jpg",
+    ],
+  },
+  "organic-hemp-cotton-minimalist-tee": {
+    gender: "unisex",
+    isCombo: false,
+    extraImages: [
+      "/images/products/hemp-organic-hemp-cotton-t-shirt-2.webp",
+      "/images/products/hemp-organic-hemp-cotton-t-shirt-3.webp",
+      "/images/products/hemp-organic-hemp-cotton-t-shirt-4.webp",
+      "/images/products/features/fabric_blend_macro.jpg",
+    ],
+  },
+  "heavyweight-hemp-nature-edition-tee": {
+    gender: "unisex",
+    isCombo: false,
+    extraImages: [
+      "/images/products/hemp-premium-quality-organic-hemp-t-shirts-2.webp",
+      "/images/products/hemp-premium-quality-organic-hemp-t-shirts-3.webp",
+      "/images/products/hemp-premium-quality-organic-hemp-t-shirts-4.webp",
+      "/images/products/features/neckline_detail.png",
+    ],
+  },
+  "bamboo-underwear-trunk-men-pack3": {
+    gender: "men",
+    isCombo: true,
+    extraImages: [
+      "/images/products/heelium-men-trunk-pack3.jpg",
+      "/images/products/heelium-men-trunk-pack2.jpg",
+      "/images/products/heelium-men-trunk-pack4.jpg",
+      "/images/products/heelium-men-trunk-black.jpg",
+    ],
+  },
+  "bamboo-underwear-trunk-men-pack1": {
+    gender: "men",
+    isCombo: false,
+    extraImages: [
+      "/images/products/heelium-men-trunk-black.jpg",
+      "/images/products/heelium-men-trunk-pack2.jpg",
+      "/images/products/heelium-men-trunk-pack3.jpg",
+      "/images/products/features/stretch_detail.jpg",
+    ],
+  },
+  "bamboo-bikini-underwear-women-pack2": {
+    gender: "women",
+    isCombo: true,
+    extraImages: [
+      "/images/products/heelium-women-bikini-pack2.webp",
+      "/images/products/heelium-women-bikini-pack1.webp",
+      "/images/products/features/fabric_blend_macro.jpg",
+      "/images/products/features/stretch_detail.jpg",
+    ],
+  },
+  "bamboo-brief-women-pack3": {
+    gender: "women",
+    isCombo: true,
+    extraImages: [
+      "/images/products/heelium-women-brief-pack3.webp",
+      "/images/products/heelium-women-brief-pack1.webp",
+      "/images/products/heelium-women-brief-pack2.webp",
+      "/images/products/heelium-women-brief-pack4.webp",
+    ],
+  },
+};
+
+function inferGender(raw, category) {
+  const meta = raw?.slug ? PRODUCT_STORE_META[raw.slug] : null;
+  if (raw?.gender) return String(raw.gender).toLowerCase();
+  if (meta?.gender) return meta.gender;
+  const cat = String(category || "").toLowerCase();
+  const name = String(raw?.name || "").toLowerCase();
+  if (cat.includes("womens-") || /\bwomen'?s?\b|bikini|racerback/.test(name)) return "women";
+  if (cat.includes("mens-") || /\bfor men\b|\bmen'?s\b|trunk/.test(name)) return "men";
+  return "unisex";
+}
+
+function inferCombo(raw) {
+  const meta = raw?.slug ? PRODUCT_STORE_META[raw.slug] : null;
+  if (raw?.isCombo === true) return true;
+  if (meta?.isCombo) return true;
+  const text = `${raw?.name || ""} ${(raw?.badges || []).join(" ")} ${raw?.badge || ""}`.toLowerCase();
+  return /\bpack\s*of\b|multi-?pack|\bcombo\b|\bduo\b|\btrio\b/.test(text);
+}
+
+function isUndergarment(product) {
+  const cat = String(product?.category || "").toLowerCase();
+  const name = String(product?.name || "").toLowerCase();
+  return cat.includes("innerwear") || /trunk|brief|bikini|boxer|underwear|undergarment/.test(name);
+}
+
 function toSlug(val = "") {
   return val
     .toString()
@@ -86,10 +318,19 @@ export function normalizeProduct(raw) {
           .map((img) => img.url)
       : [];
 
-  const images =
+  const baseImages =
     orderedImages.length > 0
       ? orderedImages
       : fallback?.images || ["/images/products/heelium-men-tee-black.png"];
+
+  const storeMeta = raw.slug ? PRODUCT_STORE_META[raw.slug] : null;
+  const mergedSet = new Set(baseImages);
+  if (storeMeta?.extraImages?.length) {
+    for (const extra of storeMeta.extraImages) {
+      mergedSet.add(extra);
+    }
+  }
+  const images = Array.from(mergedSet);
 
   const firstCat = Array.isArray(raw.categoryIds) ? raw.categoryIds[0] : null;
   const category =
@@ -160,6 +401,9 @@ export function normalizeProduct(raw) {
       }
     : fallback?.materialStory;
 
+  const gender = inferGender(raw, category);
+  const isCombo = inferCombo(raw);
+
   return {
     id: (raw._id || raw.id || raw.slug).toString(),
     _id: raw._id ? raw._id.toString() : raw.id,
@@ -167,6 +411,9 @@ export function normalizeProduct(raw) {
     name: raw.name,
     category,
     categoryLabel,
+    gender,
+    isCombo,
+    colorImageMap: storeMeta?.colorImageMap || raw.colorImageMap || null,
     price: Number(price),
     originalPrice: Number(originalPrice),
     currency: raw.currency || "INR",
@@ -222,7 +469,7 @@ function buildQueryParams(filters = {}) {
 }
 
 function filterMockProducts(filters = {}) {
-  let products = [...MOCK_PRODUCTS];
+  let products = [...MOCK_PRODUCTS].map(normalizeProduct);
   if (filters.search) {
     const q = filters.search.toLowerCase().trim();
     products = products.filter(
@@ -232,6 +479,26 @@ function filterMockProducts(filters = {}) {
         (p.description && p.description.toLowerCase().includes(q)) ||
         (p.fabric && p.fabric.toLowerCase().includes(q))
     );
+  }
+  if (filters.gender) {
+    const g = String(filters.gender).toLowerCase().trim();
+    if (g === "men" || g === "male") {
+      products = products.filter((p) => p.gender === "men" || p.gender === "unisex");
+    } else if (g === "women" || g === "female") {
+      products = products.filter((p) => p.gender === "women" || p.gender === "unisex");
+    } else if (g === "undergarments" || g === "innerwear") {
+      products = products.filter(isUndergarment);
+    }
+  }
+  if (filters.collection) {
+    const col = String(filters.collection).toLowerCase().trim();
+    if (col === "bestsellers" || col === "bestseller") {
+      products = products.filter((p) => p.isBestseller);
+    } else if (col === "new-launch" || col === "new") {
+      products = products.filter((p) => p.isNew);
+    } else if (col === "combo-pack" || col === "combo") {
+      products = products.filter((p) => p.isCombo);
+    }
   }
   if (filters.category) products = products.filter((p) => p.category === filters.category);
   if (filters.size) products = products.filter((p) => p.sizes.includes(filters.size));
@@ -248,7 +515,7 @@ function filterMockProducts(filters = {}) {
 
   const limit = filters.limit ? Number(filters.limit) : products.length;
   const sliced = products.slice(0, limit);
-  return { products: sliced.map(normalizeProduct), total: products.length, source: "fallback" };
+  return { products: sliced, total: products.length, source: "fallback" };
 }
 
 /**

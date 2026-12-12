@@ -7,18 +7,18 @@
 /* ── Google Fonts ──────────────────────────────────────────────────────────── */
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap');
 
-/* ── Design Tokens — Bamboo & Hemp Editorial System ──────────────────────────── */
+/* ── Design Tokens — Tervana Editorial System ────────────────────────────────── */
 :root {
-  /* ── Core Palette (Warm Oatmeal Ivory & Matte Forest Green) ── */
-  --color-primary:       #234232;   /* Matte Deep Forest Green — buttons, footer, accents */
-  --color-primary-dark:  #1A3326;   /* Hover states */
-  --color-primary-light: #355E48;
+  /* ── Core Palette (Warm Oatmeal Ivory & Deep Forest Green) ── */
+  --color-primary:       #1F3D2B;   /* Deep Forest Green — navbar, buttons, accents */
+  --color-primary-dark:  #132A1D;   /* Hover states */
+  --color-primary-light: #2E5740;
   --color-secondary:     #8FA888;   /* Muted Sage */
   --color-secondary-light: #B2C4AB;
-  --color-bg-page:       #FAF8F3;   /* Warm oatmeal ivory — main page background */
+  --color-bg-page:       #F4F2EC;   /* Warm oatmeal cream — main page background */
   --color-bg-warm:       #EDE8DC;   /* Warm sandstone beige — alternate bands */
   --color-bg-cream:      #E6E0D3;   /* Oat sand — image frames & table headers */
-  --color-bg-light:      #FAF8F3;   /* Warm ivory — cards & product wrapper */
+  --color-bg-light:      #F4F2EC;   /* Warm cream — cards & product wrapper */
   --color-text:          #1B211D;   /* Deep charcoal forest ink — headings */
   --color-text-body:     #3A3F3B;   /* Soft dark grey-olive — body text */
   --color-text-muted:    #6C706A;   /* Warm slate grey — captions, meta */

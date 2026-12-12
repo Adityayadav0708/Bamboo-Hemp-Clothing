@@ -1,25 +1,34 @@
 .gallery {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-4);
   outline: none;
 }
 
-.mainWrap { width: 100%; }
+.mainWrap {
+  width: 100%;
+}
 
 .mainImg {
   position: relative;
-  aspect-ratio: 4 / 4.4;
-  border-radius: 10px;
+  aspect-ratio: 4 / 4.5;
+  border-radius: 12px;
   overflow: hidden;
   background: var(--color-bg-cream);
-  border: 1px solid var(--color-border);
+  border: 1px solid #DDD9CF;
   touch-action: pan-y;
+  cursor: zoom-in;
+}
+
+.mainImgZoomed {
+  cursor: crosshair;
 }
 
 .img {
   object-fit: cover;
+  object-position: top center;
   z-index: 1;
+  transition: transform 140ms ease-out;
 }
 
 .imgFallback {
@@ -28,9 +37,53 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 5rem;
+  font-size: 4rem;
   background: linear-gradient(135deg, var(--color-bg-warm), var(--color-secondary-light));
   z-index: 0;
+}
+
+.angleBadge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 3;
+  background: rgba(22, 32, 26, 0.78);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.zoomToolbar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  display: flex;
+  gap: 6px;
+}
+
+.zoomBtn {
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid #DDD9CF;
+  background: rgba(255, 255, 255, 0.94);
+  color: #16201A;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.zoomBtn:hover,
+.zoomBtnActive {
+  background: #1F3D2B;
+  color: #FFFFFF;
+  border-color: #1F3D2B;
 }
 
 .navBtn {
@@ -41,9 +94,9 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  background: rgba(255, 255, 255, 0.88);
-  color: var(--color-primary);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.9);
+  color: #1F3D2B;
   font-size: 1.5rem;
   line-height: 1;
   display: flex;
@@ -51,12 +104,10 @@
   justify-content: center;
   cursor: pointer;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
-  transition: background var(--transition-fast), transform var(--transition-fast);
 }
 
 .navBtn:hover {
-  background: #ffffff;
-  transform: translateY(-50%) scale(1.05);
+  background: #FFFFFF;
 }
 
 .navPrev { left: 12px; }
@@ -67,50 +118,292 @@
   right: 12px;
   bottom: 12px;
   z-index: 3;
-  background: rgba(26, 32, 26, 0.72);
-  color: #ffffff;
-  font-size: 0.75rem;
+  background: rgba(22, 32, 26, 0.76);
+  color: #FFFFFF;
+  font-size: 0.72rem;
   font-weight: 600;
-  padding: 0.25rem 0.6rem;
+  padding: 5px 10px;
   border-radius: 999px;
-  letter-spacing: 0.02em;
   pointer-events: none;
 }
 
-.thumbs {
-  display: grid;
+/* Mobile Thumbnails (shown on <= 900px) */
+.mobileThumbs {
+  display: none;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.65rem;
-  width: 100%;
-  max-width: 100%;
+  gap: 0.55rem;
 }
 
 .thumb {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  border-radius: 6px;
+  border-radius: 8px;
   overflow: hidden;
-  border: 1.5px solid var(--color-border);
+  border: 1.5px solid #DDD9CF;
   background: var(--color-bg-cream);
   cursor: pointer;
   padding: 0;
-  transition: border-color var(--transition-fast);
+}
+
+.thumbActive {
+  border-color: #1F3D2B;
+  box-shadow: 0 0 0 2px rgba(31, 61, 43, 0.18);
+}
+
+.thumbImg {
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Desktop All-Angles 2-Column Showcase Grid (Screenshot 2 style) */
+.allViewsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.allViewsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #45524A;
+}
+
+.allViewsTip {
+  font-weight: 500;
+  color: #6B746E;
+}
+
+.desktopGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.gridCard {
+  position: relative;
+  border: 1.5px solid #DDD9CF;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #EDE8DC;
+  padding: 0;
+  cursor: zoom-in;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.gridCard:hover {
+  border-color: #1F3D2B;
+  transform: translateY(-2px);
+}
+
+.gridCardActive {
+  border-color: #1F3D2B;
+  box-shadow: 0 0 0 2px rgba(31, 61, 43, 0.16);
+}
+
+.gridImgWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.6;
+}
+
+.gridImg {
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 280ms ease;
+}
+
+.gridCard:hover .gridImg {
+  transform: scale(1.03);
+}
+
+.gridLabel {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #16201A;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.gridZoomIcon {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.gridCard:hover .gridZoomIcon {
+  opacity: 1;
+}
+
+/* Lightbox Zoom Modal */
+.lightboxBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(16, 26, 20, 0.86);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.lightboxFrame {
+  width: 100%;
+  max-width: 960px;
+  height: min(88vh, 840px);
+  background: #FAF8F3;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #DDD9CF;
+}
+
+.lightboxTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #1F3D2B;
+  color: #FFFFFF;
+}
+
+.lightboxTitle {
+  font-size: 0.85rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lightboxControls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.lightboxZoomStep,
+.lightboxClose {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lightboxZoomStepActive {
+  background: #FFFFFF;
+  color: #1F3D2B;
+  border-color: #FFFFFF;
+}
+
+.lightboxStage {
+  position: relative;
+  flex: 1;
+  background: #EDE8DC;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.lightboxStageZoomed {
+  cursor: zoom-out;
+}
+
+.lightboxImg {
+  object-fit: contain;
+  transition: transform 150ms ease-out;
+}
+
+.lightboxNav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #DDD9CF;
+  background: rgba(255, 255, 255, 0.94);
+  color: #1F3D2B;
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.lightboxPrev { left: 14px; }
+.lightboxNext { right: 14px; }
+
+.lightboxThumbs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0.7rem 1rem;
+  background: #F4F2EC;
+  border-top: 1px solid #DDD9CF;
+  overflow-x: auto;
+}
+
+.lightboxThumb {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.lightboxThumbActive {
+  border-color: #1F3D2B;
+}
+
+@media (max-width: 900px) {
+  .allViewsSection {
+    display: none;
+  }
+
+  .mobileThumbs {
+    display: grid;
+  }
 }
 
 @media (max-width: 480px) {
-  .thumbs {
-    gap: 0.5rem;
-  }
-
   .navBtn {
     width: 34px;
     height: 34px;
     font-size: 1.35rem;
   }
+
+  .zoomBtn {
+    height: 28px;
+    padding: 0 9px;
+    font-size: 0.68rem;
+  }
 }
-
-.thumb:hover { border-color: var(--color-secondary); }
-.thumbActive { border-color: var(--color-primary); }
-
-.thumbImg { object-fit: cover; }

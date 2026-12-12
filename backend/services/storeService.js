@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const bcrypt = require('bcryptjs');
+const { matchesProductFacets } = require('./productFacets');
 
 const DATA_FILE = path.join(__dirname, '..', 'data', 'store.json');
 
@@ -584,7 +585,7 @@ class StoreService {
   }
 
   // ── Products ──
-  getProducts({ categorySlug, fabricType, size, color, minPrice, maxPrice, sort = 'default', page = 1, limit = 50, search } = {}) {
+  getProducts({ categorySlug, fabricType, gender, collection, size, color, minPrice, maxPrice, sort = 'default', page = 1, limit = 50, search } = {}) {
     let items = this.products.filter(p => p.status === 'active');
 
     if (categorySlug) {
@@ -599,6 +600,15 @@ class StoreService {
 
     if (fabricType) {
       items = items.filter(p => p.fabricType === fabricType);
+    }
+
+    if (gender || collection) {
+      items = items.filter(p => {
+        const catSlugs = Array.isArray(p.categoryIds)
+          ? p.categoryIds.map(cid => this.categories.find(c => c._id?.toString() === cid?.toString())?.slug).filter(Boolean)
+          : [];
+        return matchesProductFacets({ ...p, categoryIds: catSlugs }, { gender, collection });
+      });
     }
 
     if (search) {

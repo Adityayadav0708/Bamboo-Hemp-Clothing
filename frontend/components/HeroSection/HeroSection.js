@@ -6,15 +6,15 @@ import { getPublicStoreContent } from "@/services/api/orderService";
 import styles from "./HeroSection.module.css";
 
 const DEFAULT_HERO = {
-  heroEyebrow: "Conscious Essentials",
-  heroHeading: "Wear That\nCares",
+  heroEyebrow: "Breathable · Odour-Resistant · Softens Every Wash",
+  heroHeading: "Bamboo & Hemp\nMade for India",
   heroDescription:
-    "Discover everyday essentials crafted from organic bamboo and heritage hemp — breathable, anti-odor, and built for the Indian climate.",
+    "Everyday T-shirts and cooling innerwear crafted from certified organic bamboo viscose and heritage Himalayan hemp.",
   heroImage: "/images/home/hero_couple.jpg",
-  heroPrimaryCtaLabel: "Shop T-Shirts",
-  heroPrimaryCtaHref: "/category/bamboo-tshirts",
-  heroSecondaryCtaLabel: "Shop Innerwear",
-  heroSecondaryCtaHref: "/category/mens-innerwear",
+  heroPrimaryCtaLabel: "Shop Men",
+  heroPrimaryCtaHref: "/shop?gender=men",
+  heroSecondaryCtaLabel: "Shop Women",
+  heroSecondaryCtaHref: "/shop?gender=women",
 };
 
 export default function HeroSection() {
